@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using KydlCore.Common;
+using SuperSoundSliderThingPlus.Configuration;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 using SuperSoundSliderThingPlus.Integrations.Valheim;
@@ -21,6 +22,10 @@ internal static class ZsfxCustomUpdatePatch
     {
         internal SoundCategory Category;
         internal float Raw, Scaled;   // the volume the game set / the volume after the mod scaled it (tests read them)
+        internal string Name = string.Empty;   // the sound's name without "(Clone)", lower case: what the player's own sliders match
+        internal int CustomVersion = -1;       // CustomSounds.Version the custom factor was worked out with
+        internal float CustomFactor = 1f;      // the player's own slider for this sound (1 = none)
+        internal bool Listed;                  // written to the list of heard sounds
         internal float LastScale = 1f;   // what the volume was multiplied by on the previous call (the heard audio was made with it)
     }
 
@@ -31,17 +36,39 @@ internal static class ZsfxCustomUpdatePatch
     private static void Postfix(ZSFX __instance, AudioSource ___m_audioSource)
     {
         if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Postfix", 2d, $"SoundEntry.Postfix(__instance={__instance}, ___m_audioSource={___m_audioSource})");
-        if (___m_audioSource == null) { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Postfix:34", 2d, $"SoundEntry.Postfix: returns (line 34) - inputs (__instance={__instance}, ___m_audioSource={___m_audioSource})"); return; }
+        if (___m_audioSource == null) { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Postfix:39", 2d, $"SoundEntry.Postfix: returns (line 39) - inputs (__instance={__instance}, ___m_audioSource={___m_audioSource})"); return; }
         SoundEntry entry = Entries.GetValue(__instance, Classify);
         entry.Raw = ___m_audioSource.volume;
         // the game has just set the volume (unscaled); the audio heard right now was made with the previous scale applied
         LoudnessEqualizer.Observe(___m_audioSource, ___m_audioSource.volume * entry.LastScale);
-        float scale = SoundLevels.Factor(entry.Category) * LoudnessEqualizer.GainFor(___m_audioSource.clip);
+        if (!entry.Listed && SoundList.On && ___m_audioSource.isPlaying)
+        {
+            entry.Listed = true;
+            SoundList.Add(SoundList.KindSound, __instance.gameObject.name);
+        }
+
+        float scale = SoundLevels.Factor(entry.Category) * CustomFactorOf(entry) * LoudnessEqualizer.GainFor(___m_audioSource.clip);
         // a source without a mixer group (the candle sounds) never meets the game's master volume: apply it here, with the mixer's curve (amplitude = sqrt(volume))
         if (___m_audioSource.outputAudioMixerGroup == null) scale *= SoundLevels.UngroupedMasterFactor();
         entry.LastScale = scale;
         if (!FloatCompare.Same(scale, 1f)) ___m_audioSource.volume *= scale;
         entry.Scaled = ___m_audioSource.volume;
+    }
+
+    /// <summary>The player's own slider for this sound (1 = none): worked out again only when the sliders changed (CustomSounds.Version).</summary>
+    private static float CustomFactorOf(SoundEntry entry)
+    {
+        SoundFeature feature = SoundFeature.Instance;
+        if (feature == null || !feature.Running || !ModSettings.CustomOn) { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.CustomFactorOf:62", 2d, $"SoundEntry.CustomFactorOf: returns 1f (line 62) - inputs (entry={entry})"); return 1f; }
+        int version = CustomSounds.Version;
+        if (entry.CustomVersion != version)
+        {
+            entry.CustomVersion = version;
+            entry.CustomFactor = CustomSounds.FactorFor(entry.Name);
+            if (!FloatCompare.Same(entry.CustomFactor, 1f)) ModLog.Verbose("ZsfxCustomUpdatePatch: '" + entry.Name + "' has its own slider, factor " + entry.CustomFactor.ToString("0.##"));
+        }
+
+        { var returnedAt71 = entry.CustomFactor; if (RuleLog.IsOn()) ModLog.Every("SoundEntry.CustomFactorOf:71", 2d, $"SoundEntry.CustomFactorOf: returns {returnedAt71} (line 71)"); return returnedAt71; }
     }
 
     /// <summary>Tests: what the patch last saw and did for one sound. Expected outcome: true when the patch has handled the sound at least once.</summary>
@@ -51,11 +78,11 @@ internal static class ZsfxCustomUpdatePatch
         SoundEntry entry;
         category = SoundCategory.Effects;
         raw = scaled = 0f;
-        if (sfx == null || !Entries.TryGetValue(sfx, out entry)) { if (RuleLog.IsOn()) ModLog.Verbose($"SoundEntry.TryGetLast: returns false (line 54) - inputs (sfx={sfx})"); return false; }
+        if (sfx == null || !Entries.TryGetValue(sfx, out entry)) { if (RuleLog.IsOn()) ModLog.Verbose($"SoundEntry.TryGetLast: returns false (line 81) - inputs (sfx={sfx})"); return false; }
         category = entry.Category;
         raw = entry.Raw;
         scaled = entry.Scaled;
-        { if (RuleLog.IsOn()) ModLog.Verbose($"SoundEntry.TryGetLast: returns true (line 58) - inputs (sfx={sfx})"); return true; }
+        { if (RuleLog.IsOn()) ModLog.Verbose($"SoundEntry.TryGetLast: returns true (line 85) - inputs (sfx={sfx})"); return true; }
     }
 
     private static SoundEntry ClassifyNew(ZSFX sfx)
@@ -65,6 +92,6 @@ internal static class ZsfxCustomUpdatePatch
         SoundCategory category = SoundClassifier.Classify(sound, owner);
         bool first = SoundRecorder.Record(sound, owner, category);
         if (first) ModLog.Verbose("ZsfxCustomUpdatePatch: new sound '" + sound + "' owner '" + owner + "' -> " + category);
-        return new SoundEntry { Category = category };
+        return new SoundEntry { Category = category, Name = CustomSoundRules.Normalise(sound) };
     }
 }

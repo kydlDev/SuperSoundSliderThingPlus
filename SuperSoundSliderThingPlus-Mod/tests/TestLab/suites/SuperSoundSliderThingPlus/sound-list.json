@@ -1,0 +1,105 @@
+{
+  "name": "sound-list",
+  "description": "Sound list: a sound that plays is listed once (memory and file) while Log Sounds is on",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.list.enable",
+      "args": {
+        "on": true
+      },
+      "expect": "list on"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.play",
+      "args": {
+        "prefab": "sfx_OpenPortal"
+      },
+      "contains": "playing"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.list.has",
+        "args": {
+          "kind": "sound",
+          "name": "sfx_OpenPortal"
+        },
+        "expect": true
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.list.fileHas",
+      "args": {
+        "kind": "sound",
+        "name": "sfx_OpenPortal"
+      },
+      "expect": true,
+      "label": "written to sounds-heard.txt too"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.clear"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.list.enable",
+      "args": {
+        "on": false
+      },
+      "expect": "list off"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.play",
+      "args": {
+        "prefab": "sfx_OpenPortal"
+      },
+      "contains": "playing"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.3
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.list.has",
+      "args": {
+        "kind": "sound",
+        "name": "sfx_OpenPortal"
+      },
+      "expect": false,
+      "label": "list off: nothing is listed"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.clear"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

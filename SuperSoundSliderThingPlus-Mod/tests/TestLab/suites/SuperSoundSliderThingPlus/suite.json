@@ -4,11 +4,11 @@
     "requireMods":  [
                         {
                             "guid":  "com.kydldev.SuperSoundSliderThingPlus",
-                            "minVersion":  "1.0.2"
+                            "minVersion":  "1.0.3"
                         },
                         {
                             "guid":  "com.kydldev.KydlCore",
-                            "minVersion":  "1.2.0"
+                            "minVersion":  "1.2.2"
                         }
                     ],
     "configOverrides":  [
@@ -29,6 +29,36 @@
                                 "section":  "General",
                                 "key":  "Enable Special Adjustments",
                                 "value":  "true"
+                            },
+                            {
+                                "guid":  "com.kydldev.SuperSoundSliderThingPlus",
+                                "section":  "General",
+                                "key":  "Enable POI Music",
+                                "value":  "true"
+                            },
+                            {
+                                "guid":  "com.kydldev.SuperSoundSliderThingPlus",
+                                "section":  "General",
+                                "key":  "Enable Custom Sounds",
+                                "value":  "true"
+                            },
+                            {
+                                "guid":  "com.kydldev.SuperSoundSliderThingPlus",
+                                "section":  "Music",
+                                "key":  "POI music overlap",
+                                "value":  "Closest"
+                            },
+                            {
+                                "guid":  "com.kydldev.SuperSoundSliderThingPlus",
+                                "section":  "Custom sounds",
+                                "key":  "Sound names",
+                                "value":  ""
+                            },
+                            {
+                                "guid":  "com.kydldev.SuperSoundSliderThingPlus",
+                                "section":  "Sound list",
+                                "key":  "Log Sounds",
+                                "value":  "false"
                             },
                             {
                                 "guid":  "com.kydldev.SuperSoundSliderThingPlus",
@@ -126,6 +156,12 @@
                   "audit-chicken",
                   "audit-shield-hum",
                   "final-mix",
-        "sync-volumes"
+        "sync-volumes",
+        "poi-closest",
+        "poi-both",
+        "poi-keep-playing",
+        "poi-boss",
+        "custom-sounds",
+        "sound-list"
               ]
 }

@@ -1,0 +1,76 @@
+{
+  "name": "poi-boss",
+  "description": "POI music: boss music always wins over a POI, in every mode",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.setup",
+      "args": {
+        "mode": "Both"
+      },
+      "contains": "mode Both",
+      "label": "two POIs: A 5 m and B 20 m from the player, mode Both"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.boss",
+      "args": {
+        "on": true
+      },
+      "contains": "on"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "A"
+      },
+      "expect": "none",
+      "label": "Both mode, boss music on: A cannot start"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.boss",
+      "args": {
+        "on": false
+      },
+      "contains": "off"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "A"
+      },
+      "expect": "A",
+      "label": "boss music off: A starts"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.reset",
+      "expect": "clean"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

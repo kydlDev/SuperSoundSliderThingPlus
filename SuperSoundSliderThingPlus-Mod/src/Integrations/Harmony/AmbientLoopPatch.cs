@@ -19,6 +19,7 @@ internal static class AmbientLoopPatch
     {
         if (RuleLog.IsOn()) ModLog.Every("AmbientLoopPatch.Postfix", 2d, $"AmbientLoopPatch.Postfix(___m_ambientLoopSource={___m_ambientLoopSource}, ___m_ambientVol={___m_ambientVol})");
         if (___m_ambientLoopSource == null) { if (RuleLog.IsOn()) ModLog.Every("AmbientLoopPatch.Postfix:21", 2d, $"AmbientLoopPatch.Postfix: returns (line 21) - inputs (___m_ambientLoopSource={___m_ambientLoopSource}, ___m_ambientVol={___m_ambientVol})"); return; }
+        if (SoundList.On && ___m_ambientLoopSource.isPlaying && ___m_ambientLoopSource.clip != null) SoundList.Add(SoundList.KindAmbient, ___m_ambientLoopSource.clip.name);
         float factor = SoundLevels.Factor(SoundCategory.Weather);
         if (factor >= 1f) { if (RuleLog.IsOn()) ModLog.Every("AmbientLoopPatch.Postfix:23", 2d, $"AmbientLoopPatch.Postfix: returns (line 23) - inputs (___m_ambientLoopSource={___m_ambientLoopSource}, ___m_ambientVol={___m_ambientVol})"); return; }
         float ceiling = ___m_ambientVol * factor;
