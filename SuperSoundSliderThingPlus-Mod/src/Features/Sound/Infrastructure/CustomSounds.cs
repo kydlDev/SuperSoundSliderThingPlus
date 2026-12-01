@@ -21,6 +21,7 @@ internal static class CustomSounds
     private static ConfigFile _config;
     private static volatile bool _stale = true;
     private static int _version;
+    private static volatile bool _refreshManager;
 
     /// <summary>Changes on every rebuild (a name, a slider value or any other setting changed): a sound that cached its factor compares it.</summary>
     internal static int Version { get { Ensure(); return _version; } }
@@ -90,6 +91,19 @@ internal static class CustomSounds
         { var returnedAt79 = was && !Bound.ContainsKey(wanted); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Remove:79", 2d, $"CustomSounds.Remove: returns {returnedAt79} (line 79)"); return returnedAt79; }
     }
 
+    /// <summary>
+    /// Every frame from Plugin.Update (main thread): a name written in the F1 manager, the F6 hub or the cfg file gets its slider bound the next frame, before the F6 page
+    /// (which redraws about 250 ms after a setting changed) looks at the config; a sound that is never played would otherwise leave the slider unbound. Expected outcome: true when it rebuilt.
+    /// </summary>
+    internal static bool Pump()
+    {
+        bool rebuild = _config != null && _stale;
+        if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Pump", 2d, $"CustomSounds.Pump: rebuild={rebuild}, names={_names.Count}");
+        if (rebuild) Sync();
+        if (_refreshManager) { _refreshManager = false; SuperSoundSliderThingPlus.Integrations.Valheim.ConfigManagerRefresh.Rebuild(); }
+        { if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Pump:rebuilt", 2d, $"CustomSounds.Pump: returns {rebuild} - names={_names.Count}, version={_version}"); return rebuild; }
+    }
+
     private static void Ensure()
     {
         if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Ensure", 2d, $"CustomSounds.Ensure(): config bound={_config != null}, stale={_stale}");
@@ -118,6 +132,7 @@ internal static class CustomSounds
         if (added.Count > 0 || gone.Count > 0)
         {
             _config.Save();
+            _refreshManager = true;   // the F1 manager keeps its own list: Pump asks it to rebuild on the next frame (not inside its own OnGUI call), so the new slider shows now, not after it is closed and opened
             ModLog.Info("CustomSounds: sliders now " + (wanted.Count == 0 ? "<none>" : string.Join(", ", wanted.ToArray())) + " - added " + added.Count + ", removed " + gone.Count);
         }
 

@@ -91,6 +91,7 @@ public class Plugin : BaseUnityPlugin
     {
         if (RuleLog.IsOn()) ModLog.Every("Plugin.Update", 2d, $"Plugin.Update: tick - cfgWatcher={(_cfgWatcher != null)}, installer={(_installer != null)}");
         if (_cfgWatcher != null) _cfgWatcher.Tick();
+        SuperSoundSliderThingPlus.Features.Sound.Infrastructure.CustomSounds.Pump();
     }
 
     void OnDestroy()
