@@ -24,7 +24,7 @@ Client-side audio control for Valheim: a master volume, the music, and a mute sl
 | General | Enable Mod | true | Switches the whole mod on / off while playing |
 | General | Enable Game Menu Sounds | true | The three sliders of Game menu sounds work (off = they do nothing, the game's volumes stay as they are) |
 | General | Enable Special Adjustments | true | The five sliders of Special adjustments work (off = those sounds are left alone) |
-| General | Enable POI Music | true | The POI music rule below works (off = the game's own behaviour) |
+| General | Enable POI Music Adjustments | true | The POI music rule below works (off = the game's own behaviour) |
 | General | Enable Custom Sounds | true | The sliders of Custom sounds work |
 | General | EqualizeLoudness | true | Match the loudness of all sounds |
 | Game menu sounds | Master mute | 0 | Master mute level (the game's master volume) |

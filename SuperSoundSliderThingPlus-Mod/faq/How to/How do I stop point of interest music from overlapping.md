@@ -6,4 +6,4 @@ Points of interest (memorials, villages, ruins, camps) each play their own music
 - **KeepPlaying**: the track that is playing is played to its end; a second point of interest cannot interrupt it.
 - **Both**: the game's own behaviour, the tracks overlap.
 
-Boss music always wins over point of interest music, whatever you choose. **Enable POI Music** in the General tab switches the whole thing off.
+Boss music always wins over point of interest music, whatever you choose. **Enable POI Music Adjustments** in the General tab switches the whole thing off.
