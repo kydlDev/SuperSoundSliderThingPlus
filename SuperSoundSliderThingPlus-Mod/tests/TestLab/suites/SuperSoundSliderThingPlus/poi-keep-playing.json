@@ -1,0 +1,80 @@
+{
+  "name": "poi-keep-playing",
+  "description": "POI music, KeepPlaying: the track that plays is played to its end",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.setup",
+      "args": {
+        "mode": "KeepPlaying"
+      },
+      "contains": "mode KeepPlaying",
+      "label": "two POIs: A 5 m and B 20 m from the player, mode KeepPlaying"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "A"
+      },
+      "expect": "A"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.poi.playing",
+        "args": {
+          "which": "A"
+        },
+        "expect": true
+      },
+      "timeout": 10
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "B"
+      },
+      "expect": "A",
+      "label": "B cannot interrupt the playing track"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.playing",
+      "args": {
+        "which": "A"
+      },
+      "expect": true,
+      "label": "A is still the one playing"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.reset",
+      "expect": "clean"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

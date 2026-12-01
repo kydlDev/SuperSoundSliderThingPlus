@@ -1,6 +1,7 @@
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
+using SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 using SuperSoundSliderThingPlus.Presentation.Hub.Registration;
 using SuperSoundSliderThingPlus.Core;
@@ -35,6 +36,7 @@ internal sealed class ModInstaller
         Current = this;
         bool page = HubTabs.RegisterModPage(_config);
         Add(new SoundFeature(Deps));
+        Add(new MusicFeature());
         bool started = Refresh();
         ModLog.Verbose("ModInstaller: installed " + Features.Count + " feature(s), hub page " + page + ", started " + started);
         return page && started;

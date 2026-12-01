@@ -1,6 +1,9 @@
 using BepInEx.Configuration;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Core;
+using SuperSoundSliderThingPlus.Features.Music.Domain;
+using SuperSoundSliderThingPlus.Features.Sound.Domain;
+using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 
 namespace SuperSoundSliderThingPlus.Configuration;
 
@@ -27,6 +30,11 @@ internal static class ModSettings
     // [General] one switch per group of sliders (PROJECT_RULES 11); the groups are the sections below (user 2026-11-17)
     public const string SectionMenuSounds = "Game menu sounds", SectionSpecial = "Special adjustments";
     public static ConfigEntry<bool> MenuSoundsEnable, SpecialEnable;
+    // 1.0.3: POI music overlap, the player's own sound sliders and the list of heard sounds
+    public const string SectionMusic = "Music", SectionCustom = "Custom sounds", SectionList = "Sound list";
+    public static ConfigEntry<bool> PoiMusicEnable, CustomSoundsEnable, LogSounds;
+    public static ConfigEntry<MusicOverlapMode> PoiOverlap;
+    public static ConfigEntry<string> CustomSoundNames;
     // [DebugLog]
     public static ConfigEntry<bool> DebugLog;
 
@@ -38,6 +46,15 @@ internal static class ModSettings
 
     /// Do the [Special adjustments] sliders (Portal, Shield Generator, Weather, Wolf Pup, Chicken Love) work? Enable Mod AND Enable Special Adjustments.
     public static bool SpecialOn { get { return On && (SpecialEnable == null || SpecialEnable.Value); } }
+
+    /// Does the POI music rule work? Enable Mod AND Enable POI Music; read at call time.
+    public static bool PoiMusicOn { get { return On && (PoiMusicEnable == null || PoiMusicEnable.Value); } }
+
+    /// Do the player's own sound sliders work? Enable Mod AND Enable Custom Sounds; read at call time.
+    public static bool CustomOn { get { return On && (CustomSoundsEnable == null || CustomSoundsEnable.Value); } }
+
+    /// Is the list of heard sounds being written? Enable Mod AND [Sound list] Log Sounds; read at call time.
+    public static bool LogSoundsOn { get { return On && LogSounds != null && LogSounds.Value; } }
 
     /// The gate of one feature (IFeature.IsEnabled): Enable Mod AND its own [General] Enable <Feature> (null = a mod with one feature: Enable Mod only).
     /// Read at call time, never cached, so a config change applies at once.
@@ -93,6 +110,10 @@ private static bool Old(ConfigFile c, params string[] sectionAndKey)
             "The sliders of [Game menu sounds] (Master, Music, Sound Effects mute) work. Off = they do nothing and the game's own volumes stay as they are.");
         SpecialEnable = c.Bind("General", "Enable Special Adjustments", true,
             "The sliders of [Special adjustments] (Portal, Shield Generator, Weather, Wolf Pup, Chicken Love mute) work. Off = those sounds are left alone.");
+        PoiMusicEnable = c.Bind("General", "Enable POI Music", true,
+            "Points of interest (memorials, villages, ruins ...) that are close together no longer play their music on top of each other: [Music] POI music overlap decides which one plays. Off = the game's own behaviour.");
+        CustomSoundsEnable = c.Bind("General", "Enable Custom Sounds", true,
+            "The sliders of [Custom sounds] (one mute slider for each sound name you write there) work. Off = those sounds are left alone.");
         EqualizeLoudness = c.Bind("General", "EqualizeLoudness", true, "Match the loudness of sounds: every sound clip is measured once and scaled toward one target loudness, so loud sounds come down and quiet ones come up. Off = the game's own balance.");
         DefaultsApplied = c.Bind("General", "DefaultsApplied", false, "Set to true once the first world entry has set the category sliders to 50%. Set it to false to apply those starting values once more.");
 
@@ -105,6 +126,17 @@ private static bool Old(ConfigFile c, params string[] sectionAndKey)
         WeatherMute = BindMute(c, SectionSpecial, "Weather mute", "WeatherMute", "Mute level in percent for world weather sounds (rain, wind, thunder): 0 = full loudness, 100 = muted.");
         WolfPupMute = BindMute(c, SectionSpecial, "Wolf Pup mute", "WolfPupMute", "Mute level in percent for wolf pup sounds: 0 = full loudness, 100 = muted.");
         ChickenLoveMute = BindMute(c, SectionSpecial, "Chicken Love mute", "ChickenLoveMute", "Mute level in percent for the chicken love sound: 0 = full loudness, 100 = muted.");
+
+        PoiOverlap = c.Bind(SectionMusic, "POI music overlap", MusicOverlapMode.Closest,
+            "What happens when you stand near two points of interest that both play music. Closest: only the one nearest to you plays. KeepPlaying: the track that is playing is played to its end and the other one waits. Both: the game's own behaviour, the tracks overlap. Boss music always wins over point of interest music.");
+
+        CustomSoundNames = c.Bind(SectionCustom, CustomSoundRules.ListKey, string.Empty, ConfigOrder.First(
+            "Sounds that get their own mute slider, separated by commas, for example: sfx_wolf_howl, sfx_fire. A part of a sound name is enough (it matches every sound whose name contains it; with several matches the longest name counts). "
+            + "Turn on [Sound list] Log Sounds to see the names of the sounds that play around you. Every name gets a slider in this section (0 = full loudness, 100 = muted, multiplied with the other sliders); take a name out of the list to remove its slider."));
+        LogSounds = c.Bind(SectionList, "Log Sounds", false,
+            "Every different sound that plays around you is written once to the BepInEx console / log and to BepInEx\\cache\\SuperSoundSliderThingPlus\\sounds-heard.txt (one line each: kind and name). Use the names for [Custom sounds]. Leave off while playing normally.");
+
+        CustomSounds.Initialize(c);    // binds the slider of every written name; before DropRemoved, or the file's sliders would be dropped as unknown entries
 
         DebugLog = c.Bind("DebugLog", "Enable", false,
             "Writes detailed lines about everything the mod does to the BepInEx log (for bug reports). Leave off while playing normally.");

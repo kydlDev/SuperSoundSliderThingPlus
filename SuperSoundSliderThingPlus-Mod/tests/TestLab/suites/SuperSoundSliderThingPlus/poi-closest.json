@@ -1,0 +1,69 @@
+{
+  "name": "poi-closest",
+  "description": "POI music, Closest: the farther POI cannot take the music from the nearer one",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.setup",
+      "args": {
+        "mode": "Closest"
+      },
+      "contains": "mode Closest",
+      "label": "two POIs: A 5 m and B 20 m from the player, mode Closest"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "B"
+      },
+      "expect": "none",
+      "label": "B is farther than A: nothing starts while A is inside its range"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "A"
+      },
+      "expect": "A",
+      "label": "A is the nearest: its track becomes the location music"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "B"
+      },
+      "expect": "A",
+      "label": "B asks again: A stays"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.reset",
+      "expect": "clean"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

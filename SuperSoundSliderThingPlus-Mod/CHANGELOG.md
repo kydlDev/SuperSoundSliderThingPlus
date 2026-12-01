@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3
+
+### New
+- **Point of interest music no longer overlaps.** Points of interest (memorials, villages, ruins ...) that are close together used to interrupt each other so that their songs played on top of each other. `[Music] POI music overlap` decides: `Closest` (default: only the point of interest nearest to you plays), `KeepPlaying` (the track that is playing is played to its end) or `Both` (the game's own behaviour). Boss music always wins. New switch `[General] Enable POI Music`.
+- **Your own sliders for single sounds.** Write sound names in `[Custom sounds] Sound names` (for example `sfx_wolf_howl, sfx_fire`); every name gets its own mute slider in the same section, at once, in the F1 manager, the F6 hub and the cfg file. A part of a name is enough. New switch `[General] Enable Custom Sounds`.
+- **List of heard sounds.** `[Sound list] Log Sounds` writes every different sound that plays around you once to the BepInEx console and to `BepInEx/cache/SuperSoundSliderThingPlus/sounds-heard.txt` (kinds: sound, music, ambient), so you know which names to write in Custom sounds.
+
+### Changed
+- Needs KydlCore 1.2.2 or newer.
+- The FAQ has 14 questions.
+
 ## 1.0.2
 
 ### Changed

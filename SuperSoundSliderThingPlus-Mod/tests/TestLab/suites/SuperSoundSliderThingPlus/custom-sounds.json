@@ -1,0 +1,184 @@
+{
+  "name": "custom-sounds",
+  "description": "Custom sounds: a name written in the text box gets a slider, the slider mutes the sounds that contain the name, the slider goes with the name",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Portal",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "x"
+      },
+      "contains": "Failed",
+      "label": "a one-letter name cannot be a slider"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "SFX_OpenPortal(Clone)"
+      },
+      "contains": "bound",
+      "label": "a name with capitals and (Clone) is written as sfx_openportal"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.hasEntry",
+      "args": {
+        "name": "sfx_openportal"
+      },
+      "expect": true,
+      "label": "its slider is in the config"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.names",
+      "expect": "sfx_openportal"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.factor",
+      "args": {
+        "sound": "sfx_boar"
+      },
+      "expect": 1,
+      "label": "other sounds are left alone"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.set",
+      "args": {
+        "name": "sfx_openportal",
+        "value": 50
+      },
+      "contains": "level 50"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.factor",
+      "args": {
+        "sound": "sfx_OpenPortal(Clone)"
+      },
+      "expect": 0.5,
+      "label": "slider 50 -> 0.5"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.play",
+      "args": {
+        "prefab": "sfx_OpenPortal"
+      },
+      "contains": "playing",
+      "label": "play sfx_OpenPortal"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.12
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.probe.scaledRatio",
+      "args": {
+        "expected": 0.5,
+        "tolerance": 0.03
+      },
+      "expect": true,
+      "label": "the played sound is at 50% of the game's volume"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.clear"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.set",
+      "args": {
+        "name": "sfx_openportal",
+        "value": 100
+      },
+      "contains": "level 100"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.play",
+      "args": {
+        "prefab": "sfx_OpenPortal"
+      },
+      "contains": "playing"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.12
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.probe.scaledRatio",
+      "args": {
+        "expected": 0.0,
+        "tolerance": 0.03
+      },
+      "expect": true,
+      "label": "slider 100 mutes it"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.sound.clear"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_openportal"
+      },
+      "contains": "removed"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.hasEntry",
+      "args": {
+        "name": "sfx_openportal"
+      },
+      "expect": false,
+      "label": "the slider is gone with the name"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.factor",
+      "args": {
+        "sound": "sfx_OpenPortal(Clone)"
+      },
+      "expect": 1,
+      "label": "the sound is back at full loudness"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

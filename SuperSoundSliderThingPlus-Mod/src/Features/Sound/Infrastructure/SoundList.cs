@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using KydlCore.Common;
+using SuperSoundSliderThingPlus.Bootstrap;
+using SuperSoundSliderThingPlus.Configuration;
+using SuperSoundSliderThingPlus.Core;
+
+namespace SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
+
+/// <summary>
+/// The list of heard sounds (1.0.3, [Sound list] Log Sounds): every different sound the mod sees playing is written ONCE to the BepInEx console / log and
+/// appended to BepInEx\cache\SuperSoundSliderThingPlus\sounds-heard.txt as "kind: name" (kinds: sound, music, ambient). The names already in the file are
+/// read first, so a restart adds only new ones. Main thread only; a file that cannot be written is reported once and the list goes on in memory.
+/// </summary>
+internal static class SoundList
+{
+    internal const string FileName = "sounds-heard.txt", KindSound = "sound", KindMusic = "music", KindAmbient = "ambient";
+    internal const int MaxEntries = 5000;
+    private static readonly HashSet<string> Seen = new HashSet<string>(StringComparer.Ordinal);
+    private static bool _loaded, _fileFailed;
+    private static string _path;
+
+    /// <summary>How many different sounds are in the list (memory).</summary>
+    internal static int Count { get { return Seen.Count; } }
+
+    /// <summary>The list's line for a sound: "kind: name" (the name as the game writes it, without "(Clone)").</summary>
+    internal static string LineOf(string kind, string name) { return kind + ": " + CleanName(name); }
+
+    /// <summary>Is the list being written now? Callers check this before building anything.</summary>
+    internal static bool On { get { return ModSettings.LogSoundsOn; } }
+
+    /// <summary>Expected outcome: true when the sound is new to the list (it was written to the console and the file); false for a known sound, an empty name, a full list or while the list is off.</summary>
+    internal static bool Add(string kind, string name)
+    {
+        if (!On || string.IsNullOrEmpty(name)) { if (RuleLog.IsOn()) ModLog.Every("SoundList.Add:36", 2d, $"SoundList.Add: returns false (line 36) - inputs (kind={kind}, name={name})"); return false; }
+        string line = LineOf(kind, name);
+        if (!_loaded) Load();
+        if (Seen.Count >= MaxEntries || !Seen.Add(line)) { if (RuleLog.IsOn()) ModLog.Every("SoundList.Add:39", 2d, $"SoundList.Add: returns false (line 39) - inputs (kind={kind}, name={name})"); return false; }
+        ModLog.Info("Sound list: " + line);
+        Append(line);
+        { if (RuleLog.IsOn()) ModLog.Every("SoundList.Add:42", 2d, $"SoundList.Add: returns true (line 42) - inputs (kind={kind}, name={name})"); return true; }
+    }
+
+    /// <summary>Is the sound in the list (memory)?</summary>
+    internal static bool Has(string kind, string name)
+    {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.Has(kind={kind}, name={name}): {Seen.Count} sound(s) known");
+        return Seen.Contains(LineOf(kind, name));
+    }
+
+    /// <summary>Is the line in the file (tests)? Reads the file fresh.</summary>
+    internal static bool FileHas(string kind, string name)
+    {
+        string path = Path();
+        bool has = File.Exists(path) && Array.IndexOf(File.ReadAllLines(path), LineOf(kind, name)) >= 0;
+        if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.FileHas(kind={kind}, name={name}): {has}");
+        return has;
+    }
+
+    /// <summary>Deletes the file and forgets the memory (tests start from an empty list).</summary>
+    internal static bool Restart()
+    {
+        string path = Path();
+        if (File.Exists(path)) File.Delete(path);
+        bool clean = Reset() && !File.Exists(path);
+        if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.Restart(): file {path} deleted, clean={clean}");
+        return clean;
+    }
+
+    /// <summary>Forgets the memory (tests); the file stays.</summary>
+    internal static bool Reset()
+    {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.Reset(): forgetting {Seen.Count} sound(s)");
+        Seen.Clear();
+        _loaded = false;
+        _fileFailed = false;
+        { var returnedAt52 = Seen.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.Reset: returns {returnedAt52} (line 52)"); return returnedAt52; }
+    }
+
+    private static string CleanName(string name)
+    {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.CleanName(name={name})");
+        { var returnedAt58 = (name ?? string.Empty).Replace("(Clone)", string.Empty).Replace("(clone)", string.Empty).Trim(); if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.CleanName: returns {returnedAt58} (line 58)"); return returnedAt58; }
+    }
+
+    private static string Path()
+    {
+        if (RuleLog.IsOn()) ModLog.Every("SoundList.Path", 2d, $"SoundList.Path(): cached={_path != null}");
+        if (_path == null) _path = ModCache.File(Plugin.ModName, FileName);
+        { var returnedAt65 = _path; if (RuleLog.IsOn()) ModLog.Every("SoundList.Path:65", 2d, $"SoundList.Path: returns {returnedAt65} (line 65)"); return returnedAt65; }
+    }
+
+    private static void Load()
+    {
+        _loaded = true;
+        try
+        {
+            if (File.Exists(Path()))
+            {
+                foreach (string line in File.ReadAllLines(Path())) if (line.Length > 0) Seen.Add(line.Trim());
+            }
+            ModLog.Verbose("SoundList: " + Seen.Count + " sound(s) read from " + FileName);
+        }
+        catch (IOException ex)
+        {
+            _fileFailed = true;
+            ModLog.Warn("SoundList: reading " + FileName + " failed - " + ex.GetType().FullName + ": " + ex.Message + " (the list goes on in the console only)");
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            _fileFailed = true;
+            ModLog.Warn("SoundList: reading " + FileName + " failed - " + ex.GetType().FullName + ": " + ex.Message + " (the list goes on in the console only)");
+        }
+    }
+
+    private static void Append(string line)
+    {
+        if (RuleLog.IsOn()) ModLog.Every("SoundList.Append", 2d, $"SoundList.Append(line={line})");
+        if (_fileFailed) { if (RuleLog.IsOn()) ModLog.Every("SoundList.Append:92", 2d, $"SoundList.Append: returns (line 92) - inputs (line={line})"); return; }
+        try
+        {
+            File.AppendAllText(Path(), line + Environment.NewLine);
+        }
+        catch (IOException ex)
+        {
+            _fileFailed = true;
+            ModLog.Warn("SoundList: writing " + FileName + " failed - " + ex.GetType().FullName + ": " + ex.Message + " (the list goes on in the console only)");
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            _fileFailed = true;
+            ModLog.Warn("SoundList: writing " + FileName + " failed - " + ex.GetType().FullName + ": " + ex.Message + " (the list goes on in the console only)");
+        }
+    }
+}
