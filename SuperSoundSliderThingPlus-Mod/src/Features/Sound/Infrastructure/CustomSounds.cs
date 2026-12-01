@@ -100,7 +100,7 @@ internal static class CustomSounds
         bool rebuild = _config != null && _stale;
         if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Pump", 2d, $"CustomSounds.Pump: rebuild={rebuild}, names={_names.Count}");
         if (rebuild) Sync();
-        if (_refreshManager) { _refreshManager = false; SuperSoundSliderThingPlus.Integrations.Valheim.ConfigManagerRefresh.Rebuild(); }
+        if (_refreshManager) { _refreshManager = false; KydlCore.Common.ConfigManagerRefresh.Rebuild(); }
         { if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Pump:rebuilt", 2d, $"CustomSounds.Pump: returns {rebuild} - names={_names.Count}, version={_version}"); return rebuild; }
     }
 
