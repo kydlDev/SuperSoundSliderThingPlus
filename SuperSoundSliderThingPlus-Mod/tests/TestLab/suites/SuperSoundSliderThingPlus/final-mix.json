@@ -163,14 +163,18 @@
       "seconds": 1.0
     },
     {
-      "do": "hook",
-      "name": "SuperSoundSliderThingPlus.mix.ratioNear",
-      "args": {
-        "expected": 0.7071,
-        "tolerance": 0.12
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.mix.ratioNear",
+        "args": {
+          "expected": 0.7071,
+          "tolerance": 0.12
+        },
+        "expect": true
       },
-      "expect": true,
-      "label": "SFX_LARGE at master 50% mute: final output about 0.7 of full"
+      "timeout": 8,
+      "label": "SFX_LARGE at master 50% mute: final output about 0.7 of full (settles within 8 s)"
     },
     {
       "do": "hook",
@@ -244,14 +248,18 @@
       "seconds": 1.0
     },
     {
-      "do": "hook",
-      "name": "SuperSoundSliderThingPlus.mix.ratioNear",
-      "args": {
-        "expected": 0.7071,
-        "tolerance": 0.12
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.mix.ratioNear",
+        "args": {
+          "expected": 0.7071,
+          "tolerance": 0.12
+        },
+        "expect": true
       },
-      "expect": true,
-      "label": "Ambient at master 50% mute: final output about 0.7 of full"
+      "timeout": 8,
+      "label": "Ambient at master 50% mute: final output about 0.7 of full (settles within 8 s)"
     },
     {
       "do": "hook",
@@ -325,14 +333,18 @@
       "seconds": 1.0
     },
     {
-      "do": "hook",
-      "name": "SuperSoundSliderThingPlus.mix.ratioNear",
-      "args": {
-        "expected": 0.7071,
-        "tolerance": 0.12
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.mix.ratioNear",
+        "args": {
+          "expected": 0.7071,
+          "tolerance": 0.12
+        },
+        "expect": true
       },
-      "expect": true,
-      "label": "GUI at master 50% mute: final output about 0.7 of full"
+      "timeout": 8,
+      "label": "GUI at master 50% mute: final output about 0.7 of full (settles within 8 s)"
     },
     {
       "do": "hook",

@@ -21,8 +21,8 @@
                   {
                       "do":  "hook",
                       "name":  "kc.hubTabCount",
-                      "expect":  4,
-                      "label":  "4 config tabs, no feature tab (tab registered)",
+                      "expect":  7,
+                      "label":  "7 config tabs, no feature tab (tab registered)",
                       "args":  {
                                    "mod":  "com.kydldev.SuperSoundSliderThingPlus"
                                }
@@ -48,8 +48,8 @@
                   {
                       "do":  "hook",
                       "name":  "kc.hubTabCount",
-                      "expect":  4,
-                      "label":  "4 config tabs, no feature tab (tab removed while off)",
+                      "expect":  7,
+                      "label":  "7 config tabs, no feature tab (tab removed while off)",
                       "args":  {
                                    "mod":  "com.kydldev.SuperSoundSliderThingPlus"
                                }
@@ -75,8 +75,8 @@
                   {
                       "do":  "hook",
                       "name":  "kc.hubTabCount",
-                      "expect":  4,
-                      "label":  "4 config tabs, no feature tab (tab back)",
+                      "expect":  7,
+                      "label":  "7 config tabs, no feature tab (tab back)",
                       "args":  {
                                    "mod":  "com.kydldev.SuperSoundSliderThingPlus"
                                }

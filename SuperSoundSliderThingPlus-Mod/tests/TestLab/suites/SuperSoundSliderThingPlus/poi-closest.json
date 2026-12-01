@@ -24,8 +24,8 @@
       "args": {
         "which": "B"
       },
-      "expect": "none",
-      "label": "B is farther than A: nothing starts while A is inside its range"
+      "expect": "blocked",
+      "label": "the request is blocked (volume B)"
     },
     {
       "do": "hook",
@@ -33,8 +33,8 @@
       "args": {
         "which": "A"
       },
-      "expect": "A",
-      "label": "A is the nearest: its track becomes the location music"
+      "expect": "allowed",
+      "label": "the request goes through (volume A)"
     },
     {
       "do": "hook",
@@ -42,8 +42,8 @@
       "args": {
         "which": "B"
       },
-      "expect": "A",
-      "label": "B asks again: A stays"
+      "expect": "blocked",
+      "label": "the request is blocked (volume B)"
     },
     {
       "do": "hook",

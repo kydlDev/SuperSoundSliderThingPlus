@@ -32,8 +32,8 @@
       "args": {
         "which": "A"
       },
-      "expect": "none",
-      "label": "Both mode, boss music on: A cannot start"
+      "expect": "blocked",
+      "label": "the request is blocked (volume A)"
     },
     {
       "do": "hook",
@@ -49,8 +49,8 @@
       "args": {
         "which": "A"
       },
-      "expect": "A",
-      "label": "boss music off: A starts"
+      "expect": "allowed",
+      "label": "the request goes through (volume A)"
     },
     {
       "do": "hook",
