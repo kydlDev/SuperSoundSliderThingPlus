@@ -61,7 +61,8 @@ internal static class ZsfxCustomUpdatePatch
     private static void Rename(SoundEntry entry, AudioSource source)
     {
         string clip = source.clip != null ? source.clip.name : string.Empty;
-        if (clip == entry.ClipName || !SoundIdentity.IsGeneric(CustomSoundRules.Normalise(entry.ObjectName))) return;
+        if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Rename", 2d, $"SoundEntry.Rename(object={entry.ObjectName}, clip={clip}, known clip={entry.ClipName})");
+        if (clip == entry.ClipName || !SoundIdentity.IsGeneric(CustomSoundRules.Normalise(entry.ObjectName))) { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Rename:64", 2d, $"SoundEntry.Rename: returns (line 64) - unchanged, name={entry.Name}"); return; }
         entry.ClipName = clip;
         entry.Name = SoundIdentity.Make(entry.ObjectName, entry.RootName, clip);
         entry.CustomVersion = -1;
@@ -106,6 +107,7 @@ internal static class ZsfxCustomUpdatePatch
         bool first = SoundRecorder.Record(sound, owner, category);
         if (first) ModLog.Verbose("ZsfxCustomUpdatePatch: new sound '" + sound + "' owner '" + owner + "' -> " + category);
         string root = sfx.transform.root != null ? sfx.transform.root.gameObject.name : string.Empty;
-        return new SoundEntry { Category = category, Name = SoundIdentity.Make(sound, root, string.Empty), ObjectName = sound, RootName = root };
+        var made = new SoundEntry { Category = category, Name = SoundIdentity.Make(sound, root, string.Empty), ObjectName = sound, RootName = root };
+        { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.ClassifyNew:109", 2d, $"SoundEntry.ClassifyNew: returns entry (line 109) - name={made.Name}, category={category}"); return made; }
     }
 }
