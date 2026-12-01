@@ -26,6 +26,7 @@ internal static class ZsfxCustomUpdatePatch
         internal int CustomVersion = -1;       // CustomSounds.Version the custom factor was worked out with
         internal float CustomFactor = 1f;      // the player's own slider for this sound (1 = none)
         internal bool Listed;                  // written to the list of heard sounds
+        internal string ObjectName = string.Empty, RootName = string.Empty, ClipName = string.Empty;   // what the name was made from (a generic object name is widened with the owner and the clip)
         internal float LastScale = 1f;   // what the volume was multiplied by on the previous call (the heard audio was made with it)
     }
 
@@ -39,12 +40,13 @@ internal static class ZsfxCustomUpdatePatch
         if (___m_audioSource == null) { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Postfix:39", 2d, $"SoundEntry.Postfix: returns (line 39) - inputs (__instance={__instance}, ___m_audioSource={___m_audioSource})"); return; }
         SoundEntry entry = Entries.GetValue(__instance, Classify);
         entry.Raw = ___m_audioSource.volume;
+        Rename(entry, ___m_audioSource);
         // the game has just set the volume (unscaled); the audio heard right now was made with the previous scale applied
         LoudnessEqualizer.Observe(___m_audioSource, ___m_audioSource.volume * entry.LastScale);
         if (!entry.Listed && SoundList.On && ___m_audioSource.isPlaying)
         {
             entry.Listed = true;
-            SoundList.Add(SoundList.KindSound, __instance.gameObject.name);
+            SoundList.Add(SoundList.KindSound, entry.Name);
         }
 
         float scale = SoundLevels.Factor(entry.Category) * CustomFactorOf(entry) * LoudnessEqualizer.GainFor(___m_audioSource.clip);
@@ -53,6 +55,17 @@ internal static class ZsfxCustomUpdatePatch
         entry.LastScale = scale;
         if (!FloatCompare.Same(scale, 1f)) ___m_audioSource.volume *= scale;
         entry.Scaled = ___m_audioSource.volume;
+    }
+
+    /// <summary>A generic sound name (SFX, RandomAmbientBase) follows the clip that plays now; the custom factor is worked out again when the name changed.</summary>
+    private static void Rename(SoundEntry entry, AudioSource source)
+    {
+        string clip = source.clip != null ? source.clip.name : string.Empty;
+        if (clip == entry.ClipName || !SoundIdentity.IsGeneric(CustomSoundRules.Normalise(entry.ObjectName))) return;
+        entry.ClipName = clip;
+        entry.Name = SoundIdentity.Make(entry.ObjectName, entry.RootName, clip);
+        entry.CustomVersion = -1;
+        entry.Listed = false;
     }
 
     /// <summary>The player's own slider for this sound (1 = none): worked out again only when the sliders changed (CustomSounds.Version).</summary>
@@ -92,6 +105,7 @@ internal static class ZsfxCustomUpdatePatch
         SoundCategory category = SoundClassifier.Classify(sound, owner);
         bool first = SoundRecorder.Record(sound, owner, category);
         if (first) ModLog.Verbose("ZsfxCustomUpdatePatch: new sound '" + sound + "' owner '" + owner + "' -> " + category);
-        return new SoundEntry { Category = category, Name = CustomSoundRules.Normalise(sound) };
+        string root = sfx.transform.root != null ? sfx.transform.root.gameObject.name : string.Empty;
+        return new SoundEntry { Category = category, Name = SoundIdentity.Make(sound, root, string.Empty), ObjectName = sound, RootName = root };
     }
 }
