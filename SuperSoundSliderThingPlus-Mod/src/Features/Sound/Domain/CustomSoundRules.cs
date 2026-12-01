@@ -6,7 +6,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 /// <summary>
 /// Pure rules of the player's own sound sliders (1.0.3): the names the player writes in one text box ("sfx_wolf_howl, sfx_fire"), which names are usable,
-/// and which name a sound matches. A name matches every sound whose name CONTAINS it (case does not matter); with several matches the longest name wins.
+/// and which name a sound matches. A name matches every sound whose name CONTAINS it (case does not matter; spaces count as underscores, so "wolf howl" finds sfx_wolf_haul only by its real name - the English name is for reading); with several matches the longest name wins.
 /// </summary>
 internal static class CustomSoundRules
 {
@@ -76,7 +76,7 @@ internal static class CustomSoundRules
         for (int i = 0; i < names.Count; i++)
         {
             string n = names[i];
-            if (!string.IsNullOrEmpty(n) && sound.Contains(n) && (best < 0 || n.Length > names[best].Length)) best = i;
+            if (!string.IsNullOrEmpty(n) && (sound.Contains(n) || sound.Contains(n.Replace(' ', '_'))) && (best < 0 || n.Length > names[best].Length)) best = i;
         }
         { var returnedAt81 = best; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.BestMatch:81", 2d, $"CustomSoundRules.BestMatch: returns {returnedAt81} (line 81)"); return returnedAt81; }
     }

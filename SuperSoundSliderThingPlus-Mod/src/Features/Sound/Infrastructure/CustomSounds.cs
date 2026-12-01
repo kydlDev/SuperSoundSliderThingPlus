@@ -148,6 +148,13 @@ internal static class CustomSounds
             new AcceptableValueRange<float>(0f, 100f)));
     }
 
+    private static string EnglishNote(string name)
+    {
+        string english = SuperSoundSliderThingPlus.Features.Sound.Domain.SoundEnglish.Of(name);
+        string note = english.Length > 0 && !english.Equals(name, System.StringComparison.OrdinalIgnoreCase) ? " (" + english + ")" : string.Empty;
+        { if (RuleLog.IsOn()) ModLog.Every("CustomSounds.EnglishNote:154", 2d, $"CustomSounds.EnglishNote: returns {note} (line 154) - inputs (name={name})"); return note; }
+    }
+
     private static void Unbind(List<string> names)
     {
         var map = (IDictionary<ConfigDefinition, ConfigEntryBase>)_config;

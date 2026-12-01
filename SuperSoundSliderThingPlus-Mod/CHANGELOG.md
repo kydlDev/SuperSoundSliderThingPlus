@@ -5,7 +5,8 @@
 ### New
 - **Point of interest music no longer overlaps.** Points of interest (memorials, villages, ruins ...) that are close together used to interrupt each other so that their songs played on top of each other. `[Music] POI music overlap` decides: `Closest` (default: only the point of interest nearest to you plays), `KeepPlaying` (the track that is playing is played to its end) or `Both` (the game's own behaviour). Boss music always wins. New switch `[General] Enable POI Music Adjustments`.
 - **Your own sliders for single sounds.** Write sound names in `[Custom sounds] Sound names` (for example `sfx_wolf_howl, sfx_fire`); every name gets its own mute slider in the same section, at once, in the F1 manager, the F6 hub and the cfg file. A part of a name is enough. New switch `[General] Enable Custom Sounds`.
-- **List of heard sounds.** `[Sound list] Log Sounds` writes every different sound that plays around you once to the BepInEx console and to `BepInEx/cache/SuperSoundSliderThingPlus/sounds-heard.txt` (kinds: sound, music, ambient), so you know which names to write in Custom sounds.
+- **List of heard sounds.** `[Sound list] Log Sounds` writes every different sound that plays around you once to the BepInEx console and to `BepInEx/cache/SuperSoundSliderThingPlus/sounds-heard.txt` (kinds: sound, music, ambient), so you know which names to write in Custom sounds. Every line also shows an English name where there is one (for example `sound: sfx_wolf_haul - Wolf howl`), and the slider's description shows it too.
+- **Generic sounds can be told apart.** Some sounds are called just `SFX` (the sounds of hens and others) or `RandomAmbientBase` (every random ambient sound: wind, birds, insects). They are now listed as `sfx/hen/<clip>` and `randomambientbase/<clip>`, so each one can get its own slider.
 
 ### Changed
 - Needs KydlCore 1.2.2 or newer.

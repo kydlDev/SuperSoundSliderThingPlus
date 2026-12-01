@@ -24,8 +24,14 @@ internal static class SoundList
     /// <summary>How many different sounds are in the list (memory).</summary>
     internal static int Count { get { return Seen.Count; } }
 
-    /// <summary>The list's line for a sound: "kind: name" (the name as the game writes it, without "(Clone)").</summary>
-    internal static string LineOf(string kind, string name) { return kind + ": " + CleanName(name); }
+    /// <summary>The list's line for a sound: "kind: name - English name" (the name as the game writes it, without "(Clone)", then its English name).</summary>
+    internal static string LineOf(string kind, string name)
+    {
+        string clean = CleanName(name);
+        string english = SuperSoundSliderThingPlus.Features.Sound.Domain.SoundEnglish.Of(SuperSoundSliderThingPlus.Features.Sound.Domain.CustomSoundRules.Normalise(clean));
+        string line = kind + ": " + clean + (english.Length > 0 && !english.Equals(clean, StringComparison.OrdinalIgnoreCase) ? " - " + english : string.Empty);
+        { if (RuleLog.IsOn()) ModLog.Every("SoundList.LineOf:32", 2d, $"SoundList.LineOf: returns {line} (line 32) - inputs (kind={kind}, name={name})"); return line; }
+    }
 
     /// <summary>Is the list being written now? Callers check this before building anything.</summary>
     internal static bool On { get { return ModSettings.LogSoundsOn; } }
