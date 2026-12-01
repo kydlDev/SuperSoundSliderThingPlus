@@ -41,6 +41,8 @@ internal static class MixTestHooks
         source.spatialBlend = 0f;
         source.volume = 1f;
         source.outputAudioMixerGroup = target;
+        source.ignoreListenerPause = true;
+        AudioListener.pause = true;   // everything else the game plays (9 effects, music, ambient measured in the failing runs) would be added to the measured block and scaled differently; only the tone is measured
         source.Play();
         return "tone through " + (target != null ? target.name : "no group");
     }
@@ -70,7 +72,7 @@ internal static class MixTestHooks
         }
         double ratio = now / _marked;
         bool ok = Math.Abs(ratio - expected) <= tolerance;
-        ModLog.Info("SoundTestHooks: MIX marked " + _marked.ToString("F5") + " now " + now.ToString("F5") + " ratio " + ratio.ToString("F3") + " expected " + expected.ToString("F3") + " -> " + (ok ? "ok" : "WRONG"));
+        ModLog.Info("SoundTestHooks: MIX marked " + _marked.ToString("F5") + " now " + now.ToString("F5") + " ratio " + ratio.ToString("F3") + " expected " + expected.ToString("F3") + " -> " + (ok ? "ok" : "WRONG") + " | " + Describe());
         return ok;
     }
 
@@ -78,10 +80,30 @@ internal static class MixTestHooks
     [TestHook("SuperSoundSliderThingPlus.mix.stop")]
     static bool Stop()
     {
+        AudioListener.pause = false;
         if (_tone != null) UnityEngine.Object.Destroy(_tone);
         _tone = null;
         _marked = double.NaN;
         return _tone == null;
+    }
+
+    /// <summary>Diagnostics for a wrong reading: the mixer's own SfxVol/GuiVol (dB), the game's master, the tone's group, and what else is audible (other playing sources by mixer group).</summary>
+    private static string Describe()
+    {
+        var mixer = AudioMan.instance != null ? AudioMan.instance.m_masterMixer : null;
+        float sfx = float.NaN, gui = float.NaN;
+        if (mixer != null) { mixer.GetFloat("SfxVol", out sfx); mixer.GetFloat("GuiVol", out gui); }
+        var others = new System.Collections.Generic.Dictionary<string, int>();
+        foreach (AudioSource src in UnityEngine.Object.FindObjectsOfType<AudioSource>())
+        {
+            if (src == null || !src.isPlaying || src.gameObject == _tone) continue;
+            string g = src.outputAudioMixerGroup != null ? src.outputAudioMixerGroup.name : "none";
+            others[g] = others.ContainsKey(g) ? others[g] + 1 : 1;
+        }
+        var parts = new System.Collections.Generic.List<string>();
+        foreach (var kv in others) parts.Add(kv.Key + "=" + kv.Value);
+        string group = _tone != null && _tone.GetComponent<AudioSource>().outputAudioMixerGroup != null ? _tone.GetComponent<AudioSource>().outputAudioMixerGroup.name : "none";
+        return "tone group " + group + ", mixer SfxVol " + sfx.ToString("F2") + " dB, GuiVol " + gui.ToString("F2") + " dB, game sfx volume " + AudioMan.GetSFXVolume().ToString("F3") + ", dt " + Time.deltaTime.ToString("F3") + ", other playing: " + (parts.Count == 0 ? "none" : string.Join(", ", parts.ToArray()));
     }
 
     private static double Measure()
