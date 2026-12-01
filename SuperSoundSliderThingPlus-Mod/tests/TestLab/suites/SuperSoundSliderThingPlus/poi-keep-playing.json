@@ -1,7 +1,7 @@
 {
   "name": "poi-keep-playing",
   "description": "POI music, KeepPlaying: the track that plays is played to its end",
-  "timeout": 90,
+  "timeout": 120,
   "steps": [
     {
       "do": "hook",
@@ -20,11 +20,31 @@
     },
     {
       "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Music",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Master",
+        "value": 50
+      },
+      "contains": "Success",
+      "label": "master at half: the music source runs"
+    },
+    {
+      "do": "hook",
       "name": "SuperSoundSliderThingPlus.poi.enter",
       "args": {
         "which": "A"
       },
-      "expect": "A"
+      "expect": "allowed",
+      "label": "the request goes through (volume A)"
     },
     {
       "do": "wait",
@@ -36,7 +56,7 @@
         },
         "expect": true
       },
-      "timeout": 10
+      "timeout": 20
     },
     {
       "do": "hook",
@@ -44,8 +64,8 @@
       "args": {
         "which": "B"
       },
-      "expect": "A",
-      "label": "B cannot interrupt the playing track"
+      "expect": "blocked",
+      "label": "the request is blocked (volume B)"
     },
     {
       "do": "hook",

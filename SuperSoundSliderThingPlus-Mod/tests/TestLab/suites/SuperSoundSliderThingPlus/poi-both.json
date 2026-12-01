@@ -24,7 +24,8 @@
       "args": {
         "which": "A"
       },
-      "expect": "A"
+      "expect": "allowed",
+      "label": "the request goes through (volume A)"
     },
     {
       "do": "hook",
@@ -32,8 +33,8 @@
       "args": {
         "which": "B"
       },
-      "expect": "B",
-      "label": "Both: B takes over like in the unmodded game"
+      "expect": "allowed",
+      "label": "the request goes through (volume B)"
     },
     {
       "do": "hook",

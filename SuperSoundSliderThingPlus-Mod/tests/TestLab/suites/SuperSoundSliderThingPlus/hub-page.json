@@ -37,8 +37,8 @@
                       "args":  {
                                    "mod":  "com.kydldev.SuperSoundSliderThingPlus"
                                },
-                      "expect":  4,
-                      "label":  "4 tabs: the config groups General, Game menu sounds, Special adjustments and DebugLog (no Sound tab)"
+                      "expect":  7,
+                      "label":  "7 tabs: the config groups General, Game menu sounds, Special adjustments, Music, Custom sounds, Sound list and DebugLog (no Sound tab)"
                   },
                   {
                       "do":  "hook",

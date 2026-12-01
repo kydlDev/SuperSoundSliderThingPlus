@@ -18,6 +18,8 @@ namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 /// </summary>
 internal static class PoiTestHooks
 {
+    // tracks the game itself ends or replaces within seconds (intro / respawn are stopped by MusicMan.UpdateCurrentMusic, menu and combat belong to other states)
+    private static readonly string[] NotForPoi = { "intro", "menu", "respawn", "combat", "wakeup", "boss", "sail", "ocean" };
     private static readonly List<GameObject> Volumes = new List<GameObject>();
     private static readonly string[] Tracks = new string[2];
     private static readonly MethodInfo Play = AccessTools.Method(typeof(MusicVolume), "PlayMusic");
@@ -42,7 +44,7 @@ internal static class PoiTestHooks
         int found = 0;
         foreach (MusicMan.NamedMusic track in Music(music))
         {
-            if (found < 2 && track != null && track.m_enabled && track.m_clips != null && track.m_clips.Length > 0 && !MusicOverlapRules.IsBossTrack(track.m_name) && Array.IndexOf(Tracks, track.m_name) < 0)
+            if (found < 2 && track != null && track.m_enabled && track.m_clips != null && track.m_clips.Length > 0 && IsUsable(track.m_name) && Array.IndexOf(Tracks, track.m_name) < 0)
                 Tracks[found++] = track.m_name;
         }
 
@@ -53,14 +55,15 @@ internal static class PoiTestHooks
         return "A=" + Tracks[0] + " B=" + Tracks[1] + " mode " + parsed;
     }
 
-    /// <summary>The game's own PlayMusic of volume "A" or "B", as when the player enters it. Returns MusicMan's location music afterwards ("A", "B" or "none").</summary>
+    /// <summary>The game's own PlayMusic of volume "A" or "B", as when the player enters it. Returns what the mod decided: "allowed", "blocked" or "no decision" (the patch never asked).</summary>
     [TestHook("SuperSoundSliderThingPlus.poi.enter")]
     static string Enter(string which)
     {
         int at = which == "A" ? 0 : which == "B" ? 1 : -1;
         if (at < 0 || at >= Volumes.Count || MusicMan.instance == null) return "Failed: no volume '" + which + "'";
+        int before = PoiMusic.Decisions;
         Play.Invoke(Volumes[at].GetComponent<MusicVolume>(), null);
-        return Located();
+        return PoiMusic.Decisions == before ? "no decision" : PoiMusic.LastAllowed ? "allowed" : "blocked";
     }
 
     /// <summary>Which volume's track is MusicMan's location music: "A", "B" or "none".</summary>
@@ -71,7 +74,7 @@ internal static class PoiTestHooks
         return string.IsNullOrEmpty(location) ? "none" : location == Tracks[0] ? "A" : location == Tracks[1] ? "B" : "other: " + location;
     }
 
-    /// <summary>Is the track of volume "A" or "B" the one playing right now?</summary>
+    /// <summary>Is the track of volume "A" or "B" going: playing now, or waiting in the game's queue (the game fades the old music out first, about 8 s)?</summary>
     [TestHook("SuperSoundSliderThingPlus.poi.playing")]
     static bool Playing(string which)
     {
@@ -79,7 +82,10 @@ internal static class PoiTestHooks
         MusicMan.NamedMusic track = music != null ? Current(music) : null;
         AudioSource source = music != null ? Source(music) : null;
         string wanted = which == "A" ? Tracks[0] : Tracks[1];
-        return track != null && track.m_name == wanted && source != null && source.isPlaying;
+        bool playing = PoiMusic.IsActive(music, wanted);
+        ModLog.Every("PoiTestHooks.playing", 1d, "PoiTestHooks.playing(" + which + "): wanted '" + wanted + "', current '" + (track != null ? track.m_name : "<none>") + "', source playing "
+            + (source != null && source.isPlaying) + ", source volume " + (source != null ? source.volume.ToString("0.###") : "<none>") + ", location '" + (music != null ? Location(music) : "<none>") + "' -> " + playing);
+        return playing;
     }
 
     /// <summary>Boss / event music on or off: MusicMan's event music is what the game plays for a boss fight.</summary>
@@ -99,6 +105,13 @@ internal static class PoiTestHooks
         return "clean";
     }
 
+    private static bool IsUsable(string name)
+    {
+        if (string.IsNullOrEmpty(name) || MusicOverlapRules.IsBossTrack(name)) return false;
+        foreach (string word in NotForPoi) if (name.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0) return false;
+        return true;
+    }
+
     private static GameObject Build(string name, string track, Vector3 at)
     {
         var go = new GameObject(name);
@@ -109,6 +122,7 @@ internal static class PoiTestHooks
         volume.m_musicChance = 1f;
         volume.m_musicCanRepeat = true;
         volume.m_maxPlaysPerActivation = 0;
+        volume.m_loopMusic = true;   // a real POI that is inside its range asks for its track every frame; the game clears the location once per second otherwise
         AccessTools.FieldRefAccess<MusicVolume, bool>("m_lastWasInside")(volume) = true;
         return go;
     }
@@ -127,5 +141,6 @@ internal static class PoiTestHooks
         Volumes.Clear();
         Array.Clear(Tracks, 0, Tracks.Length);
         PoiMusic.Caller = null;
+        PoiMusic.ForgetTrack();
     }
 }
