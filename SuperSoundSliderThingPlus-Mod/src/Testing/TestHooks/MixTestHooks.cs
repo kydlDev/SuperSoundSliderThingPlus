@@ -94,7 +94,7 @@ internal static class MixTestHooks
         float sfx = float.NaN, gui = float.NaN;
         if (mixer != null) { mixer.GetFloat("SfxVol", out sfx); mixer.GetFloat("GuiVol", out gui); }
         var others = new System.Collections.Generic.Dictionary<string, int>();
-        foreach (AudioSource src in UnityEngine.Object.FindObjectsOfType<AudioSource>())
+        foreach (AudioSource src in UnityEngine.Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
         {
             if (src == null || !src.isPlaying || src.gameObject == _tone) continue;
             string g = src.outputAudioMixerGroup != null ? src.outputAudioMixerGroup.name : "none";
