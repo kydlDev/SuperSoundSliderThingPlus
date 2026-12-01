@@ -69,12 +69,12 @@ public class ManifestTests
     }
 
     [Test]
-    public void Manifest_Dependencies_UseFormatAndContainBepInExAndNoJotunn()
+    public void Manifest_Dependencies_UseFormatAndContainBepInExAndKydlDevOnly()
     {
         var deps = Dependencies();
         foreach (var d in deps) Assert.That(DependencyFormat.IsMatch(d), Is.True, "bad dependency string: " + d);
         Assert.That(deps.Any(d => d.IndexOf("BepInExPack_Valheim", StringComparison.OrdinalIgnoreCase) >= 0), Is.True);
-        Assert.That(deps.Any(d => d.IndexOf("Jotunn", StringComparison.OrdinalIgnoreCase) >= 0), Is.False, "KydlCore 1.2.0: no KydlDev mod depends on Jotunn");
+        Assert.That(deps.Where(d => d.IndexOf("BepInExPack_Valheim", StringComparison.OrdinalIgnoreCase) < 0 && !d.StartsWith("KydlDev-", StringComparison.OrdinalIgnoreCase)), Is.Empty, "D-181: only BepInEx and KydlDev mods as dependencies");
     }
 
     /// The KydlCore version asked for by the plugin attribute: [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "x.y.z")] (or the GUID text).
