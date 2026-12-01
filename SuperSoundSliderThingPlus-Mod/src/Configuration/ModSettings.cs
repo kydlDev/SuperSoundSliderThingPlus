@@ -47,7 +47,7 @@ internal static class ModSettings
     /// Do the [Special adjustments] sliders (Portal, Shield Generator, Weather, Wolf Pup, Chicken Love) work? Enable Mod AND Enable Special Adjustments.
     public static bool SpecialOn { get { return On && (SpecialEnable == null || SpecialEnable.Value); } }
 
-    /// Does the POI music rule work? Enable Mod AND Enable POI Music; read at call time.
+    /// Does the POI music rule work? Enable Mod AND Enable POI Music Adjustments; read at call time.
     public static bool PoiMusicOn { get { return On && (PoiMusicEnable == null || PoiMusicEnable.Value); } }
 
     /// Do the player's own sound sliders work? Enable Mod AND Enable Custom Sounds; read at call time.
@@ -110,7 +110,7 @@ private static bool Old(ConfigFile c, params string[] sectionAndKey)
             "The sliders of [Game menu sounds] (Master, Music, Sound Effects mute) work. Off = they do nothing and the game's own volumes stay as they are.");
         SpecialEnable = c.Bind("General", "Enable Special Adjustments", true,
             "The sliders of [Special adjustments] (Portal, Shield Generator, Weather, Wolf Pup, Chicken Love mute) work. Off = those sounds are left alone.");
-        PoiMusicEnable = c.Bind("General", "Enable POI Music", true,
+        PoiMusicEnable = c.Bind("General", "Enable POI Music Adjustments", true,
             "Points of interest (memorials, villages, ruins ...) that are close together no longer play their music on top of each other: [Music] POI music overlap decides which one plays. Off = the game's own behaviour.");
         CustomSoundsEnable = c.Bind("General", "Enable Custom Sounds", true,
             "The sliders of [Custom sounds] (one mute slider for each sound name you write there) work. Off = those sounds are left alone.");

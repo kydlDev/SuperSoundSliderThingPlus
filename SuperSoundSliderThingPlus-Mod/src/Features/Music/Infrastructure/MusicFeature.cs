@@ -6,7 +6,7 @@ using SuperSoundSliderThingPlus.Core;
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 
 /// <summary>
-/// The POI music feature adapter (1.0.3): the Harmony patches in Integrations/Harmony act only while it runs. Gate: Enable Mod AND [General] Enable POI Music,
+/// The POI music feature adapter (1.0.3): the Harmony patches in Integrations/Harmony act only while it runs. Gate: Enable Mod AND [General] Enable POI Music Adjustments,
 /// read at call time, so a change applies at once (the FeatureRegistry starts / stops it on every config change).
 /// </summary>
 internal sealed class MusicFeature : IFeature
