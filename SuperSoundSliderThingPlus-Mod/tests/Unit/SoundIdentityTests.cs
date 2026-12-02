@@ -11,6 +11,8 @@ public class SoundIdentityTests
     [TestCase("RandomAmbientBase(Clone)", "RandomAmbientBase(Clone)", "wind_gust_01", "randomambientbase/wind_gust_01")]
     [TestCase("SFX", "SFX", "tick", "sfx/tick")]
     [TestCase("SFX", "Bird, Big", "a,b;c", "sfx/bird_ big/a_b_c")]
+    [TestCase("SFX", "Audio", "x", "sfx/x")]
+    [TestCase("SFX", "Chicken", "x", "sfx/chicken/x")]
     [TestCase("SFX", null, null, "sfx")]
     public void Make_WidensOnlyGenericNames(string obj, string root, string clip, string expected)
         => Assert.That(SoundIdentity.Make(obj, root, clip), Is.EqualTo(expected));

@@ -26,6 +26,8 @@ internal static class ZsfxCustomUpdatePatch
         internal int CustomVersion = -1;       // CustomSounds.Version the custom factor was worked out with
         internal float CustomFactor = 1f;      // the player's own slider for this sound (1 = none)
         internal bool Listed;                  // written to the list of heard sounds
+        internal bool Generic;                 // the object name does not say what the sound is (worked out once)
+        internal AudioClip Clip;               // the clip the name was made with (compared by reference: the clip's name is a new string on every read)
         internal string ObjectName = string.Empty, RootName = string.Empty, ClipName = string.Empty;   // what the name was made from (a generic object name is widened with the owner and the clip)
         internal float LastScale = 1f;   // what the volume was multiplied by on the previous call (the heard audio was made with it)
     }
@@ -60,9 +62,11 @@ internal static class ZsfxCustomUpdatePatch
     /// <summary>A generic sound name (SFX, RandomAmbientBase) follows the clip that plays now; the custom factor is worked out again when the name changed.</summary>
     private static void Rename(SoundEntry entry, AudioSource source)
     {
-        string clip = source.clip != null ? source.clip.name : string.Empty;
-        if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Rename", 2d, $"SoundEntry.Rename(object={entry.ObjectName}, clip={clip}, known clip={entry.ClipName})");
-        if (clip == entry.ClipName || !SoundIdentity.IsGeneric(CustomSoundRules.Normalise(entry.ObjectName))) { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Rename:64", 2d, $"SoundEntry.Rename: returns (line 64) - unchanged, name={entry.Name}"); return; }
+        AudioClip current = source.clip;
+        if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Rename", 2d, $"SoundEntry.Rename(object={entry.ObjectName}, clip={(current != null ? "set" : "none")}, known clip={entry.ClipName})");
+        if (current == entry.Clip || !entry.Generic) { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.Rename:64", 2d, $"SoundEntry.Rename: returns (line 64) - unchanged, name={entry.Name}"); return; }
+        entry.Clip = current;
+        string clip = current != null ? current.name : string.Empty;
         entry.ClipName = clip;
         entry.Name = SoundIdentity.Make(entry.ObjectName, entry.RootName, clip);
         entry.CustomVersion = -1;
@@ -107,7 +111,7 @@ internal static class ZsfxCustomUpdatePatch
         bool first = SoundRecorder.Record(sound, owner, category);
         if (first) ModLog.Verbose("ZsfxCustomUpdatePatch: new sound '" + sound + "' owner '" + owner + "' -> " + category);
         string root = sfx.transform.root != null ? sfx.transform.root.gameObject.name : string.Empty;
-        var made = new SoundEntry { Category = category, Name = SoundIdentity.Make(sound, root, string.Empty), ObjectName = sound, RootName = root };
+        var made = new SoundEntry { Category = category, Name = SoundIdentity.Make(sound, root, string.Empty), ObjectName = sound, RootName = root, Generic = SoundIdentity.IsGeneric(CustomSoundRules.Normalise(sound)) };
         { if (RuleLog.IsOn()) ModLog.Every("SoundEntry.ClassifyNew:109", 2d, $"SoundEntry.ClassifyNew: returns entry (line 109) - name={made.Name}, category={category}"); return made; }
     }
 }
