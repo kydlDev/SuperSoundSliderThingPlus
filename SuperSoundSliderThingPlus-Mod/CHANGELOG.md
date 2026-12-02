@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 ## 1.0.3
 
@@ -10,7 +10,13 @@
 
 ### Changed
 - Needs KydlCore 1.2.2 or newer.
-- The FAQ has 14 questions.
+- The README and the FAQ are brought up to date; the FAQ has 17 questions.
+
+### Testing
+- Unit tests: 257 passed.
+- Integration tests: 56 passed.
+- TestLab tests: 28 in the full suite, three green full runs in a row on this build (runs cfg-1, cfg-2, cfg-3, 2026-12-02), all KydlDev mods loaded, no errors from SuperSoundSliderThingPlus.
+- Visual tests: 0 (no own icons or viewers).
 
 ## 1.0.2
 

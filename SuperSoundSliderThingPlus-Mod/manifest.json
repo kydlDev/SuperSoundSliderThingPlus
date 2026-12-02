@@ -2,7 +2,7 @@
   "name": "SuperSoundSliderThingPlus",
   "version_number": "1.0.3",
   "website_url": "",
-  "description": "Mute sliders for Valheim audio: master, music, sound effects, weather, wolf pups, shield generator, chicken love, portals. Synced with the game's own volumes.",
+  "description": "Mute sliders for Valheim audio: master, music, effects, weather, wolf pups, shield generator, chicken love, portals, your own sounds. No overlapping POI music.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360",
     "KydlDev-KydlCore-1.2.2"
