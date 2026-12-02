@@ -48,7 +48,7 @@ internal static class ZsfxCustomUpdatePatch
         if (!entry.Listed && SoundList.On && ___m_audioSource.isPlaying)
         {
             entry.Listed = true;
-            SoundList.Add(SoundList.KindSound, entry.Name);
+            SoundList.Add(SoundList.KindSound, entry.Generic ? entry.Name : __instance.gameObject.name);
         }
 
         float scale = SoundLevels.Factor(entry.Category) * CustomFactorOf(entry) * LoudnessEqualizer.GainFor(___m_audioSource.clip);
