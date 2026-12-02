@@ -12,6 +12,8 @@
   <ItemGroup>
     <!-- KydlCore.Core (shared pure contracts): the mod's pure files use it -->
     <Compile Include="$(MSBuildThisFileDirectory)..\..\..\..\KydlCore\KydlCore-Mod\src\Shared\Core\**\*.cs" Link="Kydl\Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- KydlCore's CoreLog shows values with KydlCore.Ui.ShownText (a single game-free file) -->
+    <Compile Include="$(MSBuildThisFileDirectory)..\..\..\..\KydlCore\KydlCore-Mod\src\Shared\Ui\ShownText.cs" Link="Kydl\Ui\ShownText.cs" />
     <!-- the mod's pure layers (Domain / Application / Execution): everything linked must compile without Unity. Add single files instead if a layer drags in the engine. -->
     <Compile Include="..\..\src\Features\*\Domain\**\*.cs" Link="Mod\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\..\src\Core\RuleLog.cs" Link="Mod\Core\RuleLog.cs" />

@@ -34,7 +34,7 @@ internal static class SoundIdentity
         string owner = CustomSoundRules.Normalise(rootName);
         string clip = CustomSoundRules.Normalise(clipName).Replace(',', '_').Replace(';', '_');
         string result = name;
-        if (owner.Length > 0 && owner != name && !IsGeneric(owner)) result += "/" + owner.Replace(',', '_').Replace(';', '_');
+        if (!IsGeneric(owner)) result += "/" + owner.Replace(',', '_').Replace(';', '_');
         if (clip.Length > 0 && clip != name) result += "/" + clip;
         { if (RuleLog.IsOn()) RuleLog.Every("SoundIdentity.Make:43", 2d, $"SoundIdentity.Make: returns {result} (line 43) - inputs (objectName={objectName}, rootName={rootName}, clipName={clipName})"); return result; }
     }

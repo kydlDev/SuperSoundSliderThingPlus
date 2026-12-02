@@ -45,4 +45,18 @@ public class SoundRulesBenchmarks
     /// <summary>Classifying a new sound (once per sound).</summary>
     [Benchmark]
     public int Classify() => (int)SoundClassifier.Classify(_sound, _owner);
+
+    private static readonly string[] CustomNames = { "sfx_wolf_haul", "sfx_fire", "hen", "randomambientbase/wind", "boar" };
+
+    /// <summary>Matching a sound against the player's own slider names (once per sound, again when a slider is added or removed).</summary>
+    [Benchmark]
+    public int CustomMatch() => CustomSoundRules.BestMatch(CustomNames, CustomSoundRules.Normalise(_sound));
+
+    /// <summary>Widening a generic name with owner and clip (once per sound, and when a generic sound plays another clip).</summary>
+    [Benchmark]
+    public string Identity() => SoundIdentity.Make("SFX", _owner, "hen_cluck");
+
+    /// <summary>The English name (once per sound listed, once per slider).</summary>
+    [Benchmark]
+    public string English() => SoundEnglish.Of(CustomSoundRules.Normalise(_sound));
 }
