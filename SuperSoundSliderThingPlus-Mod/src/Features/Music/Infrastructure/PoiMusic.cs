@@ -80,7 +80,7 @@ internal static class PoiMusic
         Decisions++;
         LastAllowed = allow;
         Report(name, allow, mode, boss, otherPlaying, own, nearest, current);
-        { var returnedAt72 = allow; if (RuleLog.IsOn()) ModLog.Verbose($"PoiMusic.Allow: returns {returnedAt72} (line 72)"); return returnedAt72; }
+        { var allowResult = allow; if (RuleLog.IsOn()) ModLog.Verbose($"PoiMusic.Allow: returns {allowResult} (line 72)"); return allowResult; }
     }
 
     /// <summary>
@@ -121,7 +121,7 @@ internal static class PoiMusic
             float d = Vector3.Distance(v.transform.position, at);
             if (d < nearest) nearest = d;
         }
-        { var returnedAt86 = nearest; if (RuleLog.IsOn()) ModLog.Verbose($"PoiMusic.NearestOther: returns {returnedAt86} (line 86)"); return returnedAt86; }
+        { var nearestOtherResult = nearest; if (RuleLog.IsOn()) ModLog.Verbose($"PoiMusic.NearestOther: returns {nearestOtherResult} (line 86)"); return nearestOtherResult; }
     }
 
     private static void Report(string name, bool allow, MusicOverlapMode mode, bool boss, bool otherPlaying, float own, float nearest, string current)
@@ -155,6 +155,6 @@ internal static class PoiMusic
         _lastOutcome = string.Empty;
         _poiTrack = string.Empty;
         _poiTrackAt = -100f;
-        { var returnedAt109 = Volumes.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"PoiMusic.Reset: returns {returnedAt109} (line 109)"); return returnedAt109; }
+        { var reset = Volumes.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"PoiMusic.Reset: returns {reset} (line 109)"); return reset; }
     }
 }

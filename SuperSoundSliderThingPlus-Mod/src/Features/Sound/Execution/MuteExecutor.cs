@@ -28,8 +28,8 @@ internal sealed class MuteExecutor
     internal OperationResponse<float> Apply(SoundSlider slider, float level)
     {
         if (RuleLog.IsOn()) RuleLog.Every("MuteExecutor.Apply", 2d, $"MuteExecutor.Apply(slider={slider}, level={level})");
-        if (!_owner.IsOwner) { var returnedAt31 = OperationResponse<float>.Rejected(NotOwner); if (RuleLog.IsOn()) RuleLog.Every("MuteExecutor.Apply:31", 2d, $"MuteExecutor.Apply: returns {returnedAt31} (line 31)"); return returnedAt31; }
+        if (!_owner.IsOwner) { var rejected = OperationResponse<float>.Rejected(NotOwner); if (RuleLog.IsOn()) RuleLog.Every("MuteExecutor.Apply:31", 2d, $"MuteExecutor.Apply: returns {rejected} (line 31)"); return rejected; }
         _apply(slider, level);
-        { var returnedAt33 = OperationResponse<float>.Success(level, Applied); if (RuleLog.IsOn()) RuleLog.Every("MuteExecutor.Apply:33", 2d, $"MuteExecutor.Apply: returns {returnedAt33} (line 33)"); return returnedAt33; }
+        { var applyResult = OperationResponse<float>.Success(level, Applied); if (RuleLog.IsOn()) RuleLog.Every("MuteExecutor.Apply:33", 2d, $"MuteExecutor.Apply: returns {applyResult} (line 33)"); return applyResult; }
     }
 }

@@ -31,6 +31,6 @@ internal sealed class SetMuteHandler : ICommandHandler<SetMuteCommand, float>
     {
         if (RuleLog.IsOn()) RuleLog.Verbose($"SetMuteHandler.Handle(command={command})");
         var decision = _pipeline.Run(command);
-        { var returnedAt34 = decision.IsSuccess ? _executor.Apply(command.Slider, decision.Value) : decision; if (RuleLog.IsOn()) RuleLog.Verbose($"SetMuteHandler.Handle: returns {returnedAt34} (line 34)"); return returnedAt34; }
+        { var handle = decision.IsSuccess ? _executor.Apply(command.Slider, decision.Value) : decision; if (RuleLog.IsOn()) RuleLog.Verbose($"SetMuteHandler.Handle: returns {handle} (line 34)"); return handle; }
     }
 }

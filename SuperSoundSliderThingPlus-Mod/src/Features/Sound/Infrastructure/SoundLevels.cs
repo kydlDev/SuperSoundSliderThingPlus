@@ -33,7 +33,7 @@ internal static class SoundLevels
         if (RuleLog.IsOn()) ModLog.Every("SoundLevels.UngroupedMasterFactor", 2d, $"SoundLevels.UngroupedMasterFactor: feature={(SoundFeature.Instance != null)}, running={(SoundFeature.Instance != null && SoundFeature.Instance.Running)}");
         SoundFeature feature = SoundFeature.Instance;
         if (feature == null || !feature.Running) { if (RuleLog.IsOn()) ModLog.Every("SoundLevels.UngroupedMasterFactor:35", 2d, $"SoundLevels.UngroupedMasterFactor: returns 1f (line 35) - when feature == null || !feature.Running: feature={(feature)}"); return 1f; }
-        { var returnedAt36 = Mathf.Sqrt(Integrations.Valheim.GameVolume.Master()); if (RuleLog.IsOn()) ModLog.Every("SoundLevels.UngroupedMasterFactor:36", 2d, $"SoundLevels.UngroupedMasterFactor: returns {returnedAt36} (line 36)"); return returnedAt36; }
+        { var sqrt = Mathf.Sqrt(Integrations.Valheim.GameVolume.Master()); if (RuleLog.IsOn()) ModLog.Every("SoundLevels.UngroupedMasterFactor:36", 2d, $"SoundLevels.UngroupedMasterFactor: returns {sqrt} (line 36)"); return sqrt; }
     }
 
     /// <summary>The mute level (percent) of one category slider; 0 while the config is not bound yet.</summary>
@@ -45,14 +45,14 @@ internal static class SoundLevels
         if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf", 2d, $"SoundLevels.EntryOf(slider={slider})");
         switch (slider)
         {
-            case SoundSlider.Master: { var returnedAt48 = ModSettings.MasterMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:48", 2d, $"SoundLevels.EntryOf: returns {returnedAt48} (line 48)"); return returnedAt48; }
-            case SoundSlider.Weather: { var returnedAt49 = ModSettings.WeatherMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:49", 2d, $"SoundLevels.EntryOf: returns {returnedAt49} (line 49)"); return returnedAt49; }
-            case SoundSlider.WolfPup: { var returnedAt50 = ModSettings.WolfPupMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:50", 2d, $"SoundLevels.EntryOf: returns {returnedAt50} (line 50)"); return returnedAt50; }
-            case SoundSlider.ShieldGenerator: { var returnedAt51 = ModSettings.ShieldGeneratorMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:51", 2d, $"SoundLevels.EntryOf: returns {returnedAt51} (line 51)"); return returnedAt51; }
-            case SoundSlider.ChickenLove: { var returnedAt52 = ModSettings.ChickenLoveMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:52", 2d, $"SoundLevels.EntryOf: returns {returnedAt52} (line 52)"); return returnedAt52; }
-            case SoundSlider.Portal: { var returnedAt53 = ModSettings.PortalMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:53", 2d, $"SoundLevels.EntryOf: returns {returnedAt53} (line 53)"); return returnedAt53; }
-            case SoundSlider.Music: { var returnedAt54 = ModSettings.MusicMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:54", 2d, $"SoundLevels.EntryOf: returns {returnedAt54} (line 54)"); return returnedAt54; }
-            default: { var returnedAt55 = ModSettings.EffectsMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:55", 2d, $"SoundLevels.EntryOf: returns {returnedAt55} (line 55)"); return returnedAt55; }
+            case SoundSlider.Master: { var entryOf = ModSettings.MasterMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:48", 2d, $"SoundLevels.EntryOf: returns {entryOf} (line 48)"); return entryOf; }
+            case SoundSlider.Weather: { var entryOfResult = ModSettings.WeatherMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:49", 2d, $"SoundLevels.EntryOf: returns {entryOfResult} (line 49)"); return entryOfResult; }
+            case SoundSlider.WolfPup: { var entryOfValue = ModSettings.WolfPupMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:50", 2d, $"SoundLevels.EntryOf: returns {entryOfValue} (line 50)"); return entryOfValue; }
+            case SoundSlider.ShieldGenerator: { var entryOf2 = ModSettings.ShieldGeneratorMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:51", 2d, $"SoundLevels.EntryOf: returns {entryOf2} (line 51)"); return entryOf2; }
+            case SoundSlider.ChickenLove: { var entryOf3 = ModSettings.ChickenLoveMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:52", 2d, $"SoundLevels.EntryOf: returns {entryOf3} (line 52)"); return entryOf3; }
+            case SoundSlider.Portal: { var entryOf4 = ModSettings.PortalMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:53", 2d, $"SoundLevels.EntryOf: returns {entryOf4} (line 53)"); return entryOf4; }
+            case SoundSlider.Music: { var entryOf5 = ModSettings.MusicMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:54", 2d, $"SoundLevels.EntryOf: returns {entryOf5} (line 54)"); return entryOf5; }
+            default: { var entryOf6 = ModSettings.EffectsMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:55", 2d, $"SoundLevels.EntryOf: returns {entryOf6} (line 55)"); return entryOf6; }
         }
     }
 
@@ -64,12 +64,12 @@ internal static class SoundLevels
         if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider", 2d, $"SoundLevels.ToSlider(category={category})");
         switch (category)
         {
-            case SoundCategory.Weather: { var returnedAt67 = SoundSlider.Weather; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:67", 2d, $"SoundLevels.ToSlider: returns {returnedAt67} (line 67)"); return returnedAt67; }
-            case SoundCategory.WolfPup: { var returnedAt68 = SoundSlider.WolfPup; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:68", 2d, $"SoundLevels.ToSlider: returns {returnedAt68} (line 68)"); return returnedAt68; }
-            case SoundCategory.ShieldGenerator: { var returnedAt69 = SoundSlider.ShieldGenerator; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:69", 2d, $"SoundLevels.ToSlider: returns {returnedAt69} (line 69)"); return returnedAt69; }
-            case SoundCategory.ChickenLove: { var returnedAt70 = SoundSlider.ChickenLove; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:70", 2d, $"SoundLevels.ToSlider: returns {returnedAt70} (line 70)"); return returnedAt70; }
-            case SoundCategory.Portal: { var returnedAt71 = SoundSlider.Portal; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:71", 2d, $"SoundLevels.ToSlider: returns {returnedAt71} (line 71)"); return returnedAt71; }
-            default: { var returnedAt72 = SoundSlider.Effects; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:72", 2d, $"SoundLevels.ToSlider: returns {returnedAt72} (line 72)"); return returnedAt72; }
+            case SoundCategory.Weather: { var toSlider = SoundSlider.Weather; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:67", 2d, $"SoundLevels.ToSlider: returns {toSlider} (line 67)"); return toSlider; }
+            case SoundCategory.WolfPup: { var toSliderResult = SoundSlider.WolfPup; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:68", 2d, $"SoundLevels.ToSlider: returns {toSliderResult} (line 68)"); return toSliderResult; }
+            case SoundCategory.ShieldGenerator: { var toSliderValue = SoundSlider.ShieldGenerator; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:69", 2d, $"SoundLevels.ToSlider: returns {toSliderValue} (line 69)"); return toSliderValue; }
+            case SoundCategory.ChickenLove: { var toSlider2 = SoundSlider.ChickenLove; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:70", 2d, $"SoundLevels.ToSlider: returns {toSlider2} (line 70)"); return toSlider2; }
+            case SoundCategory.Portal: { var toSlider3 = SoundSlider.Portal; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:71", 2d, $"SoundLevels.ToSlider: returns {toSlider3} (line 71)"); return toSlider3; }
+            default: { var toSlider4 = SoundSlider.Effects; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:72", 2d, $"SoundLevels.ToSlider: returns {toSlider4} (line 72)"); return toSlider4; }
         }
     }
 

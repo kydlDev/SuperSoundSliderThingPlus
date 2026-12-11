@@ -81,20 +81,20 @@ internal static class SoundList
         Seen.Clear();
         _loaded = false;
         _fileFailed = false;
-        { var returnedAt52 = Seen.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.Reset: returns {returnedAt52} (line 52)"); return returnedAt52; }
+        { var reset = Seen.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.Reset: returns {reset} (line 52)"); return reset; }
     }
 
     private static string CleanName(string name)
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.CleanName(name={name})");
-        { var returnedAt58 = (name ?? string.Empty).Replace("(Clone)", string.Empty).Replace("(clone)", string.Empty).Trim(); if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.CleanName: returns {returnedAt58} (line 58)"); return returnedAt58; }
+        { var cleanName = (name ?? string.Empty).Replace("(Clone)", string.Empty).Replace("(clone)", string.Empty).Trim(); if (RuleLog.IsOn()) ModLog.Verbose($"SoundList.CleanName: returns {cleanName} (line 58)"); return cleanName; }
     }
 
     private static string Path()
     {
         if (RuleLog.IsOn()) ModLog.Every("SoundList.Path", 2d, $"SoundList.Path(): cached={_path != null}");
         if (_path == null) _path = ModCache.File(Plugin.ModName, FileName);
-        { var returnedAt65 = _path; if (RuleLog.IsOn()) ModLog.Every("SoundList.Path:65", 2d, $"SoundList.Path: returns {returnedAt65} (line 65)"); return returnedAt65; }
+        { var pathResult = _path; if (RuleLog.IsOn()) ModLog.Every("SoundList.Path:65", 2d, $"SoundList.Path: returns {pathResult} (line 65)"); return pathResult; }
     }
 
     private static void Load()

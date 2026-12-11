@@ -16,8 +16,8 @@ internal static class ExampleRules
     internal static OperationResponse<float> Decide(float requested)
     {
         if (RuleLog.IsOn()) RuleLog.Verbose($"ExampleRules.Decide(requested={requested})");
-        if (float.IsNaN(requested) || float.IsInfinity(requested)) { var returnedAt19 = OperationResponse<float>.Rejected(NotANumber); if (RuleLog.IsOn()) RuleLog.Verbose($"ExampleRules.Decide: returns {returnedAt19} (line 19)"); return returnedAt19; }
+        if (float.IsNaN(requested) || float.IsInfinity(requested)) { var decide = OperationResponse<float>.Rejected(NotANumber); if (RuleLog.IsOn()) RuleLog.Verbose($"ExampleRules.Decide: returns {decide} (line 19)"); return decide; }
         float value = requested < Min ? Min : requested > Max ? Max : requested;
-        { var returnedAt21 = OperationResponse<float>.Success(value, System.Math.Abs(value - requested) < 1e-6f ? InRange : Clamped); if (RuleLog.IsOn()) RuleLog.Verbose($"ExampleRules.Decide: returns {returnedAt21} (line 21)"); return returnedAt21; }
+        { var decideResult = OperationResponse<float>.Success(value, System.Math.Abs(value - requested) < 1e-6f ? InRange : Clamped); if (RuleLog.IsOn()) RuleLog.Verbose($"ExampleRules.Decide: returns {decideResult} (line 21)"); return decideResult; }
     }
 }

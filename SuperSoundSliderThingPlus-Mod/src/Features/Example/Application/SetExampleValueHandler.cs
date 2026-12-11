@@ -31,6 +31,6 @@ internal sealed class SetExampleValueHandler : ICommandHandler<SetExampleValueCo
     {
         if (RuleLog.IsOn()) RuleLog.Verbose($"SetExampleValueHandler.Handle(command={command})");
         var decision = _pipeline.Run(command);
-        { var returnedAt34 = decision.IsSuccess ? _executor.Apply(decision.Value) : decision; if (RuleLog.IsOn()) RuleLog.Verbose($"SetExampleValueHandler.Handle: returns {returnedAt34} (line 34)"); return returnedAt34; }
+        { var handle = decision.IsSuccess ? _executor.Apply(decision.Value) : decision; if (RuleLog.IsOn()) RuleLog.Verbose($"SetExampleValueHandler.Handle: returns {handle} (line 34)"); return handle; }
     }
 }

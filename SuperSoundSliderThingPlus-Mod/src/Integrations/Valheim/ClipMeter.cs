@@ -42,7 +42,7 @@ internal static class ClipMeter
     {
         if (RuleLog.IsOn()) ModLog.Every("ClipMeter.RmsOf", 2d, $"ClipMeter.RmsOf(clip={clip})");
         LoudnessEstimate estimate = clip == null ? null : EstimateFor(clip, false);
-        { var returnedAt45 = estimate != null && estimate.IsReady ? estimate.Rms : Unknown; if (RuleLog.IsOn()) ModLog.Every("ClipMeter.RmsOf:45", 2d, $"ClipMeter.RmsOf: returns {returnedAt45} (line 45)"); return returnedAt45; }
+        { var rmsOf = estimate != null && estimate.IsReady ? estimate.Rms : Unknown; if (RuleLog.IsOn()) ModLog.Every("ClipMeter.RmsOf:45", 2d, $"ClipMeter.RmsOf: returns {rmsOf} (line 45)"); return rmsOf; }
     }
 
     /// <summary>Forgets every estimate (tests).</summary>
@@ -50,7 +50,7 @@ internal static class ClipMeter
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"ClipMeter.Clear: forgetting {Estimates.Count} clip estimate(s)");
         Estimates.Clear();
-        { var returnedAt53 = Estimates.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"ClipMeter.Clear: returns {returnedAt53} (line 53)"); return returnedAt53; }
+        { var clear = Estimates.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"ClipMeter.Clear: returns {clear} (line 53)"); return clear; }
     }
 
     private static LoudnessEstimate EstimateFor(AudioClip clip, bool create)
@@ -58,10 +58,10 @@ internal static class ClipMeter
         if (RuleLog.IsOn()) ModLog.Every("ClipMeter.EstimateFor", 2d, $"ClipMeter.EstimateFor(clip={clip}, create={create})");
         int id = clip.GetInstanceID();
         LoudnessEstimate estimate;
-        if (Estimates.TryGetValue(id, out estimate)) { var returnedAt61 = estimate; if (RuleLog.IsOn()) ModLog.Every("ClipMeter.EstimateFor:61", 2d, $"ClipMeter.EstimateFor: returns {returnedAt61} (line 61)"); return returnedAt61; }
+        if (Estimates.TryGetValue(id, out estimate)) { var estimateFor = estimate; if (RuleLog.IsOn()) ModLog.Every("ClipMeter.EstimateFor:61", 2d, $"ClipMeter.EstimateFor: returns {estimateFor} (line 61)"); return estimateFor; }
         if (!create || Estimates.Count >= MaxClips) { if (RuleLog.IsOn()) ModLog.Every("ClipMeter.EstimateFor:62", 2d, $"ClipMeter.EstimateFor: returns null (line 62) - inputs (clip={clip}, create={create})"); return null; }
         estimate = new LoudnessEstimate();
         Estimates[id] = estimate;
-        { var returnedAt65 = estimate; if (RuleLog.IsOn()) ModLog.Every("ClipMeter.EstimateFor:65", 2d, $"ClipMeter.EstimateFor: returns {returnedAt65} (line 65)"); return returnedAt65; }
+        { var estimateForResult = estimate; if (RuleLog.IsOn()) ModLog.Every("ClipMeter.EstimateFor:65", 2d, $"ClipMeter.EstimateFor: returns {estimateForResult} (line 65)"); return estimateForResult; }
     }
 }

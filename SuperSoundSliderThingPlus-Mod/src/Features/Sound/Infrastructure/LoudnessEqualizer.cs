@@ -20,7 +20,7 @@ internal static class LoudnessEqualizer
     {
         if (RuleLog.IsOn()) ModLog.Every("LoudnessEqualizer.Active", 2d, $"LoudnessEqualizer.Active: feature={(SoundFeature.Instance != null)}, running={(SoundFeature.Instance != null && SoundFeature.Instance.Running)}, setting={(ModSettings.EqualizeLoudness != null && ModSettings.EqualizeLoudness.Value)}");
         SoundFeature feature = SoundFeature.Instance;
-        { var returnedAt23 = feature != null && feature.Running && ModSettings.EqualizeLoudness != null && ModSettings.EqualizeLoudness.Value; if (RuleLog.IsOn()) ModLog.Every("LoudnessEqualizer.Active:23", 2d, $"LoudnessEqualizer.Active: returns {returnedAt23} (line 23)"); return returnedAt23; }
+        { var active = feature != null && feature.Running && ModSettings.EqualizeLoudness != null && ModSettings.EqualizeLoudness.Value; if (RuleLog.IsOn()) ModLog.Every("LoudnessEqualizer.Active:23", 2d, $"LoudnessEqualizer.Active: returns {active} (line 23)"); return active; }
     }
 
     /// <summary>Expected outcome: a gain (1 = leave alone). Never throws; anything unusable (off, no clip, not learned yet, bad limits) is 1.</summary>
@@ -35,7 +35,7 @@ internal static class LoudnessEqualizer
             ModLog.Warn("LoudnessEqualizer: gain rejected - " + r.Reason + " (the clip is left alone)");
             return 1f;
         }
-        { var returnedAt38 = r.Value; if (RuleLog.IsOn()) ModLog.Every("LoudnessEqualizer.GainFor:38", 2d, $"LoudnessEqualizer.GainFor: returns {returnedAt38} (line 38)"); return returnedAt38; }
+        { var gainFor = r.Value; if (RuleLog.IsOn()) ModLog.Every("LoudnessEqualizer.GainFor:38", 2d, $"LoudnessEqualizer.GainFor: returns {gainFor} (line 38)"); return gainFor; }
     }
 
     /// <summary>Lets the meter hear one block of a playing source. `playedVolume` is the volume the source had when the heard block was made.</summary>

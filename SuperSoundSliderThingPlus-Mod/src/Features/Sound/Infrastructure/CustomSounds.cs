@@ -32,7 +32,7 @@ internal static class CustomSounds
         if (RuleLog.IsOn()) ModLog.Verbose($"CustomSounds.Initialize(config={config})");
         _config = config;
         _config.SettingChanged += (s, e) => _stale = true;
-        { var returnedAt34 = Sync(); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Initialize:34", 2d, $"CustomSounds.Initialize: returns {returnedAt34} (line 34)"); return returnedAt34; }
+        { var sync = Sync(); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Initialize:34", 2d, $"CustomSounds.Initialize: returns {sync} (line 34)"); return sync; }
     }
 
     /// <summary>The names that have a slider, in the order they were written.</summary>
@@ -40,7 +40,7 @@ internal static class CustomSounds
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"CustomSounds.Names(): {_names.Count} name(s), stale={_stale}");
         Ensure();
-        { var returnedAt42 = new List<string>(_names); if (RuleLog.IsOn()) ModLog.Verbose($"CustomSounds.Names: returns {returnedAt42} (line 42)"); return returnedAt42; }
+        { var namesResult = new List<string>(_names); if (RuleLog.IsOn()) ModLog.Verbose($"CustomSounds.Names: returns {namesResult} (line 42)"); return namesResult; }
     }
 
     /// <summary>
@@ -55,7 +55,7 @@ internal static class CustomSounds
         int at = CustomSoundRules.BestMatch(_names, normalisedSound);
         ConfigEntry<float> entry;
         if (at < 0 || !Bound.TryGetValue(_names[at], out entry)) { if (RuleLog.IsOn()) ModLog.Every("CustomSounds.FactorFor:56", 2d, $"CustomSounds.FactorFor: returns 1f (line 56) - inputs (normalisedSound={normalisedSound})"); return 1f; }
-        { var returnedAt57 = CustomSoundRules.Factor(entry.Value); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.FactorFor:57", 2d, $"CustomSounds.FactorFor: returns {returnedAt57} (line 57)"); return returnedAt57; }
+        { var factorFor = CustomSoundRules.Factor(entry.Value); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.FactorFor:57", 2d, $"CustomSounds.FactorFor: returns {factorFor} (line 57)"); return factorFor; }
     }
 
     /// <summary>The slider entry of a name (null when the name has none).</summary>
@@ -77,7 +77,7 @@ internal static class CustomSounds
         if (!CustomSoundRules.IsValid(wanted)) { if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Add:65", 2d, $"CustomSounds.Add: returns false (line 65) - inputs (name={name})"); return false; }
         ModSettings.CustomSoundNames.Value = CustomSoundRules.AddName(ModSettings.CustomSoundNames.Value, wanted);
         Sync();
-        { var returnedAt68 = Bound.ContainsKey(wanted); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Add:68", 2d, $"CustomSounds.Add: returns {returnedAt68} (line 68)"); return returnedAt68; }
+        { var containsKey = Bound.ContainsKey(wanted); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Add:68", 2d, $"CustomSounds.Add: returns {containsKey} (line 68)"); return containsKey; }
     }
 
     /// <summary>Removes a name and its slider. Expected outcome: true when the name was there.</summary>
@@ -88,7 +88,7 @@ internal static class CustomSounds
         bool was = Bound.ContainsKey(wanted);
         ModSettings.CustomSoundNames.Value = CustomSoundRules.RemoveName(ModSettings.CustomSoundNames.Value, wanted);
         Sync();
-        { var returnedAt79 = was && !Bound.ContainsKey(wanted); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Remove:79", 2d, $"CustomSounds.Remove: returns {returnedAt79} (line 79)"); return returnedAt79; }
+        { var remove = was && !Bound.ContainsKey(wanted); if (RuleLog.IsOn()) ModLog.Every("CustomSounds.Remove:79", 2d, $"CustomSounds.Remove: returns {remove} (line 79)"); return remove; }
     }
 
     /// <summary>

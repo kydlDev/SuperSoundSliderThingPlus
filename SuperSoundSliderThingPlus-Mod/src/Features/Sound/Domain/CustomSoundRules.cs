@@ -29,7 +29,7 @@ internal static class CustomSoundRules
         if (RuleLog.IsOn()) RuleLog.Verbose($"CustomSoundRules.IsValid(name={name})");
         if (name == null || name.Length < MinLength || name.Length > MaxLength) return false;
         if (name.IndexOfAny(Forbidden) >= 0) { if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.IsValid:31", 2d, $"CustomSoundRules.IsValid: returns false (line 31) - inputs (name={name})"); return false; }
-        { var returnedAt32 = !string.Equals(name, ListKey, StringComparison.OrdinalIgnoreCase); if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.IsValid:32", 2d, $"CustomSoundRules.IsValid: returns {returnedAt32} (line 32)"); return returnedAt32; }
+        { var isValid = !string.Equals(name, ListKey, StringComparison.OrdinalIgnoreCase); if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.IsValid:32", 2d, $"CustomSoundRules.IsValid: returns {isValid} (line 32)"); return isValid; }
     }
 
     /// <summary>Expected outcome: the usable names of the text, normalised, without duplicates, in the order written, at most <see cref="MaxNames"/>.</summary>
@@ -37,13 +37,13 @@ internal static class CustomSoundRules
     {
         if (RuleLog.IsOn()) RuleLog.Verbose($"CustomSoundRules.ParseList(text={text})");
         var names = new List<string>();
-        if (string.IsNullOrWhiteSpace(text)) { var returnedAt40 = names; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.ParseList:40", 2d, $"CustomSoundRules.ParseList: returns {returnedAt40} (line 40)"); return returnedAt40; }
+        if (string.IsNullOrWhiteSpace(text)) { var parseList = names; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.ParseList:40", 2d, $"CustomSoundRules.ParseList: returns {parseList} (line 40)"); return parseList; }
         foreach (string part in text.Split(Separators, StringSplitOptions.RemoveEmptyEntries))
         {
             string name = Normalise(part);
             if (IsValid(name) && !names.Contains(name) && names.Count < MaxNames) names.Add(name);
         }
-        { var returnedAt46 = names; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.ParseList:46", 2d, $"CustomSoundRules.ParseList: returns {returnedAt46} (line 46)"); return returnedAt46; }
+        { var parseListResult = names; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.ParseList:46", 2d, $"CustomSoundRules.ParseList: returns {parseListResult} (line 46)"); return parseListResult; }
     }
 
     /// <summary>Expected outcome: the text with the name added (written the way the list is written: "a, b"); unchanged for an unusable or known name.</summary>
@@ -52,9 +52,9 @@ internal static class CustomSoundRules
         if (RuleLog.IsOn()) RuleLog.Verbose($"CustomSoundRules.AddName(text={text}, name={name})");
         string wanted = Normalise(name);
         List<string> names = ParseList(text);
-        if (!IsValid(wanted) || names.Contains(wanted) || names.Count >= MaxNames) { var returnedAt55 = text ?? string.Empty; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.AddName:55", 2d, $"CustomSoundRules.AddName: returns {returnedAt55} (line 55)"); return returnedAt55; }
+        if (!IsValid(wanted) || names.Contains(wanted) || names.Count >= MaxNames) { var addName = text ?? string.Empty; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.AddName:55", 2d, $"CustomSoundRules.AddName: returns {addName} (line 55)"); return addName; }
         names.Add(wanted);
-        { var returnedAt57 = string.Join(", ", names.ToArray()); if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.AddName:57", 2d, $"CustomSoundRules.AddName: returns {returnedAt57} (line 57)"); return returnedAt57; }
+        { var join = string.Join(", ", names.ToArray()); if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.AddName:57", 2d, $"CustomSoundRules.AddName: returns {join} (line 57)"); return join; }
     }
 
     /// <summary>Expected outcome: the text without the name (rewritten as "a, b"); unchanged when the name is not in it.</summary>
@@ -63,8 +63,8 @@ internal static class CustomSoundRules
         if (RuleLog.IsOn()) RuleLog.Verbose($"CustomSoundRules.RemoveName(text={text}, name={name})");
         string wanted = Normalise(name);
         List<string> names = ParseList(text);
-        if (!names.Remove(wanted)) { var returnedAt66 = text ?? string.Empty; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.RemoveName:66", 2d, $"CustomSoundRules.RemoveName: returns {returnedAt66} (line 66)"); return returnedAt66; }
-        { var returnedAt67 = string.Join(", ", names.ToArray()); if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.RemoveName:67", 2d, $"CustomSoundRules.RemoveName: returns {returnedAt67} (line 67)"); return returnedAt67; }
+        if (!names.Remove(wanted)) { var removeName = text ?? string.Empty; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.RemoveName:66", 2d, $"CustomSoundRules.RemoveName: returns {removeName} (line 66)"); return removeName; }
+        { var removeNameResult = string.Join(", ", names.ToArray()); if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.RemoveName:67", 2d, $"CustomSoundRules.RemoveName: returns {removeNameResult} (line 67)"); return removeNameResult; }
     }
 
     /// <summary>Expected outcome: the index of the longest name that the (normalised) sound name contains; -1 when none matches.</summary>
@@ -78,7 +78,7 @@ internal static class CustomSoundRules
             string n = names[i];
             if (!string.IsNullOrEmpty(n) && (sound.Contains(n) || sound.Contains(n.Replace(' ', '_'))) && (best < 0 || n.Length > names[best].Length)) best = i;
         }
-        { var returnedAt81 = best; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.BestMatch:81", 2d, $"CustomSoundRules.BestMatch: returns {returnedAt81} (line 81)"); return returnedAt81; }
+        { var bestMatch = best; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.BestMatch:81", 2d, $"CustomSoundRules.BestMatch: returns {bestMatch} (line 81)"); return bestMatch; }
     }
 
     /// <summary>Expected outcome: the loudness factor 0..1 of a mute level in percent (0 = full loudness); 1 when the level is not a number.</summary>
@@ -86,6 +86,6 @@ internal static class CustomSoundRules
     {
         if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.Factor", 2d, $"CustomSoundRules.Factor(mute={mute})");
         var r = SoundMixRules.Factor(SoundMixRules.MinMute, mute);
-        { var returnedAt89 = r.IsSuccess ? r.Value : 1f; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.Factor:89", 2d, $"CustomSoundRules.Factor: returns {returnedAt89} (line 89)"); return returnedAt89; }
+        { var factorResult = r.IsSuccess ? r.Value : 1f; if (RuleLog.IsOn()) RuleLog.Every("CustomSoundRules.Factor:89", 2d, $"CustomSoundRules.Factor: returns {factorResult} (line 89)"); return factorResult; }
     }
 }

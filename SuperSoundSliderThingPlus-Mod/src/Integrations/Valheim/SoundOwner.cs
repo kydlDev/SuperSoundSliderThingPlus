@@ -25,7 +25,7 @@ internal static class SoundOwner
         ModLog.Verbose("SoundOwner: " + sfx.gameObject.name + " root '" + rootName + "' nearest character '"
             + (nearest != null ? nearest.gameObject.name : "none") + "' at " + (nearest != null ? distance.ToString("F2") : "-") + " m (radius "
             + ModSettings.OwnerRadius.Value.ToString("F2") + " m)");
-        { var returnedAt28 = owner; if (RuleLog.IsOn()) ModLog.Verbose($"SoundOwner.NameFor: returns {returnedAt28} (line 28)"); return returnedAt28; }
+        { var nameFor = owner; if (RuleLog.IsOn()) ModLog.Verbose($"SoundOwner.NameFor: returns {nameFor} (line 28)"); return nameFor; }
     }
 
     private static Character Nearest(Vector3 position, out float distance)
@@ -45,6 +45,6 @@ internal static class SoundOwner
             nearest = c;
         }
         distance = nearest != null ? Mathf.Sqrt(best) : -1f;
-        { var returnedAt48 = nearest; if (RuleLog.IsOn()) ModLog.Verbose($"SoundOwner.Nearest: returns {returnedAt48} (line 48)"); return returnedAt48; }
+        { var nearestResult = nearest; if (RuleLog.IsOn()) ModLog.Verbose($"SoundOwner.Nearest: returns {nearestResult} (line 48)"); return nearestResult; }
     }
 }

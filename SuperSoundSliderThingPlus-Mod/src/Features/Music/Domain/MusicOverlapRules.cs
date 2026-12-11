@@ -23,8 +23,8 @@ internal static class MusicOverlapRules
         switch (mode)
         {
             case MusicOverlapMode.Both: { if (RuleLog.IsOn()) RuleLog.Verbose($"MusicOverlapRules.Allow: returns true (line 25) - inputs (mode={mode}, bossMusicActive={bossMusicActive}, otherPoiPlaying={otherPoiPlaying}, ownDistance={ownDistance}, nearestOtherDistance={nearestOtherDistance})"); return true; }
-            case MusicOverlapMode.KeepPlaying: { var returnedAt26 = !otherPoiPlaying; if (RuleLog.IsOn()) RuleLog.Verbose($"MusicOverlapRules.Allow: returns {returnedAt26} (line 26)"); return returnedAt26; }
-            default: { var returnedAt27 = !(nearestOtherDistance < ownDistance); if (RuleLog.IsOn()) RuleLog.Verbose($"MusicOverlapRules.Allow: returns {returnedAt27} (line 27)"); return returnedAt27; }   // Closest: a tie goes to the one that asks
+            case MusicOverlapMode.KeepPlaying: { var allow = !otherPoiPlaying; if (RuleLog.IsOn()) RuleLog.Verbose($"MusicOverlapRules.Allow: returns {allow} (line 26)"); return allow; }
+            default: { var allowResult = !(nearestOtherDistance < ownDistance); if (RuleLog.IsOn()) RuleLog.Verbose($"MusicOverlapRules.Allow: returns {allowResult} (line 27)"); return allowResult; }   // Closest: a tie goes to the one that asks
         }
     }
 
