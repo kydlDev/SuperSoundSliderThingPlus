@@ -34,11 +34,11 @@ internal static class SoundRecorder
         if (Seen.TryGetValue(key, out entry))
         {
             entry.Count++;
-            { var returnedAt37 = entry.Count == 1; if (RuleLog.IsOn()) ModLog.Verbose($"Entry.Record: returns {returnedAt37} (line 37)"); return returnedAt37; }
+            { var record = entry.Count == 1; if (RuleLog.IsOn()) ModLog.Verbose($"Entry.Record: returns {record} (line 37)"); return record; }
         }
         bool added = Seen.Count < MaxEntries;
         if (added) Seen[key] = new Entry { Category = category, Count = 1 };
-        { var returnedAt41 = added; if (RuleLog.IsOn()) ModLog.Verbose($"Entry.Record: returns {returnedAt41} (line 41)"); return returnedAt41; }
+        { var recordResult = added; if (RuleLog.IsOn()) ModLog.Verbose($"Entry.Record: returns {recordResult} (line 41)"); return recordResult; }
     }
 
     /// <summary>How many different pairs were classified into the category.</summary>
@@ -50,7 +50,7 @@ internal static class SoundRecorder
         {
             if (e.Category == category) n++;
         }
-        { var returnedAt53 = n; if (RuleLog.IsOn()) ModLog.Verbose($"Entry.DistinctIn: returns {returnedAt53} (line 53)"); return returnedAt53; }
+        { var distinctIn = n; if (RuleLog.IsOn()) ModLog.Verbose($"Entry.DistinctIn: returns {distinctIn} (line 53)"); return distinctIn; }
     }
 
     /// <summary>Was a sound whose name contains the text recorded in the category?</summary>
@@ -74,7 +74,7 @@ internal static class SoundRecorder
             if (sb.Length > 0) sb.Append(", ");
             sb.Append(c).Append(' ').Append(DistinctIn(c));
         }
-        { var returnedAt77 = sb.ToString(); if (RuleLog.IsOn()) ModLog.Verbose($"SoundRecorder.Summary: returns {returnedAt77} (line 77)"); return returnedAt77; }
+        { var toString = sb.ToString(); if (RuleLog.IsOn()) ModLog.Verbose($"SoundRecorder.Summary: returns {toString} (line 77)"); return toString; }
     }
 
     /// <summary>Every recorded pair as "sound | owner = Category x count", separated by "; " (test logs).</summary>
@@ -87,7 +87,7 @@ internal static class SoundRecorder
             if (sb.Length > 0) sb.Append("; ");
             sb.Append(pair.Key).Append(" = ").Append(pair.Value.Category).Append(" x").Append(pair.Value.Count);
         }
-        { var returnedAt90 = sb.ToString(); if (RuleLog.IsOn()) ModLog.Verbose($"SoundRecorder.List: returns {returnedAt90} (line 90)"); return returnedAt90; }
+        { var toString = sb.ToString(); if (RuleLog.IsOn()) ModLog.Verbose($"SoundRecorder.List: returns {toString} (line 90)"); return toString; }
     }
 
     /// <summary>Forgets everything (tests).</summary>
@@ -95,6 +95,6 @@ internal static class SoundRecorder
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"SoundRecorder.Clear: forgetting {Seen.Count} recorded sound/owner pair(s)");
         Seen.Clear();
-        { var returnedAt98 = Seen.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"SoundRecorder.Clear: returns {returnedAt98} (line 98)"); return returnedAt98; }
+        { var clear = Seen.Count == 0; if (RuleLog.IsOn()) ModLog.Verbose($"SoundRecorder.Clear: returns {clear} (line 98)"); return clear; }
     }
 }

@@ -86,7 +86,7 @@ internal static class ZsfxCustomUpdatePatch
             if (!FloatCompare.Same(entry.CustomFactor, 1f)) ModLog.Verbose("ZsfxCustomUpdatePatch: '" + entry.Name + "' has its own slider, factor " + entry.CustomFactor.ToString("0.##"));
         }
 
-        { var returnedAt71 = entry.CustomFactor; if (RuleLog.IsOn()) ModLog.Every("SoundEntry.CustomFactorOf:71", 2d, $"SoundEntry.CustomFactorOf: returns {returnedAt71} (line 71)"); return returnedAt71; }
+        { var customFactorOf = entry.CustomFactor; if (RuleLog.IsOn()) ModLog.Every("SoundEntry.CustomFactorOf:71", 2d, $"SoundEntry.CustomFactorOf: returns {customFactorOf} (line 71)"); return customFactorOf; }
     }
 
     /// <summary>Tests: what the patch last saw and did for one sound. Expected outcome: true when the patch has handled the sound at least once.</summary>

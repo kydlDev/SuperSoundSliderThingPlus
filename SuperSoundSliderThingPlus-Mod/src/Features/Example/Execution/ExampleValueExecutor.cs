@@ -27,8 +27,8 @@ internal sealed class ExampleValueExecutor
     internal OperationResponse<float> Apply(float value)
     {
         if (RuleLog.IsOn()) RuleLog.Every("ExampleValueExecutor.Apply", 2d, $"ExampleValueExecutor.Apply(value={value})");
-        if (!_owner.IsOwner) { var returnedAt30 = OperationResponse<float>.Rejected(NotOwner); if (RuleLog.IsOn()) RuleLog.Every("ExampleValueExecutor.Apply:30", 2d, $"ExampleValueExecutor.Apply: returns {returnedAt30} (line 30)"); return returnedAt30; }
+        if (!_owner.IsOwner) { var rejected = OperationResponse<float>.Rejected(NotOwner); if (RuleLog.IsOn()) RuleLog.Every("ExampleValueExecutor.Apply:30", 2d, $"ExampleValueExecutor.Apply: returns {rejected} (line 30)"); return rejected; }
         _apply(value);
-        { var returnedAt32 = OperationResponse<float>.Success(value, Applied); if (RuleLog.IsOn()) RuleLog.Every("ExampleValueExecutor.Apply:32", 2d, $"ExampleValueExecutor.Apply: returns {returnedAt32} (line 32)"); return returnedAt32; }
+        { var applyResult = OperationResponse<float>.Success(value, Applied); if (RuleLog.IsOn()) RuleLog.Every("ExampleValueExecutor.Apply:32", 2d, $"ExampleValueExecutor.Apply: returns {applyResult} (line 32)"); return applyResult; }
     }
 }

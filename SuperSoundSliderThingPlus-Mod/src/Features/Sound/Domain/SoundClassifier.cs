@@ -22,12 +22,12 @@ internal static class SoundClassifier
         if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify(soundName={soundName}, ownerName={ownerName})");
         string sound = Normalise(soundName);
         string owner = Normalise(ownerName);
-        if (sound.Contains(ShieldGeneratorWord) || owner.Contains(ShieldGeneratorWord)) { var returnedAt25 = SoundCategory.ShieldGenerator; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {returnedAt25} (line 25)"); return returnedAt25; }
-        if (sound.Contains(PortalWord) || owner.Contains(PortalWord)) { var returnedAt26 = SoundCategory.Portal; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {returnedAt26} (line 26)"); return returnedAt26; }
-        if (owner.Contains(WolfPupOwner)) { var returnedAt27 = SoundCategory.WolfPup; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {returnedAt27} (line 27)"); return returnedAt27; }
-        if (IsChickenLove(sound, owner)) { var returnedAt28 = SoundCategory.ChickenLove; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {returnedAt28} (line 28)"); return returnedAt28; }
-        if (IsWeather(sound)) { var returnedAt29 = SoundCategory.Weather; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {returnedAt29} (line 29)"); return returnedAt29; }
-        { var returnedAt30 = SoundCategory.Effects; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {returnedAt30} (line 30)"); return returnedAt30; }
+        if (sound.Contains(ShieldGeneratorWord) || owner.Contains(ShieldGeneratorWord)) { var classify = SoundCategory.ShieldGenerator; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {classify} (line 25)"); return classify; }
+        if (sound.Contains(PortalWord) || owner.Contains(PortalWord)) { var classifyResult = SoundCategory.Portal; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {classifyResult} (line 26)"); return classifyResult; }
+        if (owner.Contains(WolfPupOwner)) { var classifyValue = SoundCategory.WolfPup; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {classifyValue} (line 27)"); return classifyValue; }
+        if (IsChickenLove(sound, owner)) { var classify2 = SoundCategory.ChickenLove; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {classify2} (line 28)"); return classify2; }
+        if (IsWeather(sound)) { var classify3 = SoundCategory.Weather; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {classify3} (line 29)"); return classify3; }
+        { var classify4 = SoundCategory.Effects; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundClassifier.Classify: returns {classify4} (line 30)"); return classify4; }
     }
 
     private static bool IsChickenLove(string sound, string owner)

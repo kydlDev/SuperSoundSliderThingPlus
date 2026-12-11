@@ -90,7 +90,7 @@ private static bool Old(ConfigFile c, params string[] sectionAndKey)
         bool b;
         if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
         {
-            { var returnedAt76 = b; if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.Old: returns {returnedAt76} (line 76)"); return returnedAt76; }
+            { var oldResult = b; if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.Old: returns {oldResult} (line 76)"); return oldResult; }
         }
     }
 
@@ -166,10 +166,10 @@ private static bool Old(ConfigFile c, params string[] sectionAndKey)
             float f;
             if (dict.Contains(def) && float.TryParse((dict[def] as string ?? "").Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f) && f >= 0f && f <= 100f)
             {
-                { var returnedAt137 = f; if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.OldFloat: returns {returnedAt137} (line 137)"); return returnedAt137; }
+                { var oldFloat = f; if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloat} (line 137)"); return oldFloat; }
             }
         }
 
-        { var returnedAt141 = fallback; if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.OldFloat: returns {returnedAt141} (line 141)"); return returnedAt141; }
+        { var oldFloatResult = fallback; if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloatResult} (line 141)"); return oldFloatResult; }
     }
 }

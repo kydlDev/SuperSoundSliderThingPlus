@@ -82,7 +82,7 @@ internal sealed class SoundFeature : IFeature
         if (!_running || !ModSettings.MenuSoundsOn) { if (RuleLog.IsOn()) ModLog.Every("SoundFeature.Pull:82", 2d, $"SoundFeature.Pull: returns false (line 82) - when !_running || !ModSettings.MenuSoundsOn: _running={(_running)}, ModSettings.MenuSoundsOn={(ModSettings.MenuSoundsOn)}"); return false; }      // [Game menu sounds] switched off: the game's volumes stay the game's
         bool ok = true;
         foreach (SoundSlider slider in Synced) ok &= PullOne(slider);
-        { var returnedAt85 = ok; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.Pull:85", 2d, $"SoundFeature.Pull: returns {returnedAt85} (line 85)"); return returnedAt85; }
+        { var pull = ok; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.Pull:85", 2d, $"SoundFeature.Pull: returns {pull} (line 85)"); return pull; }
     }
 
     private bool PullOne(SoundSlider slider)
@@ -139,9 +139,9 @@ internal sealed class SoundFeature : IFeature
         if (RuleLog.IsOn()) ModLog.Every("SoundFeature.KeyOf", 2d, $"SoundFeature.KeyOf(slider={slider})");
         switch (slider)
         {
-            case SoundSlider.Music: { var returnedAt142 = GameVolume.MusicKey; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.KeyOf:142", 2d, $"SoundFeature.KeyOf: returns {returnedAt142} (line 142)"); return returnedAt142; }
-            case SoundSlider.Effects: { var returnedAt143 = GameVolume.SfxKey; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.KeyOf:143", 2d, $"SoundFeature.KeyOf: returns {returnedAt143} (line 143)"); return returnedAt143; }
-            default: { var returnedAt144 = GameVolume.MasterKey; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.KeyOf:144", 2d, $"SoundFeature.KeyOf: returns {returnedAt144} (line 144)"); return returnedAt144; }
+            case SoundSlider.Music: { var keyOf = GameVolume.MusicKey; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.KeyOf:142", 2d, $"SoundFeature.KeyOf: returns {keyOf} (line 142)"); return keyOf; }
+            case SoundSlider.Effects: { var keyOfResult = GameVolume.SfxKey; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.KeyOf:143", 2d, $"SoundFeature.KeyOf: returns {keyOfResult} (line 143)"); return keyOfResult; }
+            default: { var keyOfValue = GameVolume.MasterKey; if (RuleLog.IsOn()) ModLog.Every("SoundFeature.KeyOf:144", 2d, $"SoundFeature.KeyOf: returns {keyOfValue} (line 144)"); return keyOfValue; }
         }
     }
 

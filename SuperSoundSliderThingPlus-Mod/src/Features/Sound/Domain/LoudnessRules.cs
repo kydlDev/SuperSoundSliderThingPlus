@@ -18,7 +18,7 @@ internal static class LoudnessRules
     {
         if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Rms", 2d, $"LoudnessRules.Rms(samples={samples}, count={count})");
         // Stryker disable once Equality : equivalent - count 0 gives 0 / 0 = NaN, which is rejected with the same reason a few lines below
-        if (samples == null || count <= 0 || count > samples.Length) { var returnedAt21 = OperationResponse<float>.Rejected(NotMeasurable); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Rms:21", 2d, $"LoudnessRules.Rms: returns {returnedAt21} (line 21)"); return returnedAt21; }
+        if (samples == null || count <= 0 || count > samples.Length) { var rmsResult = OperationResponse<float>.Rejected(NotMeasurable); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Rms:21", 2d, $"LoudnessRules.Rms: returns {rmsResult} (line 21)"); return rmsResult; }
         double sum = 0;
         for (int i = 0; i < count; i++)
         {
@@ -26,8 +26,8 @@ internal static class LoudnessRules
             sum += s * s;
         }
         double rms = System.Math.Sqrt(sum / count);
-        if (double.IsNaN(rms) || double.IsInfinity(rms)) { var returnedAt29 = OperationResponse<float>.Rejected(NotMeasurable); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Rms:29", 2d, $"LoudnessRules.Rms: returns {returnedAt29} (line 29)"); return returnedAt29; }
-        { var returnedAt30 = OperationResponse<float>.Success((float)rms, Exact); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Rms:30", 2d, $"LoudnessRules.Rms: returns {returnedAt30} (line 30)"); return returnedAt30; }
+        if (double.IsNaN(rms) || double.IsInfinity(rms)) { var rejectedResult = OperationResponse<float>.Rejected(NotMeasurable); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Rms:29", 2d, $"LoudnessRules.Rms: returns {rejectedResult} (line 29)"); return rejectedResult; }
+        { var success = OperationResponse<float>.Success((float)rms, Exact); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Rms:30", 2d, $"LoudnessRules.Rms: returns {success} (line 30)"); return success; }
     }
 
     /// <summary>
@@ -38,12 +38,12 @@ internal static class LoudnessRules
     {
         if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Gain", 2d, $"LoudnessRules.Gain(measuredRms={measuredRms}, targetRms={targetRms}, minGain={minGain}, maxGain={maxGain})");
         if (!IsNumber(targetRms) || targetRms <= 0f || !IsNumber(minGain) || !IsNumber(maxGain) || minGain <= 0f || minGain > maxGain)
-            { var returnedAt41 = OperationResponse<float>.Rejected(BadLimits); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Gain:41", 2d, $"LoudnessRules.Gain: returns {returnedAt41} (line 41)"); return returnedAt41; }
-        if (!IsNumber(measuredRms) || measuredRms < SilenceBelow) { var returnedAt42 = OperationResponse<float>.Success(1f, NotMeasurable); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Gain:42", 2d, $"LoudnessRules.Gain: returns {returnedAt42} (line 42)"); return returnedAt42; }
+            { var gainResult = OperationResponse<float>.Rejected(BadLimits); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Gain:41", 2d, $"LoudnessRules.Gain: returns {gainResult} (line 41)"); return gainResult; }
+        if (!IsNumber(measuredRms) || measuredRms < SilenceBelow) { var gainValue = OperationResponse<float>.Success(1f, NotMeasurable); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Gain:42", 2d, $"LoudnessRules.Gain: returns {gainValue} (line 42)"); return gainValue; }
         float gain = targetRms / measuredRms;
         // Stryker disable once Equality : equivalent - at the limit itself both comparisons give the same value
         float limited = gain < minGain ? minGain : gain > maxGain ? maxGain : gain;
-        { var returnedAt46 = OperationResponse<float>.Success(limited, FloatCompare.Same(limited, gain) ? Exact : Limited); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Gain:46", 2d, $"LoudnessRules.Gain: returns {returnedAt46} (line 46)"); return returnedAt46; }
+        { var gain2 = OperationResponse<float>.Success(limited, FloatCompare.Same(limited, gain) ? Exact : Limited); if (RuleLog.IsOn()) RuleLog.Every("LoudnessRules.Gain:46", 2d, $"LoudnessRules.Gain: returns {gain2} (line 46)"); return gain2; }
     }
 
     private static bool IsNumber(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
