@@ -1,77 +1,211 @@
+// SoundLevels.cs - The one place where the player's slider values meet the pure maths: reads the config ...
+
 using BepInEx.Configuration;
-using UnityEngine;
 using KydlCore.Common;
+using KydlCore.Core;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Core;
+using SuperSoundSliderThingPlus.Features.Sound.Domain;
+using SuperSoundSliderThingPlus.Integrations.Valheim;
+using UnityEngine;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 
 /// <summary>
-/// The one place where the player's slider values meet the pure maths: reads the config at call time (PROJECT_RULES 17: no caching, so a
-/// change applies at once) and asks <see cref="SoundMixRules"/> for the loudness factor of a category. Inert (factor 1) while the sound
-/// feature is not running (mod switched off).
+///     The one place where the player's slider values meet the pure maths: reads the config at call time (PROJECT_RULES
+///     17: no caching, so a change applies at once) and asks <see cref="SoundMixRules" /> for the loudness factor of a
+///     category. Inert (factor
+///     1) while the sound feature is not running (mod switched off).
 /// </summary>
 internal static class SoundLevels
 {
-    /// <summary>Expected outcome: a factor 0..1 (1 = the sound is left alone). Never throws; a rejected level (NaN) leaves the sound alone.</summary>
+    private const double Number2 = 2d;
+
+    /// <summary>
+    ///     Expected outcome: a factor 0..1 (1 = the sound is left alone). Never throws; a rejected level (NaN) leaves
+    ///     the sound alone.
+    /// </summary>
     internal static float Factor(SoundCategory category)
     {
         SoundFeature feature = SoundFeature.Instance;
-        if (feature == null || !feature.Running || ModSettings.MasterMute == null) { if (RuleLog.IsOn()) ModLog.Every("SoundLevels.Factor:21", 2d, $"SoundLevels.Factor: returns 1f (line 21) - inputs (category={category})"); return 1f; }
+        if (feature == null || !feature.Running || ModSettings.MasterMute == null)
+        {
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("SoundLevels.Factor:21", Number2,
+                    $"SoundLevels.Factor: returns 1f (line 21) - inputs (category={category})");
+            }
+
+            return 1f;
+        }
+
         // a group whose [General] Enable switch is off leaves its sounds alone (user 2026-11-17)
-        if (!SoundMixRules.GroupOn(ToSlider(category), ModSettings.MenuSoundsOn, ModSettings.SpecialOn)) { if (RuleLog.IsOn()) ModLog.Every("SoundLevels.Factor:23", 2d, $"SoundLevels.Factor: returns 1f (line 23) - inputs (category={category})"); return 1f; }
-        // the master mute is the game's own master volume (D-017): it already scales every sound through the mixer, so only the category counts here
-        var r = SoundMixRules.Factor(SoundMixRules.MinMute, MuteOf(category));
-        if (!r.IsSuccess) ModLog.Warn("SoundLevels: " + category + " factor rejected - " + r.Reason + " (the sound is left alone)");
+        if (!SoundMixRules.GroupOn(ToSlider(category), ModSettings.MenuSoundsOn, ModSettings.SpecialOn))
+        {
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("SoundLevels.Factor:23", Number2,
+                    $"SoundLevels.Factor: returns 1f (line 23) - inputs (category={category})");
+            }
+
+            return 1f;
+        }
+
+        // the master mute is the game's own master volume (D-017): it already scales every sound through the mixer, so
+        // only the category counts here
+        OperationResponse<float> r = SoundMixRules.Factor(SoundMixRules.MinMute, MuteOf(category));
+        if (!r.IsSuccess)
+        {
+            ModLog.Warn("SoundLevels: " + category + " factor rejected - " + r.Reason + " (the sound is left alone)");
+        }
+
         return r.IsSuccess ? r.Value : 1f;
     }
 
-    /// <summary>Expected outcome: the factor 0..1 the game's master volume gives a sound that is routed past the mixer (1 while the feature is not running).</summary>
+    /// <summary>
+    ///     Expected outcome: the factor 0..1 the game's master volume gives a sound that is routed past the mixer (1
+    ///     while the feature is not running).
+    /// </summary>
     internal static float UngroupedMasterFactor()
     {
-        if (RuleLog.IsOn()) ModLog.Every("SoundLevels.UngroupedMasterFactor", 2d, $"SoundLevels.UngroupedMasterFactor: feature={(SoundFeature.Instance != null)}, running={(SoundFeature.Instance != null && SoundFeature.Instance.Running)}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SoundLevels.UngroupedMasterFactor", Number2,
+                $"SoundLevels.UngroupedMasterFactor: feature={SoundFeature.Instance != null}, " +
+                $"running={SoundFeature.Instance != null && SoundFeature.Instance.Running}");
+        }
+
         SoundFeature feature = SoundFeature.Instance;
-        if (feature == null || !feature.Running) { if (RuleLog.IsOn()) ModLog.Every("SoundLevels.UngroupedMasterFactor:35", 2d, $"SoundLevels.UngroupedMasterFactor: returns 1f (line 35) - when feature == null || !feature.Running: feature={(feature)}"); return 1f; }
-        { var sqrt = Mathf.Sqrt(Integrations.Valheim.GameVolume.Master()); if (RuleLog.IsOn()) ModLog.Every("SoundLevels.UngroupedMasterFactor:36", 2d, $"SoundLevels.UngroupedMasterFactor: returns {sqrt} (line 36)"); return sqrt; }
+        if (feature == null || !feature.Running)
+        {
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("SoundLevels.UngroupedMasterFactor:35", Number2,
+                    $"SoundLevels.UngroupedMasterFactor: returns 1f (line 35) - when feature == null || " +
+                    $"!feature.Running: feature={feature}");
+            }
+
+            return 1f;
+        }
+
+        {
+            float sqrt = Mathf.Sqrt(GameVolume.Master());
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("SoundLevels.UngroupedMasterFactor:36", Number2,
+                    $"SoundLevels.UngroupedMasterFactor: returns {sqrt} (line 36)");
+            }
+
+            return sqrt;
+        }
     }
 
     /// <summary>The mute level (percent) of one category slider; 0 while the config is not bound yet.</summary>
-    internal static float MuteOf(SoundCategory category) => Read(EntryOf(ToSlider(category)));
+    internal static float MuteOf(SoundCategory category)
+    {
+        float muteOfResult = Read(EntryOf(ToSlider(category)));
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SoundLevels.MuteOf: returns {muteOfResult}");
+        }
+
+        return muteOfResult;
+    }
 
     /// <summary>The config entry behind a slider (null while the config is not bound).</summary>
     internal static ConfigEntry<float> EntryOf(SoundSlider slider)
     {
-        if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf", 2d, $"SoundLevels.EntryOf(slider={slider})");
+        ConfigEntry<float> entry;
         switch (slider)
         {
-            case SoundSlider.Master: { var entryOf = ModSettings.MasterMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:48", 2d, $"SoundLevels.EntryOf: returns {entryOf} (line 48)"); return entryOf; }
-            case SoundSlider.Weather: { var entryOfResult = ModSettings.WeatherMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:49", 2d, $"SoundLevels.EntryOf: returns {entryOfResult} (line 49)"); return entryOfResult; }
-            case SoundSlider.WolfPup: { var entryOfValue = ModSettings.WolfPupMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:50", 2d, $"SoundLevels.EntryOf: returns {entryOfValue} (line 50)"); return entryOfValue; }
-            case SoundSlider.ShieldGenerator: { var entryOf2 = ModSettings.ShieldGeneratorMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:51", 2d, $"SoundLevels.EntryOf: returns {entryOf2} (line 51)"); return entryOf2; }
-            case SoundSlider.ChickenLove: { var entryOf3 = ModSettings.ChickenLoveMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:52", 2d, $"SoundLevels.EntryOf: returns {entryOf3} (line 52)"); return entryOf3; }
-            case SoundSlider.Portal: { var entryOf4 = ModSettings.PortalMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:53", 2d, $"SoundLevels.EntryOf: returns {entryOf4} (line 53)"); return entryOf4; }
-            case SoundSlider.Music: { var entryOf5 = ModSettings.MusicMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:54", 2d, $"SoundLevels.EntryOf: returns {entryOf5} (line 54)"); return entryOf5; }
-            default: { var entryOf6 = ModSettings.EffectsMute; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.EntryOf:55", 2d, $"SoundLevels.EntryOf: returns {entryOf6} (line 55)"); return entryOf6; }
+            case SoundSlider.Master:
+                entry = ModSettings.MasterMute;
+                break;
+            case SoundSlider.Weather:
+                entry = ModSettings.WeatherMute;
+                break;
+            case SoundSlider.WolfPup:
+                entry = ModSettings.WolfPupMute;
+                break;
+            case SoundSlider.ShieldGenerator:
+                entry = ModSettings.ShieldGeneratorMute;
+                break;
+            case SoundSlider.ChickenLove:
+                entry = ModSettings.ChickenLoveMute;
+                break;
+            case SoundSlider.Portal:
+                entry = ModSettings.PortalMute;
+                break;
+            case SoundSlider.Music:
+                entry = ModSettings.MusicMute;
+                break;
+            default:
+                entry = ModSettings.EffectsMute;
+                break;
         }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SoundLevels.EntryOf", Number2, $"SoundLevels.EntryOf(slider={slider}): returns {entry}");
+        }
+
+        return entry;
     }
 
     /// <summary>The mute level (percent) of a slider; 0 while the config is not bound yet.</summary>
-    internal static float MuteOf(SoundSlider slider) => Read(EntryOf(slider));
+    internal static float MuteOf(SoundSlider slider)
+    {
+        float muteOfResult = Read(EntryOf(slider));
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SoundLevels.MuteOf: returns {muteOfResult}");
+        }
+
+        return muteOfResult;
+    }
 
     private static SoundSlider ToSlider(SoundCategory category)
     {
-        if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider", 2d, $"SoundLevels.ToSlider(category={category})");
+        SoundSlider slider;
         switch (category)
         {
-            case SoundCategory.Weather: { var toSlider = SoundSlider.Weather; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:67", 2d, $"SoundLevels.ToSlider: returns {toSlider} (line 67)"); return toSlider; }
-            case SoundCategory.WolfPup: { var toSliderResult = SoundSlider.WolfPup; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:68", 2d, $"SoundLevels.ToSlider: returns {toSliderResult} (line 68)"); return toSliderResult; }
-            case SoundCategory.ShieldGenerator: { var toSliderValue = SoundSlider.ShieldGenerator; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:69", 2d, $"SoundLevels.ToSlider: returns {toSliderValue} (line 69)"); return toSliderValue; }
-            case SoundCategory.ChickenLove: { var toSlider2 = SoundSlider.ChickenLove; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:70", 2d, $"SoundLevels.ToSlider: returns {toSlider2} (line 70)"); return toSlider2; }
-            case SoundCategory.Portal: { var toSlider3 = SoundSlider.Portal; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:71", 2d, $"SoundLevels.ToSlider: returns {toSlider3} (line 71)"); return toSlider3; }
-            default: { var toSlider4 = SoundSlider.Effects; if (RuleLog.IsOn()) ModLog.Every("SoundLevels.ToSlider:72", 2d, $"SoundLevels.ToSlider: returns {toSlider4} (line 72)"); return toSlider4; }
+            case SoundCategory.Weather:
+                slider = SoundSlider.Weather;
+                break;
+            case SoundCategory.WolfPup:
+                slider = SoundSlider.WolfPup;
+                break;
+            case SoundCategory.ShieldGenerator:
+                slider = SoundSlider.ShieldGenerator;
+                break;
+            case SoundCategory.ChickenLove:
+                slider = SoundSlider.ChickenLove;
+                break;
+            case SoundCategory.Portal:
+                slider = SoundSlider.Portal;
+                break;
+            default:
+                slider = SoundSlider.Effects;
+                break;
         }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SoundLevels.ToSlider", Number2,
+                $"SoundLevels.ToSlider(category={category}): returns {slider}");
+        }
+
+        return slider;
     }
 
-    private static float Read(ConfigEntry<float> entry) => entry == null ? SoundMixRules.DefaultMute : entry.Value;
+    private static float Read(ConfigEntry<float> entry)
+    {
+        float readResult = entry == null ? SoundMixRules.DefaultMute : entry.Value;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SoundLevels.Read: returns {readResult}");
+        }
+
+        return readResult;
+    }
 }

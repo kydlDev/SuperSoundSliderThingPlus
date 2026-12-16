@@ -1,3 +1,5 @@
+// ExampleRulesTests.cs - / EXAMPLE (template): every branch of a domain rule, in priority order. Replace with ...
+
 using KydlCore.Core;
 using SuperSoundSliderThingPlus.Features.Example.Domain;
 
@@ -12,7 +14,7 @@ public class ExampleRulesTests
     [TestCase(10f, 10f, "in range")]
     public void Decide_ClampsIntoRange(float requested, float expected, string reason)
     {
-        var r = ExampleRules.Decide(requested);
+        OperationResponse<float> r = ExampleRules.Decide(requested);
         Assert.That(r.Status, Is.EqualTo(ResponseStatus.Success));
         Assert.That(r.Value, Is.EqualTo(expected));
         Assert.That(r.Reason, Is.EqualTo(reason));
@@ -23,7 +25,7 @@ public class ExampleRulesTests
     [TestCase(float.NegativeInfinity)]
     public void Decide_RejectsNonNumbers(float requested)
     {
-        var r = ExampleRules.Decide(requested);
+        OperationResponse<float> r = ExampleRules.Decide(requested);
         Assert.That(r.Status, Is.EqualTo(ResponseStatus.Rejected));
         Assert.That(r.Reason, Is.EqualTo(ExampleRules.NotANumber));
     }

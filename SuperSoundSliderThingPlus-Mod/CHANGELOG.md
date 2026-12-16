@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4
+
+### Changed
+- Needs KydlCore 1.3.0 or newer.
+- The settings page (F6) shows every section name, setting name and description in your language too, including the sliders you add in `[Custom sounds]`: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
+- Every caught error is written to the log with its exact error.
+
 ## 1.0.3
 
 ### New

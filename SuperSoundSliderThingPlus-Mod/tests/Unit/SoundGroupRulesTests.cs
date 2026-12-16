@@ -1,8 +1,11 @@
+// SoundGroupRulesTests.cs - / Which [General] Enable switch gates which slider (user 2026-11-17): Master / Music / ...
+
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
 
-/// Which [General] Enable switch gates which slider (user 2026-11-17): Master / Music / Sound Effects = Game menu sounds, every other slider = Special adjustments.
+/// Which [General] Enable switch gates which slider (user 2026-11-17): Master / Music / Sound Effects = Game menu
+/// sounds, every other slider = Special adjustments.
 internal class SoundGroupRulesTests
 {
     [TestCase(SoundSlider.Master)]
@@ -31,7 +34,8 @@ internal class SoundGroupRulesTests
     [TestCase(SoundSlider.Portal, true, false, false)]
     [TestCase(SoundSlider.Weather, true, false, false)]
     [TestCase(SoundSlider.ChickenLove, false, true, true)]
-    public void GroupOn_FollowsTheSwitchOfTheSlidersGroup(SoundSlider slider, bool menuOn, bool specialOn, bool expected)
+    public void GroupOn_FollowsTheSwitchOfTheSlidersGroup(SoundSlider slider, bool menuOn, bool specialOn,
+        bool expected)
     {
         Assert.That(SoundMixRules.GroupOn(slider, menuOn, specialOn), Is.EqualTo(expected));
     }

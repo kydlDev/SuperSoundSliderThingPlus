@@ -1,3 +1,5 @@
+// SoundEnglishTests.cs - / The English name of a sound: hand-written for known sounds, made from the name for ...
+
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
@@ -38,9 +40,13 @@ public class SoundEnglishTests
     [TestCase("", "")]
     [TestCase(null, "")]
     public void Of_GivesAReadableName(string sound, string expected)
-        => Assert.That(SoundEnglish.Of(sound), Is.EqualTo(expected));
+    {
+        Assert.That(SoundEnglish.Of(sound), Is.EqualTo(expected));
+    }
 
     [Test]
     public void Spaces_CountAsUnderscores_WhenMatching()
-        => Assert.That(CustomSoundRules.BestMatch(new[] { "wolf alerted" }, "sfx_wolf_alerted"), Is.EqualTo(0));
+    {
+        Assert.That(CustomSoundRules.BestMatch(new[] { "wolf alerted" }, "sfx_wolf_alerted"), Is.EqualTo(0));
+    }
 }

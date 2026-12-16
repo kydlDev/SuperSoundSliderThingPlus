@@ -1,10 +1,12 @@
 // Editor-only. Keeps Assets/Kydl.Ui an exact copy of the shared UI kit of all the user's mods
-// (<Valheim>\KydlCore\KydlCore-Mod\src\Shared\Ui), so the Unity preview shows the same look the mod gets when it is built
-// (the mod gets the same code through KydlCore.dll).
+// (<Valheim>\KydlCore\KydlCore-Mod\src\Shared\Ui), so the Unity preview shows the same look the mod gets when it is
+// built (the mod gets the same code through KydlCore.dll).
 //
 //  * Runs when the Editor loads / recompiles and from the menu "Kydl > Sync shared UI kit".
-//  * Copies only files that differ, never deletes anything else in the project. Change the kit in KydlCore (KydlCore-Mod\src\Shared\Ui), never in Assets/Kydl.Ui.
+//  * Copies only files that differ, never deletes anything else in the project. Change the kit in KydlCore
+//  (KydlCore-Mod\src\Shared\Ui), never in Assets/Kydl.Ui.
 using System.IO;
+using System;
 using UnityEditor;
 using UnityEngine;
 
@@ -34,7 +36,8 @@ namespace SuperSoundSliderThingPlus.EditorTools
             string target = Path.Combine(ProjectRoot, TargetRelative);
             if (!Directory.Exists(source))
             {
-                Debug.LogWarning("[KydlUiSync] Shared UI kit not found at " + source + " - the preview keeps its current copy.");
+                Debug.LogWarning("[KydlUiSync] Shared UI kit not found at " + source + " - the preview keeps its " +
+                    "current copy.");
                 return 0;
             }
 
@@ -42,7 +45,8 @@ namespace SuperSoundSliderThingPlus.EditorTools
             foreach (string file in Directory.GetFiles(source, "*", SearchOption.AllDirectories))
             {
                 string rel = file.Substring(source.Length).TrimStart('\\', '/');
-                if (rel.EndsWith(".meta") || rel.EndsWith(".md")) continue;
+                if (rel.EndsWith(".meta", StringComparison.Ordinal) || rel.EndsWith(".m" +
+                    "d", StringComparison.Ordinal)) continue;
                 string dst = Path.Combine(target, rel);
                 if (File.Exists(dst) && Same(file, dst)) continue;
                 Directory.CreateDirectory(Path.GetDirectoryName(dst));
@@ -68,7 +72,8 @@ namespace SuperSoundSliderThingPlus.EditorTools
             var fa = new FileInfo(a);
             var fb = new FileInfo(b);
             if (fa.Length != fb.Length) return false;
-            byte[] ba = File.ReadAllBytes(a), bb = File.ReadAllBytes(b);
+            byte[] ba = File.ReadAllBytes(a);
+            byte[] bb = File.ReadAllBytes(b);
             for (int i = 0; i < ba.Length; i++) if (ba[i] != bb[i]) return false;
             return ba.Length == bb.Length;
         }

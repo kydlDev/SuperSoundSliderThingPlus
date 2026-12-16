@@ -1,3 +1,5 @@
+// CustomSoundRulesTests.cs - / The player's own sound sliders (1.0.3): names, list text and matching
+
 using System.Linq;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
@@ -10,7 +12,9 @@ public class CustomSoundRulesTests
     [TestCase("  Fire  ", "fire")]
     [TestCase(null, "")]
     public void Normalise_DropsCloneAndCase(string name, string expected)
-        => Assert.That(CustomSoundRules.Normalise(name), Is.EqualTo(expected));
+    {
+        Assert.That(CustomSoundRules.Normalise(name), Is.EqualTo(expected));
+    }
 
     [TestCase("sfx_fire", true)]
     [TestCase("ab", true)]
@@ -26,7 +30,9 @@ public class CustomSoundRulesTests
     [TestCase("bad\\name", false)]
     [TestCase("bad\tname", false)]
     public void IsValid_RefusesWhatTheConfigFileCannotKeep(string name, bool expected)
-        => Assert.That(CustomSoundRules.IsValid(name), Is.EqualTo(expected));
+    {
+        Assert.That(CustomSoundRules.IsValid(name), Is.EqualTo(expected));
+    }
 
     [Test]
     public void IsValid_AcceptsTheLongestAndRefusesOneLonger()
@@ -37,25 +43,31 @@ public class CustomSoundRulesTests
 
     [Test]
     public void ParseList_KeepsUsableNamesOnceInTheOrderWritten()
-        => Assert.That(CustomSoundRules.ParseList(" Sfx_Fire, sfx_wolf_howl;SFX_FIRE(Clone), x, bad=name ,,Sound Names"), Is.EqualTo(new[] { "sfx_fire", "sfx_wolf_howl" }));
+    {
+        Assert.That(CustomSoundRules.ParseList(" Sfx_Fire, sfx_wolf_howl;SFX_FIRE(Clone), x, bad=name ,,Sound Names"),
+            Is.EqualTo(new[] { "sfx_fire", "sfx_wolf_howl" }));
+    }
 
     [TestCase(null)]
     [TestCase("")]
     [TestCase("   ")]
     public void ParseList_OfNothingIsEmpty(string text)
-        => Assert.That(CustomSoundRules.ParseList(text), Is.Empty);
+    {
+        Assert.That(CustomSoundRules.ParseList(text), Is.Empty);
+    }
 
     [Test]
     public void ParseList_StopsAtTheMaximum()
     {
-        var text = string.Join(",", Enumerable.Range(0, CustomSoundRules.MaxNames + 5).Select(i => "sound" + i));
+        string text = string.Join(",", Enumerable.Range(0, CustomSoundRules.MaxNames + 5).Select(i => "sound" + i));
         Assert.That(CustomSoundRules.ParseList(text), Has.Count.EqualTo(CustomSoundRules.MaxNames));
     }
 
     [Test]
     public void AddName_AppendsAndRewritesTheList()
     {
-        Assert.That(CustomSoundRules.AddName("sfx_fire", "SFX_Wolf_Howl(Clone)"), Is.EqualTo("sfx_fire, sfx_wolf_howl"));
+        Assert.That(CustomSoundRules.AddName("sfx_fire", "SFX_Wolf_Howl(Clone)"),
+            Is.EqualTo("sfx_fire, sfx_wolf_howl"));
         Assert.That(CustomSoundRules.AddName("", "sfx_fire"), Is.EqualTo("sfx_fire"));
         Assert.That(CustomSoundRules.AddName(null, "sfx_fire"), Is.EqualTo("sfx_fire"));
     }
@@ -71,7 +83,7 @@ public class CustomSoundRulesTests
     [Test]
     public void AddName_RefusesAFullList()
     {
-        var full = string.Join(", ", Enumerable.Range(0, CustomSoundRules.MaxNames).Select(i => "sound" + i));
+        string full = string.Join(", ", Enumerable.Range(0, CustomSoundRules.MaxNames).Select(i => "sound" + i));
         Assert.That(CustomSoundRules.AddName(full, "one_more"), Is.EqualTo(full));
     }
 
@@ -87,7 +99,7 @@ public class CustomSoundRulesTests
     [Test]
     public void BestMatch_TheLongestContainedNameWins()
     {
-        var names = new[] { "wolf", "sfx_wolf_howl", "fire" };
+        string[] names = new[] { "wolf", "sfx_wolf_howl", "fire" };
         Assert.That(CustomSoundRules.BestMatch(names, "sfx_wolf_howl_loud"), Is.EqualTo(1));
         Assert.That(CustomSoundRules.BestMatch(names, "sfx_wolf_alerted"), Is.EqualTo(0));
         Assert.That(CustomSoundRules.BestMatch(names, "sfx_campfire"), Is.EqualTo(2));
@@ -109,5 +121,7 @@ public class CustomSoundRulesTests
     [TestCase(150f, 0f)]
     [TestCase(float.NaN, 1f)]
     public void Factor_IsOneMinusTheMuteLevel(float mute, float expected)
-        => Assert.That(CustomSoundRules.Factor(mute), Is.EqualTo(expected).Within(0.0001f));
+    {
+        Assert.That(CustomSoundRules.Factor(mute), Is.EqualTo(expected).Within(0.0001f));
+    }
 }

@@ -1,8 +1,11 @@
+// SoundIdentityTests.cs - / What a sound is called: a specific name stays, a generic one (SFX, ...
+
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
 
-/// What a sound is called: a specific name stays, a generic one (SFX, RandomAmbientBase) is widened with its owner and clip.
+/// What a sound is called: a specific name stays, a generic one (SFX, RandomAmbientBase) is widened with its owner and
+/// clip.
 public class SoundIdentityTests
 {
     [TestCase("sfx_wolf_howl(Clone)", "Wolf(Clone)", "howl", "sfx_wolf_howl")]
@@ -15,7 +18,9 @@ public class SoundIdentityTests
     [TestCase("SFX", "Chicken", "x", "sfx/chicken/x")]
     [TestCase("SFX", null, null, "sfx")]
     public void Make_WidensOnlyGenericNames(string obj, string root, string clip, string expected)
-        => Assert.That(SoundIdentity.Make(obj, root, clip), Is.EqualTo(expected));
+    {
+        Assert.That(SoundIdentity.Make(obj, root, clip), Is.EqualTo(expected));
+    }
 
     [TestCase("sfx", true)]
     [TestCase("randomambientbase", true)]
@@ -23,7 +28,9 @@ public class SoundIdentityTests
     [TestCase(null, true)]
     [TestCase("sfx_fire", false)]
     public void IsGeneric_KnowsTheGenericNames(string name, bool expected)
-        => Assert.That(SoundIdentity.IsGeneric(name), Is.EqualTo(expected));
+    {
+        Assert.That(SoundIdentity.IsGeneric(name), Is.EqualTo(expected));
+    }
 
     [Test]
     public void WidenedName_IsAValidSliderName_AndMatchesItsParts()

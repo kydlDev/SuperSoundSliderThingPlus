@@ -4,18 +4,26 @@ using SuperSoundSliderThingPlus.Features.Sound.Domain;
 namespace SuperSoundSliderThingPlus.Benchmarks;
 
 /// <summary>
-/// Coverage suite for the sound rules on the hot path (skill microbenchmarking, use case 1). ZSFX.CustomUpdate runs for every playing sound
-/// every frame, so <see cref="SoundMixRules.Factor"/> and <see cref="LoudnessRules.Gain"/> are measured per call; the classifier runs once per
-/// new sound, with the name lengths the game really has (scale axis = sound name). Inputs come from fields set up from [Params].
+///     Coverage suite for the sound rules on the hot path (skill microbenchmarking, use case 1). ZSFX.CustomUpdate runs
+///     for every playing sound
+///     every frame, so <see cref="SoundMixRules.Factor" /> and <see cref="LoudnessRules.Gain" /> are measured per call;
+///     the classifier runs once per new sound, with the name lengths the game really has (scale axis = sound name).
+///     Inputs come from fields set up from [Params].
 /// </summary>
 [MemoryDiagnoser]
 public class SoundRulesBenchmarks
 {
-    private float _master, _category, _measured;
-    private string _sound, _owner;
+    private static readonly string[] CustomNames =
+        { "sfx_wolf_haul", "sfx_fire", "hen", "randomambientbase/wind", "boar" };
 
-    [Params(0f, 50f, 100f)]
-    public float MasterMute { get; set; }
+    private float _category;
+
+    private float _master;
+    private float _measured;
+    private string _owner;
+    private string _sound;
+
+    [Params(0f, 50f, 100f)] public float MasterMute { get; set; }
 
     [Params("sfx_wolf_haul", "sfx_OpenPortal(Clone)", "fx_hen_love(Clone)")]
     public string Sound { get; set; }
@@ -32,31 +40,55 @@ public class SoundRulesBenchmarks
 
     /// <summary>The per-sound, per-frame factor.</summary>
     [Benchmark(Baseline = true)]
-    public float Factor() => SoundMixRules.Factor(_master, _category).Value;
+    public float Factor()
+    {
+        return SoundMixRules.Factor(_master, _category).Value;
+    }
 
     /// <summary>The loudness gain of one clip (once per clip, then cached by the mod).</summary>
     [Benchmark]
-    public float Gain() => LoudnessRules.Gain(_measured, 0.1f, 0.25f, 3f).Value;
+    public float Gain()
+    {
+        return LoudnessRules.Gain(_measured, 0.1f, 0.25f, 3f).Value;
+    }
 
     /// <summary>The game volume to mute level conversion (a few times per second).</summary>
     [Benchmark]
-    public float MuteFromVolume() => MasterVolumeRules.MuteFromVolume(_measured).Value;
+    public float MuteFromVolume()
+    {
+        return MasterVolumeRules.MuteFromVolume(_measured).Value;
+    }
 
     /// <summary>Classifying a new sound (once per sound).</summary>
     [Benchmark]
-    public int Classify() => (int)SoundClassifier.Classify(_sound, _owner);
+    public int Classify()
+    {
+        return (int)SoundClassifier.Classify(_sound, _owner);
+    }
 
-    private static readonly string[] CustomNames = { "sfx_wolf_haul", "sfx_fire", "hen", "randomambientbase/wind", "boar" };
-
-    /// <summary>Matching a sound against the player's own slider names (once per sound, again when a slider is added or removed).</summary>
+    /// <summary>
+    ///     Matching a sound against the player's own slider names (once per sound, again when a slider is added or
+    ///     removed).
+    /// </summary>
     [Benchmark]
-    public int CustomMatch() => CustomSoundRules.BestMatch(CustomNames, CustomSoundRules.Normalise(_sound));
+    public int CustomMatch()
+    {
+        return CustomSoundRules.BestMatch(CustomNames, CustomSoundRules.Normalise(_sound));
+    }
 
-    /// <summary>Widening a generic name with owner and clip (once per sound, and when a generic sound plays another clip).</summary>
+    /// <summary>
+    ///     Widening a generic name with owner and clip (once per sound, and when a generic sound plays another clip).
+    /// </summary>
     [Benchmark]
-    public string Identity() => SoundIdentity.Make("SFX", _owner, "hen_cluck");
+    public string Identity()
+    {
+        return SoundIdentity.Make("SFX", _owner, "hen_cluck");
+    }
 
     /// <summary>The English name (once per sound listed, once per slider).</summary>
     [Benchmark]
-    public string English() => SoundEnglish.Of(CustomSoundRules.Normalise(_sound));
+    public string English()
+    {
+        return SoundEnglish.Of(CustomSoundRules.Normalise(_sound));
+    }
 }

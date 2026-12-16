@@ -1,3 +1,5 @@
+// SoundClassifierTests.cs - / Real names from the ripped game assets (2026-11-10), including the look-alikes that ...
+
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
@@ -36,9 +38,14 @@ public class SoundClassifierTests
     [TestCase(null, null, "Effects")]
     [TestCase("", "", "Effects")]
     public void Classify_PutsEachSoundInItsSlider(string sound, string owner, string expected)
-        => Assert.That(SoundClassifier.Classify(sound, owner).ToString(), Is.EqualTo(expected));
+    {
+        Assert.That(SoundClassifier.Classify(sound, owner).ToString(), Is.EqualTo(expected));
+    }
 
     [Test]
     public void Classify_IgnoresCaseAndSurroundingSpaces()
-        => Assert.That(SoundClassifier.Classify("  SFX_SHIELDGENERATOR_HIT ", ""), Is.EqualTo(SoundCategory.ShieldGenerator));
+    {
+        Assert.That(SoundClassifier.Classify("  SFX_SHIELDGENERATOR_HIT ", ""),
+            Is.EqualTo(SoundCategory.ShieldGenerator));
+    }
 }

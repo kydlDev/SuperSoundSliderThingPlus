@@ -1,3 +1,5 @@
+// PortalClassifierTests.cs - / Real portal / shield generator names from the ripped game assets (2026-11-10)
+
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
@@ -17,5 +19,7 @@ public class PortalClassifierTests
     [TestCase("sfx_shieldgenerator_shutdown", "", "ShieldGenerator")]
     [TestCase("sfx_footstep", "Player(Clone)", "Effects")]
     public void Classify_ByName(string sound, string owner, string expected)
-        => Assert.That(SoundClassifier.Classify(sound, owner).ToString(), Is.EqualTo(expected));
+    {
+        Assert.That(SoundClassifier.Classify(sound, owner).ToString(), Is.EqualTo(expected));
+    }
 }
