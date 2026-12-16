@@ -83,8 +83,8 @@ internal static class MixTestHooks
         source.volume = 1f;
         source.outputAudioMixerGroup = target;
         source.ignoreListenerPause = true;
-        // everything else the game plays (9 effects, music, ambient measured in the failing runs) would be added to
-        // the measured block and scaled differently; only the tone is measured
+        // everything else the game plays (9 effects, music, ambient measured in the failing runs) would be added to the
+        // measured block and scaled differently; only the tone is measured
         AudioListener.pause = true;
         source.Play();
         return "tone through " + (target != null ? target.name : "no group");
