@@ -326,7 +326,7 @@ internal static class SoundTestHooks
     }
 
     // some sounds are started by game code, not on awake (e.g. the shield wall loop): start them the way the game does
-    private static void StartIfIdle(GameObject root)
+    internal static void StartIfIdle(GameObject root)
     {
         if (RuleLog.IsOn())
         {
@@ -463,7 +463,7 @@ internal static class SoundTestHooks
 
     // effect prefabs are plain assets (no ZNetView), so ZNetScene does not list them: take one of the loaded GameObject
     // assets by name
-    private static GameObject FindPrefab(string name)
+    internal static GameObject FindPrefab(string name)
     {
         if (RuleLog.IsOn())
         {

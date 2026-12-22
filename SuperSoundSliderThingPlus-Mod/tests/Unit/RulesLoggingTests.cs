@@ -1,8 +1,10 @@
 // RulesLoggingTests.cs - checks that every sound and music rule writes its debug lines, also when it returns early.
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
@@ -12,7 +14,7 @@ namespace SuperSoundSliderThingPlus.Tests.Unit;
 /// <summary>
 ///     PROJECT_RULES 8: with debug logging on, every rule says what it got and what it returns. The other unit tests
 ///     run with RuleLog unconnected; these connect a sink and read the lines back. RuleLog writes a key at most once
-///     every 2 s, so each rule is called in one case only.
+///     every 2 s, so every case starts with an empty list of written keys.
 /// </summary>
 [TestFixture]
 public class RulesLoggingTests
@@ -21,6 +23,8 @@ public class RulesLoggingTests
     public void ConnectLog()
     {
         _lines.Clear();
+        ((IDictionary)typeof(RuleLog).GetField("LastWritten", BindingFlags.NonPublic | BindingFlags.Static)!
+            .GetValue(null)).Clear();
         RuleLog.Sink = _lines.Add;
         RuleLog.DebugOn = () => true;
     }
@@ -56,6 +60,7 @@ public class RulesLoggingTests
             MusicOverlapRules.Allow(MusicOverlapMode.KeepPlaying, false, true, 1f, 2f);
             return MusicOverlapRules.Allow(MusicOverlapMode.Closest, false, true, 1f, 2f);
         });
+        yield return Case("ScaledVolume.BaseOf", () => ScaledVolume.BaseOf(false, 0.4f, 0.8f, 0.4f));
         yield return Case("CustomSoundRules.Normalise", () => CustomSoundRules.Normalise("SFX_Fire(Clone)"));
         yield return Case("CustomSoundRules.IsValid", () =>
         {

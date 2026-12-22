@@ -3,17 +3,59 @@
   "description": "Opens the mod's hub page (the General tab first; the eight sliders are in the Game menu sounds and Special adjustments tabs, no own Sound tab since 2026-11-17) and takes a picture through GameProbe; a person looks at it",
   "timeout": 90,
   "steps": [
-    { "do": "hook", "name": "SuperSoundSliderThingPlus.arena", "contains": "arena at", "label": "start on the arena spot" },
-    { "do": "hook", "name": "kc.hubOpen", "args": { "mod": "com.kydldev.SuperSoundSliderThingPlus" }, "expect": true },
-    { "do": "wait", "until": { "check": "hook", "name": "kc.hubIsOpen", "expect": true }, "timeout": 5 },
-    { "do": "wait", "seconds": 2 },
-    { "do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot" },
-    { "do": "wait", "seconds": 2 },
-    { "do": "hook", "name": "kc.hubClose" },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubOpen",
+      "args": {
+        "mod": "com.kydldev.SuperSoundSliderThingPlus"
+      },
+      "expect": true
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "kc.hubIsOpen",
+        "expect": true
+      },
+      "timeout": 5
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "invoke",
+      "method": "Kydl.GameProbe.ProbeApi.Screenshot"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubClose"
+    },
     {
       "do": "console",
       "command": "killall"
     }
   ],
-  "asserts": [ { "check": "noErrors", "source": "SuperSoundSliderThingPlus" } ]
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
 }

@@ -12,9 +12,13 @@
 - Needs KydlCore 1.3.0 or newer.
 - The settings page (F6) shows every section name, setting name and description in your language too, including the sliders you add in `[Custom sounds]`: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
 - Every caught error is written to the log with its exact error.
+- With the debug log on, lines that come in every frame are written at most once every two seconds.
+
+### Fixed
+- **Portal hum and far sounds with FiresEasyBakeMeshes.** That mod skips the game's own volume update for a finished portal hum and for sounds more than 60 m away. With a slider between 0 and 100 the sound then got quieter in every frame until it was silent. It now stays at the volume the slider says.
 
 ### Not tested in game yet
-- All three music features were written and unit-tested, but not played in the game yet.
+- The three music features and the fix above are covered by unit tests, but were not played in the game yet.
 
 ## 1.0.3
 

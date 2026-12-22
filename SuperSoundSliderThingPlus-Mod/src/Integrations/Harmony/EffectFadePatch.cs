@@ -12,9 +12,9 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 
 /// <summary>
 ///     A portal's "target found" hum is not a ZSFX: an EffectFade sets its AudioSource volume to intensity x base
-///     volume on every Update (verified in the IL, 2026-11-10), so multiplying afterwards cannot compound. Only fades
-///     that belong to a portal are touched (found once through the parent chain, then remembered); every other
-///     EffectFade is left alone.
+///     volume on every Update (verified in the IL, 2026-11-10), so multiplying afterwards cannot compound; when another
+///     mod skips that Update, ScaledVolume keeps the unscaled volume. Only fades that belong to a portal are touched
+///     (found once through the parent chain, then remembered); every other EffectFade is left alone.
 /// </summary>
 [HarmonyPatch(typeof(EffectFade), "Update")]
 internal static class EffectFadePatch
@@ -25,12 +25,13 @@ internal static class EffectFadePatch
     private static readonly ConditionalWeakTable<EffectFade, Owner>.CreateValueCallback Find = FindOwner;
 
     [HarmonyPostfix]
-    private static void Postfix(EffectFade __instance, AudioSource ___m_audioSource)
+    private static void Postfix(EffectFade __instance, AudioSource ___m_audioSource, bool __runOriginal)
     {
         if (RuleLog.IsOn())
         {
             ModLog.Every("Owner.Postfix", Number2,
-                $"Owner.Postfix(__instance={__instance}, ___m_audioSource={___m_audioSource})");
+                $"Owner.Postfix(__instance={__instance}, ___m_audioSource={___m_audioSource}, " +
+                $"__runOriginal={__runOriginal})");
         }
 
         if (___m_audioSource == null)
@@ -45,7 +46,8 @@ internal static class EffectFadePatch
             return;
         }
 
-        if (!Owners.GetValue(__instance, Find).IsPortal)
+        Owner owner = Owners.GetValue(__instance, Find);
+        if (!owner.IsPortal)
         {
             if (RuleLog.IsOn())
             {
@@ -57,10 +59,13 @@ internal static class EffectFadePatch
             return;
         }
 
-        float factor = SoundLevels.Factor(SoundCategory.Portal);
-        if (factor < 1f)
+        // a finished fade is not updated any more with FiresEasyBakeMeshes: the source then holds our own last volume
+        float now = ___m_audioSource.volume;
+        owner.Base = ScaledVolume.BaseOf(__runOriginal, now, owner.Base, owner.Written);
+        owner.Written = Mathf.Clamp01(owner.Base * SoundLevels.Factor(SoundCategory.Portal));
+        if (!FloatCompare.Same(owner.Written, now))
         {
-            ___m_audioSource.volume *= factor;
+            ___m_audioSource.volume = owner.Written;
         }
     }
 
@@ -78,6 +83,8 @@ internal static class EffectFadePatch
 
     private sealed class Owner
     {
+        internal float Base; // the volume the game set
         internal bool IsPortal;
+        internal float Written; // the volume after the mod scaled it
     }
 }

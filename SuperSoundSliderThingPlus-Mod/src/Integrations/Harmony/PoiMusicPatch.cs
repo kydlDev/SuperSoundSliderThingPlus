@@ -86,7 +86,8 @@ internal static class PoiMusicPatch
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Verbose($"PoiMusicPatch.UpdateStarts(__instance={__instance})");
+            RuleLog.Every("PoiMusicPatch.UpdateStarts", Number2, $"PoiMusicPatch.UpdateStarts(__instance" +
+                $"={__instance})");
         }
 
         __state = PoiMusic.Caller;
@@ -99,7 +100,7 @@ internal static class PoiMusicPatch
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Verbose($"PoiMusicPatch.UpdateEnds(__state={__state})");
+            RuleLog.Every("PoiMusicPatch.UpdateEnds", Number2, $"PoiMusicPatch.UpdateEnds(__state={__state})");
         }
 
         PoiMusic.Caller = __state;

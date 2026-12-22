@@ -11,6 +11,7 @@ Update this file with every feature and every new test.
 | Feature switches live (EnableAll / Enable), no stale tabs | KydlCore.Core FeatureRegistry | - | feature-toggle | - | Automated |
 | Player config layout (EnableAll, DebugLog, ranges) | - | SettingsTests | (configOverrides) | - | Automated |
 | Harmony patch targets still exist in the game | - | PatchTargetsTests | - | - | Automated |
+| Portal hum and far sounds keep their volume when FiresEasyBakeMeshes skips the game's update | ScaledVolumeTests | - | skipped-updates | - | Gap (written, not run yet) |
 | Persistence (relog) | | | | | Gap |
 | Multiplayer (virtual player `peerJoin`) | | | | real 2-player smoke test | Gap |
 | KY-Items contributions | | | | | Gap |

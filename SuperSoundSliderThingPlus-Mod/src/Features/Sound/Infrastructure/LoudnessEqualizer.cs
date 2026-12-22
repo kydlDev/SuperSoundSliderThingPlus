@@ -104,7 +104,7 @@ internal static class LoudnessEqualizer
         bool observeResult = Active() && ClipMeter.Observe(source, playedVolume);
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"LoudnessEqualizer.Observe: returns {observeResult}");
+            ModLog.Every("LoudnessEqualizer.Observe", Number2, $"LoudnessEqualizer.Observe: returns {observeResult}");
         }
 
         return observeResult;

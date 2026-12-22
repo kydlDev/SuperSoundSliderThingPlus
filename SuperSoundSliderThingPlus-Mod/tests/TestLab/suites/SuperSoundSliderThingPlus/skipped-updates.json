@@ -1,0 +1,227 @@
+{
+  "name": "skipped-updates",
+  "description": "A portal hum and a far looping sound keep the volume the slider says while another mod (FiresEasyBakeMeshes) skips the game's own volume update",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Portal",
+        "value": 50
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.portalHum.place",
+      "contains": "portal hum on",
+      "label": "a portal with its hum on"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.portalHum.near",
+        "args": {
+          "expected": 0.5,
+          "tolerance": 0.03
+        },
+        "expect": true
+      },
+      "timeout": 8
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.portalHum.near",
+      "args": {
+        "expected": 0.5,
+        "tolerance": 0.03
+      },
+      "expect": true,
+      "label": "the hum of a finished fade stays at 50%"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Portal",
+        "value": 20
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.portalHum.near",
+        "args": {
+          "expected": 0.8,
+          "tolerance": 0.03
+        },
+        "expect": true
+      },
+      "timeout": 8
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.portalHum.near",
+      "args": {
+        "expected": 0.8,
+        "tolerance": 0.03
+      },
+      "expect": true,
+      "label": "a slider moved while the game does not update the fade still counts"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Portal",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.portalHum.near",
+        "args": {
+          "expected": 1.0,
+          "tolerance": 0.03
+        },
+        "expect": true
+      },
+      "timeout": 8
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.portalHum.near",
+      "args": {
+        "expected": 1.0,
+        "tolerance": 0.03
+      },
+      "expect": true,
+      "label": "the hum is back at the full volume"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "ShieldGenerator",
+        "value": 50
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.loop.place",
+      "args": {
+        "prefab": "sfx_shieldgenerator_powered_loop"
+      },
+      "contains": "looping",
+      "label": "a looping sound"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.loop.moveAway",
+      "args": {
+        "metres": 100
+      },
+      "contains": "moved",
+      "label": "the loop goes 100 m away"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.loop.near",
+      "args": {
+        "expected": 1.0,
+        "tolerance": 0.03
+      },
+      "expect": true,
+      "label": "the far sound keeps its volume"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "ShieldGenerator",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.loop.near",
+        "args": {
+          "expected": 2.0,
+          "tolerance": 0.03
+        },
+        "expect": true
+      },
+      "timeout": 8
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.loop.near",
+      "args": {
+        "expected": 2.0,
+        "tolerance": 0.03
+      },
+      "expect": true,
+      "label": "the far sound follows the slider"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.skipped.clear",
+      "expect": true
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

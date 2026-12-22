@@ -15,9 +15,9 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 
 /// <summary>
 ///     Scales every sound effect by its category. ZSFX.CustomUpdate sets the AudioSource volume to an absolute value on
-///     every call (verified in the IL, 2026-11-10), so multiplying afterwards cannot compound. A sound is classified
-///     once, the first time it is seen, and recorded for the in-game tests. Inert while the sound feature is off
-///     (SoundLevels returns 1).
+///     every call (verified in the IL, 2026-11-10), so multiplying afterwards cannot compound; when another mod skips
+///     that call, ScaledVolume keeps the unscaled volume. A sound is classified once, the first time it is seen, and
+///     recorded for the in-game tests. Inert while the sound feature is off (SoundLevels returns 1).
 /// </summary>
 [HarmonyPatch(typeof(ZSFX), nameof(ZSFX.CustomUpdate))]
 internal static class ZsfxCustomUpdatePatch
@@ -28,12 +28,13 @@ internal static class ZsfxCustomUpdatePatch
     private static readonly ConditionalWeakTable<ZSFX, SoundEntry>.CreateValueCallback Classify = ClassifyNew;
 
     [HarmonyPostfix]
-    private static void Postfix(ZSFX __instance, AudioSource ___m_audioSource)
+    private static void Postfix(ZSFX __instance, AudioSource ___m_audioSource, bool __runOriginal)
     {
         if (RuleLog.IsOn())
         {
             ModLog.Every("SoundEntry.Postfix", Number2,
-                $"SoundEntry.Postfix(__instance={__instance}, ___m_audioSource={___m_audioSource})");
+                $"SoundEntry.Postfix(__instance={__instance}, ___m_audioSource={___m_audioSource}, " +
+                $"__runOriginal={__runOriginal})");
         }
 
         if (___m_audioSource == null)
@@ -50,12 +51,13 @@ internal static class ZsfxCustomUpdatePatch
 
         SoundEntry entry = Entries.GetValue(__instance, Classify);
         // this runs for every sound in every frame, and each of these is a call into the engine: read once
-        float volume = ___m_audioSource.volume;
+        float now = ___m_audioSource.volume;
         AudioClip clip = ___m_audioSource.clip;
+        // FiresEasyBakeMeshes skips the game's update for far sounds: the source then holds our own last volume
+        float volume = ScaledVolume.BaseOf(__runOriginal, now, entry.Raw, entry.Scaled);
         entry.Raw = volume;
         Rename(entry, clip);
-        // the game has just set the volume (unscaled); the audio heard right now was made with the previous scale
-        // applied
+        // `volume` is the unscaled one; the audio heard right now was made with the previous scale applied
         LoudnessEqualizer.Observe(___m_audioSource, volume * entry.LastScale);
         if (!entry.Listed && SoundList.On && ___m_audioSource.isPlaying)
         {
@@ -73,13 +75,11 @@ internal static class ZsfxCustomUpdatePatch
         }
 
         entry.LastScale = scale;
-        if (!FloatCompare.Same(scale, 1f))
+        entry.Scaled = Mathf.Clamp01(volume * scale); // the engine keeps a volume between 0 and 1
+        if (!FloatCompare.Same(entry.Scaled, now))
         {
-            volume = Mathf.Clamp01(volume * scale); // the engine keeps a volume between 0 and 1
-            ___m_audioSource.volume = volume;
+            ___m_audioSource.volume = entry.Scaled;
         }
-
-        entry.Scaled = volume;
     }
 
     /// <summary>
