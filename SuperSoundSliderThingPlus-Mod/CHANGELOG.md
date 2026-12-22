@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+### New
+- **Music that plays all the time.** `[Music] Always Play Music`: write the name of a game track (the log lists them as 'Music tracks: ...') or just a word of it (`meadows`, `crypt`, `trader`). That track keeps playing wherever you are instead of the music of the place. Boss and event music still win. Empty = off.
+- **Fade between two points of interest.** `[Music] POI music fade seconds` (0 to 6, steps of 1): the old track gets quieter and goes away while the new one fades in up to the music volume. 0 = the game's own behaviour.
+- **Your own music file.** `[Music] External Music File`: a `.wav`, `.ogg` or `.mp3` (a full path, or a file name in `BepInEx\config\SuperSoundSliderThingPlus\Music`) plays on repeat instead of the game's music. `[Music] External Music Equalize` (default on) brings it to the loudness of the other game sounds. Empty = off.
+- New switch `[General] Enable Music Extras`.
+
+### Not tested in game yet
+- All three music features were written and unit-tested, but not played in the game yet.
 ## 1.0.4
 
 ### Changed

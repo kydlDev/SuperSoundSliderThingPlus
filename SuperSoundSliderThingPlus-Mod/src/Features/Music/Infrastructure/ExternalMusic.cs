@@ -1,0 +1,280 @@
+// ExternalMusic.cs - The player's own music file instead of the game's music (1.1.0): loads the file once, ...
+
+using System;
+using System.IO;
+using BepInEx;
+using KydlCore.Common;
+using KydlCore.Core;
+using SuperSoundSliderThingPlus.Configuration;
+using SuperSoundSliderThingPlus.Core;
+using SuperSoundSliderThingPlus.Features.Music.Domain;
+using SuperSoundSliderThingPlus.Features.Sound.Domain;
+using SuperSoundSliderThingPlus.Integrations.Valheim;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
+
+/// <summary>
+///     The player's own music file instead of the game's music (1.1.0). [Music] External Music File names a .wav, .ogg
+///     or .mp3. The file is read with the game's audio loader (a web request on a file address, polled each frame, so
+///     the game never waits for it), unpacked into memory once, measured for its loudness and played on repeat on an
+///     audio source of its own that uses the game's music mixer. While it plays the game's own music source is kept
+///     silent. A change of the setting loads the new file; an empty setting (or a file that cannot be read) gives the
+///     music back to the game. The measuring and the gain are the same rules the sound equalizer uses.
+/// </summary>
+internal static class ExternalMusic
+{
+    private const double Number2 = 2d;
+    private const double Number30 = 30d;
+
+    private static string _path;
+    private static string _failedPath;
+    private static UnityWebRequest _request;
+    private static AudioSource _source;
+    private static float _gain = 1f;
+
+    /// <summary>True while the player's file plays (the game's music is silent then).</summary>
+    internal static bool Playing => _source != null && _source.isPlaying;
+
+    /// <summary>The folder a bare file name is looked for in: BepInEx\config\SuperSoundSliderThingPlus\Music.</summary>
+    internal static string MusicFolder => Path.Combine(Paths.ConfigPath, "SuperSoundSliderThingPlus", "Music");
+
+    /// <summary>
+    ///     Called every frame after the game's music update. Expected outcome: true while the player's file plays.
+    /// </summary>
+    internal static bool Tick(MusicMan music)
+    {
+        string wanted = MusicSettings.On
+            ? ExternalMusicRules.ResolvePath(MusicSettings.FileWritten, MusicFolder)
+            : null;
+        if (wanted == null || wanted != _path)
+        {
+            Release();
+        }
+
+        if (wanted != null && wanted != _path && wanted != _failedPath)
+        {
+            Begin(wanted);
+        }
+
+        Poll(music);
+        bool playing = Playing;
+        if (playing)
+        {
+            Silence(music);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ExternalMusic.Tick", Number2, $"ExternalMusic.Tick(music={music}): returns {playing}");
+        }
+
+        return playing;
+    }
+
+    /// <summary>Starts loading a file. Expected outcome: true when a request was started.</summary>
+    private static bool Begin(string path)
+    {
+        string problem = Check(path);
+        bool started = problem == null;
+        if (started)
+        {
+            _path = path;
+            _request = UnityWebRequestMultimedia.GetAudioClip(new Uri(path).AbsoluteUri, TypeOf(path));
+            ((DownloadHandlerAudioClip)_request.downloadHandler).streamAudio = false;
+            _request.SendWebRequest();
+            ModLog.Info($"ExternalMusic: loading '{path}'");
+        }
+        else
+        {
+            _failedPath = path;
+            ModLog.Warn($"ExternalMusic: '{path}' is not played: {problem}");
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.Begin(path={path}): returns {started} (problem={problem})");
+        }
+
+        return started;
+    }
+
+    /// <summary>Expected outcome: why the file cannot be played, or null when it can.</summary>
+    private static string Check(string path)
+    {
+        string problem = null;
+        if (!ExternalMusicRules.IsSupported(path))
+        {
+            problem = "only .wav, .ogg and .mp3 files are supported";
+        }
+        else if (!File.Exists(path))
+        {
+            problem = "the file does not exist (a bare name is looked for in " + MusicFolder + ")";
+        }
+        else if (new FileInfo(path).Length > ExternalMusicRules.MaxBytes)
+        {
+            problem = "the file is bigger than " + ExternalMusicRules.MaxBytes / (1024 * 1024) + " MB";
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.Check(path={path}): returns {problem ?? "ok"}");
+        }
+
+        return problem;
+    }
+
+    private static AudioType TypeOf(string path)
+    {
+        string extension = Path.GetExtension(path).ToLowerInvariant();
+        AudioType type = extension == ".ogg" ? AudioType.OGGVORBIS : extension == ".mp3" ? AudioType.MPEG : AudioType.WAV;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.TypeOf(path={path}): returns {type}");
+        }
+
+        return type;
+    }
+
+    /// <summary>Checks a running load; starts the song when it is done. Expected outcome: true once it plays.</summary>
+    private static bool Poll(MusicMan music)
+    {
+        bool playing = false;
+        if (_request != null && _request.isDone)
+        {
+            UnityWebRequest done = _request;
+            _request = null;
+            playing = done.result == UnityWebRequest.Result.Success && Start(music, done);
+            if (!playing)
+            {
+                _failedPath = _path;
+                ModLog.Warn($"ExternalMusic: '{_path}' could not be loaded ({done.error}); the game's music plays");
+                _path = null;
+            }
+
+            done.Dispose();
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ExternalMusic.Poll", Number2, $"ExternalMusic.Poll(music={music}): returns {playing}");
+        }
+
+        return playing;
+    }
+
+    private static bool Start(MusicMan music, UnityWebRequest done)
+    {
+        AudioClip clip = DownloadHandlerAudioClip.GetContent(done);
+        bool ok = clip != null && clip.samples > 0 && music != null;
+        if (ok)
+        {
+            clip.name = Path.GetFileName(_path);
+            _gain = 1f;
+            var go = new GameObject("SuperSoundSliderThingPlus_ExternalMusic");
+            go.transform.SetParent(music.transform, false);
+            _source = go.AddComponent<AudioSource>();
+            _source.clip = clip;
+            _source.loop = true;
+            _source.spatialBlend = 0f;
+            _source.outputAudioMixerGroup = music.m_musicMixer;
+            _source.volume = _gain * MusicMan.m_masterMusicVolume;
+            _source.Play();
+            ModLog.Info($"ExternalMusic: '{clip.name}' plays ({clip.length:F0} s, loudness gain {_gain:F2})");
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.Start(music={music}): returns {ok}");
+        }
+
+        return ok;
+    }
+
+    /// <summary>
+    ///     Expected outcome: the factor that brings the song's loudness to the target of the sound equalizer; 1 while
+    ///     it is not known yet. The samples of a loaded song cannot be read reliably, so the level is learned from the
+    ///     source's output while it plays (<see cref="ClipMeter" />), like for the game's own sounds.
+    /// </summary>
+    private static float GainOf(AudioSource source)
+    {
+        float gain = _gain;
+        if (MusicSettings.EqualizeFile)
+        {
+            ClipMeter.Observe(source, Mathf.Max(source.volume, 0.01f));
+            float rms = ClipMeter.RmsOf(source.clip);
+            if (rms > 0f)
+            {
+                OperationResponse<float> result = LoudnessRules.Gain(rms, ModSettings.TargetRms.Value,
+                    ModSettings.MinGain.Value, ModSettings.MaxGain.Value);
+                gain = result.IsSuccess ? result.Value : 1f;
+            }
+        }
+        else
+        {
+            gain = 1f;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ExternalMusic.GainOf", Number30, $"ExternalMusic.GainOf(source={source}): returns {gain}");
+        }
+
+        return gain;
+    }
+
+    /// <summary>Keeps the game's own music source silent and follows the music volume of the game.</summary>
+    private static void Silence(MusicMan music)
+    {
+        AudioSource game = MusicFields.SourceOf(music);
+        if (game != null)
+        {
+            game.volume = 0f;
+        }
+
+        _gain = GainOf(_source);
+        _source.volume = _gain * MusicMan.m_masterMusicVolume;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ExternalMusic.Silence", Number30, $"ExternalMusic.Silence(music={music}): gain {_gain}");
+        }
+    }
+
+    /// <summary>Stops the song and gives the music back to the game.</summary>
+    private static void Release()
+    {
+        if (_request != null)
+        {
+            _request.Dispose();
+            _request = null;
+        }
+
+        if (_source != null)
+        {
+            ModLog.Info($"ExternalMusic: the song '{_source.clip?.name}' is stopped, the game's music plays");
+            AudioClip clip = _source.clip;
+            _source.Stop();
+            UnityEngine.Object.Destroy(_source.gameObject);
+            _source = null;
+            if (clip != null)
+            {
+                UnityEngine.Object.Destroy(clip);
+            }
+        }
+
+        if (_path != null || _failedPath != null)
+        {
+            _path = null;
+            if (!ModSettings.On || string.IsNullOrWhiteSpace(MusicSettings.FileWritten))
+            {
+                _failedPath = null;
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose("ExternalMusic.Release: the song is released (path " + (_path ?? "none") + ")");
+        }
+    }
+}

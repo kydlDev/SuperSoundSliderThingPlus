@@ -97,7 +97,7 @@ internal static class PoiMusicPatch
     [HarmonyPrefix]
     private static bool Location(MusicMan __instance, string name)
     {
-        bool locationResult = PoiMusic.Allow(__instance, name);
+        bool locationResult = !AlwaysMusic.Holds(name) && PoiMusic.Allow(__instance, name);
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"PoiMusicPatch.Location: returns {locationResult}");

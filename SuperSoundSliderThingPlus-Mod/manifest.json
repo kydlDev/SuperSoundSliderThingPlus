@@ -1,6 +1,6 @@
 {
   "name": "SuperSoundSliderThingPlus",
-  "version_number": "1.0.4",
+  "version_number": "1.1.0",
   "website_url": "",
   "description": "Mute sliders for Valheim audio: master, music, effects, weather, wolf pups, shield generator, chicken love, portals, your own sounds. No overlapping POI music.",
   "dependencies": [

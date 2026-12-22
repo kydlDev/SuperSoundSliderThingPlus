@@ -191,6 +191,7 @@ internal static class ModSettings
             "Points of interest (memorials, villages, ruins ...) that are close together no longer play their music " +
             "on top of each other: [Music] POI music overlap decides which one plays. Off = the game's own " +
             "behaviour.");
+        MusicSettings.BindGeneral(c);
         CustomSoundsEnable = c.Bind("General", "Enable Custom Sounds", true,
             "The sliders of [Custom sounds] (one mute slider for each sound name you write there) work. Off = those " +
             "sounds are left alone.");
@@ -226,6 +227,8 @@ internal static class ModSettings
             "nearest to you plays. KeepPlaying: the track that is playing is played to its end and the other one " +
             "waits. Both: the game's own behaviour, the tracks overlap. Boss music always wins over point of " +
             "interest music.");
+
+        MusicSettings.BindMusic(c, SectionMusic);
 
         CustomSoundNames = c.Bind(SectionCustom, CustomSoundRules.ListKey, string.Empty, ConfigOrder.First(
             "Sounds that get their own mute slider, separated by commas, for example: sfx_wolf_howl, sfx_fire. A " +

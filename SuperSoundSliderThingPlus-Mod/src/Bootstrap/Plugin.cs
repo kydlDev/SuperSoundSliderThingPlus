@@ -34,7 +34,7 @@ public class Plugin : BaseUnityPlugin
     // heading (tests check it).
     internal const string ModGuid = "com.kydldev.SuperSoundSliderThingPlus";
     internal const string ModName = "SuperSoundSliderThingPlus";
-    internal const string ModVersion = "1.0.4";
+    internal const string ModVersion = "1.1.0";
     internal const string BundleName = "supersoundsliderthingplus";
 
     private ModInstaller _installer;
