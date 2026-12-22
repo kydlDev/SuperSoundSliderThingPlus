@@ -11,9 +11,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 ///     Pure rules of the player's own sound sliders (1.0.3): the names the player writes in one text box
 ///     ("sfx_wolf_howl, sfx_fire"), which names are usable, and which name a sound matches. A name matches every sound
 ///     whose name CONTAINS it (case does not matter; spaces count as underscores, so "wolf howl" finds sfx_wolf_haul
-///     only by its real name - the English name is for
-///     reading);
-///     with several matches the longest name wins.
+///     only by its real name - the English name is for reading); with several matches the longest name wins.
 /// </summary>
 internal static class CustomSoundRules
 {

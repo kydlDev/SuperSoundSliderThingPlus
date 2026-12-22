@@ -18,8 +18,8 @@ namespace SuperSoundSliderThingPlus.Presentation.Hub.Registration;
 ///     NO own tab (user, 2026-11-17: the Sound tab only repeated the two slider categories); a feature's own tab is
 ///     added by its Start and removed by its Stop (FeatureRegistry), so a feature that is switched off leaves no stale
 ///     tab behind. What a tab DRAWS is a view in the Unity project
-///     (SuperSoundSliderThingPlus-Unity/Assets/SuperSoundSliderThingPlus_UI/Runtime);
-///     what it SHOWS (values, callbacks) comes from src/Presentation/Hub/ViewModels.
+///     (SuperSoundSliderThingPlus-Unity/Assets/SuperSoundSliderThingPlus_UI/Runtime); what it SHOWS (values, callbacks)
+///     comes from src/Presentation/Hub/ViewModels.
 /// </summary>
 internal static class HubTabs
 {

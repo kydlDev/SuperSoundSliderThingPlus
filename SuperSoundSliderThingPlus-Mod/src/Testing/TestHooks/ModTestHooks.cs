@@ -8,10 +8,8 @@ namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 
 /// <summary>
 ///     DrakesTestLab hooks (spec 8.7) for the suite in tests/TestLab/suites/SuperSoundSliderThingPlus. A hook is a
-///     static
-///     method with [TestHook("name")];
-///     DrakesTestLab finds it by the attribute's NAME (the mod has no reference to DrakesTestLab; TestHookAttribute
-///     comes from KydlCore.dll: KydlCore.Common.TestHookAttribute,
+///     static method with [TestHook("name")]; DrakesTestLab finds it by the attribute's NAME (the mod has no reference
+///     to DrakesTestLab; TestHookAttribute comes from KydlCore.dll: KydlCore.Common.TestHookAttribute,
 ///     KydlCore\KydlCore-Mod\src\Shared\Common\TestLabSupport.cs). Names start with "SuperSoundSliderThingPlus." so two
 ///     mods never clash. Hooks call the REAL code paths (the command dispatcher, the feature registry), never a copy of
 ///     a rule. Only add a hook where a normal player action or a built-in check cannot reach the behaviour. Reads

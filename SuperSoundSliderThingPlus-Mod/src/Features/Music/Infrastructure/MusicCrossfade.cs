@@ -70,14 +70,14 @@ internal static class MusicCrossfade
             Restore[next] = next.m_fadeInTime;
             next.m_fadeInTime = seconds;
             faded = true;
-            ModLog.Info($"MusicCrossfade: '{before.Clip.name}' fades out and '{next.m_name}' fades in over " +
-                        $"{seconds} s");
+            ModLog.Info($"MusicCrossfade: '{before.Clip.name}' fades out and '{next.m_name}' fades in over {seconds} " +
+                        $"s");
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"MusicCrossfade.After(music={music}, next={next?.m_name}, started={started}): " +
-                           $"returns {faded}");
+            ModLog.Verbose($"MusicCrossfade.After(music={music}, next={next?.m_name}, started={started}): returns " +
+                           $"{faded}");
         }
 
         return faded;

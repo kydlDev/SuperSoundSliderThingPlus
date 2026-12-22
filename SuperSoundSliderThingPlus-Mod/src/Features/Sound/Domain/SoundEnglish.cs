@@ -9,9 +9,8 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 /// <summary>
 ///     Pure rules for the English name of a sound (1.0.3): sound name -> English name. A few well known sounds have a
-///     hand-written name;
-///     every other one gets a readable name made from its own ("sfx_wolf_howl" -> "Wolf howl"). The mute level lives in
-///     the player's slider for that sound name.
+///     hand-written name; every other one gets a readable name made from its own ("sfx_wolf_howl" -> "Wolf howl"). The
+///     mute level lives in the player's slider for that sound name.
 /// </summary>
 internal static class SoundEnglish
 {

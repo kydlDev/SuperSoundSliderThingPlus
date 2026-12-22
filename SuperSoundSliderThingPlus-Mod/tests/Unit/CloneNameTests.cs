@@ -4,7 +4,8 @@ using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
 
-/// Found in game 2026-11-11: instantiated sound objects are named " <prefab>(Clone)" and must classify like the prefab.
+/// Found in game 2026-11-11: instantiated sound objects are named "&lt;prefab&gt;(Clone)" and must classify like the
+/// prefab.
 public class CloneNameTests
 {
     [TestCase("sfx_thunder(Clone)", "sfx_thunder(Clone)", "Weather")]

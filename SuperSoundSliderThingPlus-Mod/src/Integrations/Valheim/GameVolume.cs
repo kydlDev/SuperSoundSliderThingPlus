@@ -9,11 +9,9 @@ namespace SuperSoundSliderThingPlus.Integrations.Valheim;
 
 /// <summary>
 ///     The player's in-game volumes (Settings > Audio, saved as the floats "MasterVolume", "SfxVolume", "MusicVolume"
-///     in
-///     the game's preferences;
-///     verified in the IL 2026-11-10). The game applies them as master x sfx to the mixer (AudioMan.SetSFXVolume) and
-///     master x music to MusicMan, which is repeated here for a live change. Reads and writes the game's own storage;
-///     nothing else.
+///     in the game's preferences; verified in the IL 2026-11-10). The game applies them as master x sfx to the mixer
+///     (AudioMan.SetSFXVolume) and master x music to MusicMan, which is repeated here for a live change. Reads and
+///     writes the game's own storage; nothing else.
 /// </summary>
 internal static class GameVolume
 {
@@ -132,8 +130,8 @@ internal static class GameVolume
             if (RuleLog.IsOn())
             {
                 ModLog.Every("GameVolume.Save:59", Number2,
-                    $"GameVolume.Save: returns true (line 59) - preferences written, sfx " +
-                    $"volume {AudioMan.GetSFXVolume():0.###}");
+                    $"GameVolume.Save: returns true (line 59) - preferences written, sfx volume " +
+                    $"{AudioMan.GetSFXVolume():0.###}");
             }
 
             return true;

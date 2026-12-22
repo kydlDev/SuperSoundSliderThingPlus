@@ -93,8 +93,8 @@ internal static class MusicSettings
         _always = c.Bind(section, "Always Play Music", string.Empty, new ConfigDescription(
             "A music track that plays all the time, whatever place you are in. Pick one from the list: the music of " +
             "a biome, Sailing (the sea) or a place (Home, the crypts, the traders, the towers, the ruins and " +
-            "fortresses ...). Boss and event music do not play over it unless you tick the two boxes below. " +
-            "Empty = the game chooses.",
+            "fortresses ...). Boss and event music do not play over it unless you tick the two boxes below. Empty = " +
+            "the game chooses.",
             new AcceptableValueList<string>(Choices())));
         _bossOver = c.Bind(section, "Boss Music Plays Over Always Music", false,
             "Boss music plays over the track above (and the track comes back when the boss music ends). Off = the " +
@@ -108,8 +108,8 @@ internal static class MusicSettings
             "volume. 0 = the game's own change, 1 to 6 seconds in steps of 1.",
             new AcceptableValueRange<int>(MusicFadeRules.MinSeconds, MusicFadeRules.MaxSeconds)));
         _file = c.Bind(section, "External Music File", string.Empty,
-            "Your own music file to play instead of the game's music (.wav, .ogg or .mp3). Write the whole path, " +
-            "for example D:\\Music\\song.mp3, or just a file name: then it is looked for in " +
+            "Your own music file to play instead of the game's music (.wav, .ogg or .mp3). Write the whole path, for " +
+            "example D:\\Music\\song.mp3, or just a file name: then it is looked for in " +
             "BepInEx\\config\\SuperSoundSliderThingPlus\\Music. It plays on repeat; the game's music is silent while " +
             "it plays. Empty = the game's music.");
         _equalize = c.Bind(section, "External Music Equalize", true,

@@ -112,9 +112,8 @@ internal static class ModSettings
     /// Is the list of heard sounds being written? Enable Mod AND [Sound list] Log Sounds; read at call time.
     internal static bool LogSoundsOn => On && LogSounds != null && LogSounds.Value;
 
-    /// The gate of one feature (IFeature.IsEnabled): Enable Mod AND its own [General] Enable <Feature>
-    ///     (null = a mod with one feature: Enable Mod only). Read at call time, never cached, so a config change
-    ///     applies at once.
+    /// The gate of one feature (IFeature.IsEnabled): Enable Mod AND its own [General] Enable &lt;Feature&gt; (null = a
+    /// mod with one feature: Enable Mod only). Read at call time, never cached, so a config change applies at once.
     internal static bool FeatureOn(ConfigEntry<bool> ownEnable)
     {
         bool featureOnResult = On && (ownEnable == null || ownEnable.Value);
@@ -189,8 +188,7 @@ internal static class ModSettings
             "work. Off = those sounds are left alone.");
         PoiMusicEnable = c.Bind("General", "Enable POI Music Adjustments", true,
             "Points of interest (memorials, villages, ruins ...) that are close together no longer play their music " +
-            "on top of each other: [Music] POI music overlap decides which one plays. Off = the game's own " +
-            "behaviour.");
+            "on top of each other: [Music] POI music overlap decides which one plays. Off = the game's own behaviour.");
         MusicSettings.BindGeneral(c);
         CustomSoundsEnable = c.Bind("General", "Enable Custom Sounds", true,
             "The sliders of [Custom sounds] (one mute slider for each sound name you write there) work. Off = those " +
@@ -232,11 +230,10 @@ internal static class ModSettings
 
         CustomSoundNames = c.Bind(SectionCustom, CustomSoundRules.ListKey, string.Empty, ConfigOrder.First(
             "Sounds that get their own mute slider, separated by commas, for example: sfx_wolf_howl, sfx_fire. A " +
-            "part of a sound name is enough (it matches every sound whose name contains it; with several matches " +
-            "the longest name counts). "
-            + "Turn on [Sound list] Log Sounds to see the names of the sounds that play around you. Every name gets " +
-            "a slider in this section (0 = full loudness, 100 = muted, multiplied with the other sliders); take " +
-            "a name out of the list to remove its slider."));
+            "part of a sound name is enough (it matches every sound whose name contains it; with several matches the " +
+            "longest name counts). Turn on [Sound list] Log Sounds to see the names of the sounds that play around " +
+            "you. Every name gets a slider in this section (0 = full loudness, 100 = muted, multiplied with the " +
+            "other sliders); take a name out of the list to remove its slider."));
         LogSounds = c.Bind(SectionList, "Log Sounds", false,
             "Every different sound that plays around you is written once to the BepInEx console / log and to " +
             "BepInEx\\cache\\SuperSoundSliderThingPlus\\sounds-heard.txt (one line each: kind and name). Use the " +

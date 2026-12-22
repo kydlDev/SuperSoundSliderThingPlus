@@ -20,8 +20,7 @@ namespace SuperSoundSliderThingPlus.Ui;
 internal static class ExampleTabView
 {
     /// Builds the page content. `text` turns a text key into the shown text (game: the mod's localization, Unity:
-    /// English);
-    /// `page` = what to show (values + callbacks, from the mod's view model).
+    /// English); `page` = what to show (values + callbacks, from the mod's view model).
     internal static VisualElement Build(Func<string, string> text, ExamplePage page)
     {
         var c = new VisualElement();

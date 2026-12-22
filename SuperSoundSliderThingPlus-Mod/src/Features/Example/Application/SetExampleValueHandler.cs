@@ -10,9 +10,8 @@ namespace SuperSoundSliderThingPlus.Features.Example.Application;
 
 /// <summary>
 ///     EXAMPLE handler: pipeline (validation steps, then the domain decision) -> executor (the side effect). Built
-///     once;
-///     Handle allocates nothing beyond the trace line while debug is on. Game-free: tested with a fake ownership + a
-///     recording action (tests/Integration).
+///     once; Handle allocates nothing beyond the trace line while debug is on. Game-free: tested with a fake ownership
+///     + a recording action (tests/Integration).
 /// </summary>
 internal sealed class SetExampleValueHandler : ICommandHandler<SetExampleValueCommand, float>
 {

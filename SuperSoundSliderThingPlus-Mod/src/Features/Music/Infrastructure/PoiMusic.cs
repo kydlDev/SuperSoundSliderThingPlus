@@ -203,8 +203,8 @@ internal static class PoiMusic
         if (RuleLog.IsOn())
         {
             ModLog.Every("PoiMusic.Active", Number2,
-                $"PoiMusic.OtherPoiTrackActive: returns {active} - last POI track '{_poiTrack}', asking for '{name}'" +
-                $", allowed {Time.unscaledTime - _poiTrackAt:0.0}s ago");
+                $"PoiMusic.OtherPoiTrackActive: returns {active} - last POI track '{_poiTrack}', asking for " +
+                $"'{name}', allowed {Time.unscaledTime - _poiTrackAt:0.0}s ago");
         }
 
         return active;

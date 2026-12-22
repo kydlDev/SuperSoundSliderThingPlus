@@ -322,8 +322,8 @@ internal static class CustomSounds
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"CustomSounds.Sync: {wanted.Count} name(s), version {_version}, added {added.Count}, " +
-                $"removed {gone.Count}");
+                $"CustomSounds.Sync: {wanted.Count} name(s), version {_version}, added {added.Count}, removed " +
+                $"{gone.Count}");
         }
 
         return Bound.Count;
