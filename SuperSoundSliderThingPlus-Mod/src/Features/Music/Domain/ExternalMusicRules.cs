@@ -1,4 +1,4 @@
-// ExternalMusicRules.cs - Pure rules for the player's own music file (1.1.0): which files are accepted, where a name
+// ExternalMusicRules.cs - Pure rules for the player's own music file (1.0.4): which files are accepted, where a name
 // ...
 
 using System;
@@ -8,7 +8,7 @@ using SuperSoundSliderThingPlus.Core;
 namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 
 /// <summary>
-///     Pure rules for the player's own music file (1.1.0): which file types are accepted, where a name without a folder
+///     Pure rules for the player's own music file (1.0.4): which file types are accepted, where a name without a folder
 ///     is looked for. No Unity / Valheim types and no ModLog (guard test): every branch is unit-tested.
 /// </summary>
 internal static class ExternalMusicRules

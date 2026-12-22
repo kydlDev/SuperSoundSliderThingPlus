@@ -1,4 +1,4 @@
-// MusicNameRules.cs - Pure choice of the track that plays all the time (1.1.0): the player writes a name ...
+// MusicNameRules.cs - Pure choice of the track that plays all the time (1.0.4): the player writes a name ...
 
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using SuperSoundSliderThingPlus.Core;
 namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 
 /// <summary>
-///     Pure choice of the track that plays all the time (1.1.0). The settings page offers friendly names (Entries);
+///     Pure choice of the track that plays all the time (1.0.4). The settings page offers friendly names (Entries);
 ///     this class turns the picked name into the game's track name and looks it up in the game's own list. It only
 ///     compares texts, so it needs no Unity / Valheim types and no ModLog (guard test): every branch is unit-tested.
 /// </summary>

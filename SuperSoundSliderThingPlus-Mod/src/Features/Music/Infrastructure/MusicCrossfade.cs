@@ -1,4 +1,4 @@
-// MusicCrossfade.cs - A fade between two point of interest tracks (1.1.0): the old track gets quieter while the new ...
+// MusicCrossfade.cs - A fade between two point of interest tracks (1.0.4): the old track gets quieter while the new ...
 
 using System.Collections.Generic;
 using KydlCore.Common;
@@ -11,7 +11,7 @@ using UnityEngine.Audio;
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 
 /// <summary>
-///     A fade between two point of interest tracks (1.1.0). The game fades the old track out and only then starts the
+///     A fade between two point of interest tracks (1.0.4). The game fades the old track out and only then starts the
 ///     new one, so two points of interest never overlap but there is a quiet gap. With [Music] POI music fade seconds
 ///     above 0 the mod does it the other way: when the game starts a location track while another track plays, the
 ///     playing track is handed to a short-lived copy of the audio source that fades it out over the chosen time, the

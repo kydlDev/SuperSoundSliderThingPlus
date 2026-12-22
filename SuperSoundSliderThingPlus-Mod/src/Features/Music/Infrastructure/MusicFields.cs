@@ -1,4 +1,4 @@
-// MusicFields.cs - Reads of MusicMan's private state for the music extras (1.1.0): the track that plays, the ...
+// MusicFields.cs - Reads of MusicMan's private state for the music extras (1.0.4): the track that plays, the ...
 
 using System.Collections.Generic;
 using HarmonyLib;
@@ -9,7 +9,7 @@ using UnityEngine;
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 
 /// <summary>
-///     Reads of MusicMan's private state for the music extras (1.1.0): the track that plays, the one that waits, the
+///     Reads of MusicMan's private state for the music extras (1.0.4): the track that plays, the one that waits, the
 ///     location track, the event track and the audio source. Field names checked in the game's code 2026-12-22
 ///     (MusicMan.UpdateMusic, HandleLocationMusic, HandleEventMusic).
 /// </summary>

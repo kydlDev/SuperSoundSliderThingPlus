@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0
+## 1.0.4
 
 ### New
 - **Music that plays all the time.** ``[Music] Always Play Music`` is a list with readable names (they are in ``English.json`` so they can be translated): the music of every biome (Meadows, Black Forest, Swamp, Mountain, Plains, Mistlands, Ashlands, Deep North), the sea (Sailing, Sailing (Ashlands)) and the places (Home, Trader Haldor, the crypts, frost caves, towers, Ashlands ruins and fortresses, the Deep North sites). The track keeps playing wherever you are. Boss and event music do not play over it unless you tick ``Boss Music Plays Over Always Music`` / ``Event Music Plays Over Always Music`` (both off by default). Empty = off.
@@ -8,14 +8,13 @@
 - **Your own music file.** `[Music] External Music File`: a `.wav`, `.ogg` or `.mp3` (a full path, or a file name in `BepInEx\config\SuperSoundSliderThingPlus\Music`) plays on repeat instead of the game's music. `[Music] External Music Equalize` (default on) brings it to the loudness of the other game sounds. Empty = off.
 - New switch `[General] Enable Music Extras`.
 
-### Not tested in game yet
-- All three music features were written and unit-tested, but not played in the game yet.
-## 1.0.4
-
 ### Changed
 - Needs KydlCore 1.3.0 or newer.
 - The settings page (F6) shows every section name, setting name and description in your language too, including the sliders you add in `[Custom sounds]`: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
 - Every caught error is written to the log with its exact error.
+
+### Not tested in game yet
+- All three music features were written and unit-tested, but not played in the game yet.
 
 ## 1.0.3
 

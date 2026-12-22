@@ -1,4 +1,4 @@
-// AlwaysMusic.cs - A track that plays all the time (1.1.0): the player picks one of the game's tracks ...
+// AlwaysMusic.cs - A track that plays all the time (1.0.4): the player picks one of the game's tracks ...
 
 using System.Collections.Generic;
 using KydlCore.Common;
@@ -9,7 +9,7 @@ using SuperSoundSliderThingPlus.Features.Music.Domain;
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 
 /// <summary>
-///     A track that plays all the time (1.1.0). The player picks a track in [Music] Always Play Music; the game's
+///     A track that plays all the time (1.0.4). The player picks a track in [Music] Always Play Music; the game's
 ///     location music is set to it whenever it is not already: the game plays location music before sailing, the
 ///     weather or the biome, so the track wins over them. Requests of points of interest, and the game's requests to
 ///     stop the location music, are held back (<see cref="Holds" />). Boss and event music come before location music

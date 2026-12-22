@@ -1,4 +1,4 @@
-// MusicFadeRules.cs - Pure maths of the POI music crossfade (1.1.0): how long, how far along, how loud the old track is
+// MusicFadeRules.cs - Pure maths of the POI music crossfade (1.0.4): how long, how far along, how loud the old track is
 // ...
 
 using System;
@@ -7,7 +7,7 @@ using SuperSoundSliderThingPlus.Core;
 namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 
 /// <summary>
-///     Pure maths of the POI music crossfade (1.1.0): the fade time the player chose (0 to 6 whole seconds), how far a
+///     Pure maths of the POI music crossfade (1.0.4): the fade time the player chose (0 to 6 whole seconds), how far a
 ///     fade has come and how loud the track that leaves is while the new one comes in. No Unity / Valheim types and no
 ///     ModLog (guard test): every branch is unit-tested.
 /// </summary>

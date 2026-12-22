@@ -1,4 +1,4 @@
-// MusicExtrasPatch.cs - The music extras (1.1.0): the track that plays all the time, the fade between two point ...
+// MusicExtrasPatch.cs - The music extras (1.0.4): the track that plays all the time, the fade between two point ...
 
 using HarmonyLib;
 using KydlCore.Common;
@@ -9,7 +9,7 @@ using UnityEngine;
 namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 
 /// <summary>
-///     The music extras (1.1.0). After the game decided its music for the frame (UpdateCurrentMusic) the always-play
+///     The music extras (1.0.4). After the game decided its music for the frame (UpdateCurrentMusic) the always-play
 ///     track is asked for when it is not playing; around MusicMan.StartMusic(NamedMusic) the crossfade takes the old
 ///     track over and makes the game start the new one at once; after UpdateMusic the fades move on, and the player's
 ///     own music file is loaded, played and kept in front of the game's silent source. Each part decides for itself

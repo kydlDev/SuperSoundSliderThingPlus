@@ -1,4 +1,4 @@
-// MusicSettings.cs - The settings of the music extras (1.1.0): a track that plays all the time, a fade between ...
+// MusicSettings.cs - The settings of the music extras (1.0.4): a track that plays all the time, a fade between ...
 
 using System;
 using BepInEx.Configuration;
@@ -9,7 +9,7 @@ using SuperSoundSliderThingPlus.Features.Music.Domain;
 namespace SuperSoundSliderThingPlus.Configuration;
 
 /// <summary>
-///     The settings of the music extras (1.1.0): a track that plays all the time, a fade between two overlapping point
+///     The settings of the music extras (1.0.4): a track that plays all the time, a fade between two overlapping point
 ///     of interest tracks, and the player's own music file. Bound from ModSettings.Bind (the switch in [General], the
 ///     rest in [Music], in the order the F6 tab shows them). Every value is read at call time, so a change applies at
 ///     once.

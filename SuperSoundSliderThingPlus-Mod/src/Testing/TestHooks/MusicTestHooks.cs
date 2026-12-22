@@ -1,7 +1,6 @@
-// MusicTestHooks.cs - DrakesTestLab hooks for the music extras (1.1.0): what plays, how long, and a song file ...
+// MusicTestHooks.cs - DrakesTestLab hooks for the music extras (1.0.4): what plays, how long, and a song file ...
 
 using System;
-using System.Globalization;
 using System.IO;
 using System.Text;
 using KydlCore.Common;
@@ -12,7 +11,7 @@ using UnityEngine;
 namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 
 /// <summary>
-///     DrakesTestLab hooks for the music extras (1.1.0): what the game's music source plays, how long it has played
+///     DrakesTestLab hooks for the music extras (1.0.4): what the game's music source plays, how long it has played
 ///     without a restart, and a short song file the test makes for itself. The settings are changed by the lab's own
 ///     setConfig step, so the tests go the way a player's change goes.
 /// </summary>
@@ -26,6 +25,11 @@ internal static class MusicTestHooks
     private const int FormatBytes = 16;
     private const float Tone = 440f;
     private const float Loudness = 0.5f;
+    private const float FullTurn = Mathf.PI * 2f;
+
+    private static string _steadyTrack;
+    private static float _steadyAt;
+    private static float _steadySince;
 
     /// <summary>What plays now, for example "playing=swamp location=swamp fading=0 external=False".</summary>
     [TestHook("SuperSoundSliderThingPlus.music.state")]
@@ -42,8 +46,9 @@ internal static class MusicTestHooks
     }
 
     /// <summary>
-    ///     Has the track played for this many seconds without a restart? Expected outcome: true for a track that is
-    ///     not started again and again.
+    ///     Has the track been heard for this many seconds without a stop or a jump back? The time counts from the first
+    ///     call that saw it play (the game resumes a track where it stopped, so the position alone says nothing).
+    ///     Expected outcome: true for a track that is not started again and again.
     /// </summary>
     [TestHook("SuperSoundSliderThingPlus.music.steady")]
     private static bool Steady(string track, float seconds)
@@ -51,10 +56,19 @@ internal static class MusicTestHooks
         MusicMan music = MusicMan.instance;
         AudioSource source = MusicFields.SourceOf(music);
         MusicMan.NamedMusic current = MusicFields.CurrentOf(music);
-        bool steady = current != null && current.m_name == track && source != null && source.isPlaying &&
-                      source.time >= seconds;
-        string at = source != null ? source.time.ToString("0.0", CultureInfo.InvariantCulture) : "none";
-        ModLog.Every("MusicTestHooks.Steady", 1d, $"MusicTestHooks.Steady({track}, {seconds}): {steady} (at {at} s)");
+        bool sounding = source != null && source.isPlaying && current != null && current.m_name == track;
+        float at = sounding ? source.time : 0f;
+        if (!sounding || track != _steadyTrack || at < _steadyAt)
+        {
+            _steadyTrack = sounding ? track : null;
+            _steadySince = Time.unscaledTime;
+        }
+
+        _steadyAt = at;
+        float heard = Time.unscaledTime - _steadySince;
+        bool steady = sounding && heard >= seconds;
+        ModLog.Every("MusicTestHooks.Steady", 1d,
+            $"MusicTestHooks.Steady({track}, {seconds}): {steady} (heard {heard:0.0} s)");
         return steady;
     }
 
@@ -93,7 +107,7 @@ internal static class MusicTestHooks
             writer.Write(data);
             for (int i = 0; i < Rate * seconds; i++)
             {
-                writer.Write((short)(Math.Sin(i * Tone * Mathf.PI * 2f / Rate) * short.MaxValue * Loudness));
+                writer.Write((short)(Math.Sin(i * Tone * FullTurn / Rate) * short.MaxValue * Loudness));
             }
         }
 

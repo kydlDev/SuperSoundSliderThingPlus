@@ -1,11 +1,11 @@
-// MusicExtrasRulesTests.cs - The pure rules of the music extras (1.1.0): fade curves, track names, music files
+// MusicExtrasRulesTests.cs - The pure rules of the music extras (1.0.4): fade curves, track names, music files
 
 using System.IO;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
 
-/// The pure rules of the music extras (1.1.0).
+/// The pure rules of the music extras (1.0.4).
 public class MusicExtrasRulesTests
 {
     [TestCase(-3, 0)]

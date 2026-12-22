@@ -1,4 +1,4 @@
-// ExternalMusic.cs - The player's own music file instead of the game's music (1.1.0): loads the file once, ...
+// ExternalMusic.cs - The player's own music file instead of the game's music (1.0.4): loads the file once, ...
 
 using System;
 using System.IO;
@@ -17,7 +17,7 @@ using Object = UnityEngine.Object;
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 
 /// <summary>
-///     The player's own music file instead of the game's music (1.1.0). [Music] External Music File names a .wav, .ogg
+///     The player's own music file instead of the game's music (1.0.4). [Music] External Music File names a .wav, .ogg
 ///     or .mp3. The file is read with the game's audio loader (a web request on a file address, polled each frame, so
 ///     the game never waits for it), unpacked into memory once, measured for its loudness and played on repeat on an
 ///     audio source of its own that uses the game's music mixer. While it plays the game's own music source is kept
