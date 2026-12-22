@@ -145,7 +145,7 @@ internal static class ExternalMusic
     private static AudioType TypeOf(string path)
     {
         string extension = Path.GetExtension(path).ToLowerInvariant();
-        AudioType type = AudioType.WAV;
+        AudioType type;
         switch (extension)
         {
             case ".ogg":
