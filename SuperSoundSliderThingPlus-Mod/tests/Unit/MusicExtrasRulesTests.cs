@@ -114,26 +114,39 @@ public class MusicExtrasRulesTests
         Assert.That(ExternalMusicRules.ResolvePath(null, folder), Is.Null);
     }
 
-    [Test]
-    public void Available_KeepsOnlyTheChoicesTheGameHas_InChoiceOrder()
+    [TestCase("Meadows", "meadows")]
+    [TestCase("  sailing (ashlands) ", "sailing_ashlands")]
+    [TestCase("Trader Haldor", "location_haldor")]
+    [TestCase("", null)]
+    [TestCase("nothing", null)]
+    [TestCase(null, null)]
+    public void TrackFor_MapsTheShownNameToTheGameTrack(string label, string expected)
     {
-        var all = new[] { "trader", "Sailing", "meadows", "boss_eikthyr", "combat", "morning", "frostcaves" };
-        Assert.That(MusicNameRules.Available(all), Is.EqualTo(new[] { "meadows", "sailing", "frostcaves" }));
-        Assert.That(MusicNameRules.Available(null), Is.Empty);
+        Assert.That(MusicNameRules.TrackFor(label), Is.EqualTo(expected));
     }
 
     [Test]
-    public void Choices_HaveNoBossFightEventOrStartTracks()
+    public void InGame_FindsTheGamesOwnSpelling_OrNull()
     {
-        foreach (string choice in MusicNameRules.Choices)
+        var all = new[] { "Meadows", "combat" };
+        Assert.That(MusicNameRules.InGame("meadows", all), Is.EqualTo("Meadows"));
+        Assert.That(MusicNameRules.InGame("swamp", all), Is.Null);
+        Assert.That(MusicNameRules.InGame(null, all), Is.Null);
+        Assert.That(MusicNameRules.InGame("meadows", null), Is.Null);
+    }
+
+    [Test]
+    public void Entries_AreUnique_AndOfferNoBossFightOrEventTrack()
+    {
+        string[] labels = MusicNameRules.Labels();
+        Assert.That(labels, Is.Unique);
+        foreach (string[] entry in MusicNameRules.Entries)
         {
-            Assert.That(choice, Does.Not.StartWith("boss"));
-            Assert.That(choice, Does.Not.Contain("combat"));
+            Assert.That(entry[1], Does.Not.StartWith("boss"));
+            Assert.That(entry[1], Does.Not.Contain("combat"));
         }
 
-        Assert.That(MusicNameRules.Choices, Does.Contain("sailing"));
-        Assert.That(MusicNameRules.Choices, Does.Contain("sailing_ashlands"));
-        Assert.That(MusicNameRules.Choices, Does.Contain("meadows"));
-        Assert.That(MusicNameRules.Choices, Is.Unique);
+        Assert.That(MusicNameRules.TrackFor("Sailing"), Is.EqualTo("sailing"));
+        Assert.That(MusicNameRules.TrackFor("Sailing (Ashlands)"), Is.EqualTo("sailing_ashlands"));
     }
 }

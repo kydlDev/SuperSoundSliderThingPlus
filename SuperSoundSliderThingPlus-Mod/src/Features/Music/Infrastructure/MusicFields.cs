@@ -122,17 +122,6 @@ internal static class MusicFields
         return cleared;
     }
 
-    /// <summary>The names the player can pick that the game really has (<see cref="MusicNameRules.Choices" />).</summary>
-    internal static List<string> PoiTrackNames(MusicMan music)
-    {
-        List<string> available = MusicNameRules.Available(TrackNames(music));
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"MusicFields.PoiTrackNames(music={music}): returns {available.Count} name(s)");
-        }
-
-        return available;
-    }
     /// <summary>The names of every track the game has (empty when the game has none yet).</summary>
     internal static List<string> TrackNames(MusicMan music)
     {

@@ -74,9 +74,10 @@ internal static class MusicSettings
 
     private static string[] Choices()
     {
-        var all = new string[MusicNameRules.Choices.Length + 1];
+        string[] labels = MusicNameRules.Labels();
+        var all = new string[labels.Length + 1];
         all[0] = string.Empty;
-        MusicNameRules.Choices.CopyTo(all, 1);
+        labels.CopyTo(all, 1);
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"MusicSettings.Choices: returns {all.Length} value(s)");
@@ -88,13 +89,10 @@ internal static class MusicSettings
     internal static bool BindMusic(ConfigFile c, string section)
     {
         _always = c.Bind(section, "Always Play Music", string.Empty, new ConfigDescription(
-            "A music track that plays all the time, whatever place you are in. Pick from the list: the music of a " +
-            "biome (meadows, blackforest, swamp, mountain, plains, mistlands, ashlands, deepnorth), sailing and " +
-            "sailing_ashlands (the sea), or a place (home, location_forest = Black Forest village, " +
-            "location_haldor = trader Haldor, forestcrypt = Black Forest crypts, frostcaves, plainstower, " +
-            "location_dvergrtower, location_dvergrexc, location_ashlands_ruins = Ashlands ruins and fortresses, " +
-            "location_deepnorth_*, deepnorth_*, forestcrypthildir, frostcaveshildir = Hildir's places). Boss and " +
-            "event music do not play over it unless you tick the two boxes below. Empty = the game chooses.",
+            "A music track that plays all the time, whatever place you are in. Pick one from the list: the music of " +
+            "a biome, Sailing (the sea) or a place (Home, the crypts, the traders, the towers, the ruins and " +
+            "fortresses ...). Boss and event music do not play over it unless you tick the two boxes below. " +
+            "Empty = the game chooses.",
             new AcceptableValueList<string>(Choices())));        _bossOver = c.Bind(section, "Boss Music Plays Over Always Music", false,
             "Boss music plays over the track above (and the track comes back when the boss music ends). Off = the " +
             "track above keeps playing during boss fights.");

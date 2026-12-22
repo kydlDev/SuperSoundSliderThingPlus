@@ -127,18 +127,18 @@ internal static class AlwaysMusic
     private static string NameFor(MusicMan music)
     {
         string written = MusicSettings.AlwaysWritten;
-        List<string> names = MusicFields.PoiTrackNames(music);
+        List<string> names = MusicFields.TrackNames(music);
         if (!_listed && names.Count > 0)
         {
             _listed = true;
-            ModLog.Info("Music tracks that can be picked: " + string.Join(", ", names.ToArray()));
+            ModLog.Info("Music tracks of the game: " + string.Join(", ", names.ToArray()));
         }
 
         if (written != _writtenFor || (_resolved == null && names.Count != _namesSeen))
         {
             _writtenFor = written;
             _namesSeen = names.Count;
-            _resolved = MusicNameRules.Resolve(written, names);
+            _resolved = MusicNameRules.InGame(MusicNameRules.TrackFor(written), names);
             ModLog.Info($"AlwaysMusic: '{written}' picks the track '{_resolved ?? "none (no track fits)"}'");
         }
 

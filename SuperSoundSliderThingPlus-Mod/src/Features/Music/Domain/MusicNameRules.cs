@@ -74,52 +74,95 @@ internal static class MusicNameRules
     }
 
     /// <summary>
-    ///     The tracks the player can pick for "plays all the time", from the game's own track list (read from the
-    ///     game's files 2026-12-22): the music of the biomes, sailing (sea) and the points of interest (dungeons,
-    ///     fortresses, ruins, villages, traders, towers, the home base). Boss, fight, event, start, respawn, menu,
-    ///     credits and the morning / evening tracks are not offered.
+    ///     The tracks the player can pick for "plays all the time", with the name the settings page shows (this is the
+    ///     value in the config file and the text in English.json that players can translate), from the game's own
+    ///     track list (read from the game's files 2026-12-22): the music of the biomes, sailing (sea) and the points of
+    ///     interest. Boss, fight, event, start, respawn, menu, credits and the morning / evening tracks are not offered.
     /// </summary>
-    internal static readonly string[] Choices =
+    internal static readonly string[][] Entries =
     {
-        "meadows", "blackforest", "swamp", "mountain", "plains", "mistlands", "ashlands", "deepnorth",
-        "sailing", "sailing_ashlands",
-        "home", "location_forest", "location_haldor", "forestcrypt", "forestcrypthildir", "frostcaves",
-        "frostcaveshildir", "plainstower", "location_dvergrtower", "location_dvergrexc",
-        "location_ashlands_ruins", "location_deepnorth_memorialsite", "location_deepnorth_timberhallvillage",
-        "deepnorth_morkhalla", "deepnorth_windingtunnels"
+        new[] { "Meadows", "meadows" }, new[] { "Black Forest", "blackforest" }, new[] { "Swamp", "swamp" },
+        new[] { "Mountain", "mountain" }, new[] { "Plains", "plains" }, new[] { "Mistlands", "mistlands" },
+        new[] { "Ashlands", "ashlands" }, new[] { "Deep North", "deepnorth" },
+        new[] { "Sailing", "sailing" }, new[] { "Sailing (Ashlands)", "sailing_ashlands" },
+        new[] { "Home", "home" }, new[] { "Black Forest camps", "location_forest" },
+        new[] { "Trader Haldor", "location_haldor" }, new[] { "Black Forest crypts", "forestcrypt" },
+        new[] { "Black Forest crypts (Hildir)", "forestcrypthildir" }, new[] { "Frost caves", "frostcaves" },
+        new[] { "Frost caves (Hildir)", "frostcaveshildir" }, new[] { "Plains tower", "plainstower" },
+        new[] { "Mistlands Dvergr tower", "location_dvergrtower" },
+        new[] { "Mistlands Dvergr excavation", "location_dvergrexc" },
+        new[] { "Ashlands ruins and fortresses", "location_ashlands_ruins" },
+        new[] { "Deep North memorial site", "location_deepnorth_memorialsite" },
+        new[] { "Deep North timber hall village", "location_deepnorth_timberhallvillage" },
+        new[] { "Deep North Morkhalla", "deepnorth_morkhalla" },
+        new[] { "Deep North winding tunnels", "deepnorth_windingtunnels" }
     };
 
-    /// <summary>
-    ///     Expected outcome: the <see cref="Choices" /> the game really has (names compared without case), in the order
-    ///     of <see cref="Choices" />.
-    /// </summary>
-    internal static List<string> Available(IEnumerable<string> all)
+    /// <summary>Expected outcome: the names the settings page shows, in order.</summary>
+    internal static string[] Labels()
     {
-        var present = new List<string>();
-        if (all != null)
+        var labels = new string[Entries.Length];
+        for (int i = 0; i < Entries.Length; i++)
         {
-            var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            labels[i] = Entries[i][0];
+        }
+
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("MusicNameRules.Labels", Number2, $"MusicNameRules.Labels: returns {labels.Length} name(s)");
+        }
+
+        return labels;
+    }
+
+    /// <summary>
+    ///     Expected outcome: the game's track name the settings page name stands for (case does not matter), or null
+    ///     for an empty or unknown name.
+    /// </summary>
+    internal static string TrackFor(string label)
+    {
+        string track = null;
+        foreach (string[] entry in Entries)
+        {
+            if (string.Equals(entry[0], label?.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                track = entry[1];
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("MusicNameRules.TrackFor", Number2,
+                $"MusicNameRules.TrackFor(label={label}): returns {track}");
+        }
+
+        return track;
+    }
+
+    /// <summary>
+    ///     Expected outcome: the track of the game's list that is called <paramref name="track" /> (the game's own
+    ///     spelling), or null when the game has no such track.
+    /// </summary>
+    internal static string InGame(string track, IEnumerable<string> all)
+    {
+        string found = null;
+        if (!string.IsNullOrEmpty(track) && all != null)
+        {
             foreach (string name in all)
             {
-                have.Add(name ?? string.Empty);
-            }
-
-            foreach (string choice in Choices)
-            {
-                if (have.Contains(choice))
+                if (string.Equals(name, track, StringComparison.OrdinalIgnoreCase))
                 {
-                    present.Add(choice);
+                    found = name;
                 }
             }
         }
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicNameRules.Available", Number2,
-                $"MusicNameRules.Available: returns {present.Count} of {Choices.Length}");
+            RuleLog.Every("MusicNameRules.InGame", Number2, $"MusicNameRules.InGame(track={track}): returns {found}");
         }
 
-        return present;
+        return found;
     }
     private static string FindExact(string key, IReadOnlyList<string> available)
     {
