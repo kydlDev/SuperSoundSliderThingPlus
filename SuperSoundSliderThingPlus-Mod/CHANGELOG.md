@@ -3,7 +3,7 @@
 ## 1.1.0
 
 ### New
-- **Music that plays all the time.** ``[Music] Always Play Music``: write the name of a point of interest track (the places, sailing, dungeons, fortresses, traders) or a word of it. Only those tracks are accepted; the names that fit are written to the log as 'POI music tracks: ...'. The track keeps playing wherever you are. Boss and event music do not play over it unless you tick ``Boss Music Plays Over Always Music`` / ``Event Music Plays Over Always Music`` (both off by default). Empty = off.
+- **Music that plays all the time.** ``[Music] Always Play Music`` is a list: the music of every biome (``meadows``, ``blackforest``, ``swamp``, ``mountain``, ``plains``, ``mistlands``, ``ashlands``, ``deepnorth``), the sea (``sailing``, ``sailing_ashlands``) and the places (home, Black Forest village, Haldor, crypts, frost caves, towers, Ashlands ruins and fortresses, the deep north sites). The track keeps playing wherever you are. Boss and event music do not play over it unless you tick ``Boss Music Plays Over Always Music`` / ``Event Music Plays Over Always Music`` (both off by default). Empty = off.
 - **Fade between two points of interest.** `[Music] POI music fade seconds` (0 to 6, steps of 1): the old track gets quieter and goes away while the new one fades in up to the music volume. 0 = the game's own behaviour.
 - **Your own music file.** `[Music] External Music File`: a `.wav`, `.ogg` or `.mp3` (a full path, or a file name in `BepInEx\config\SuperSoundSliderThingPlus\Music`) plays on repeat instead of the game's music. `[Music] External Music Equalize` (default on) brings it to the loudness of the other game sounds. Empty = off.
 - New switch `[General] Enable Music Extras`.

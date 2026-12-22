@@ -73,38 +73,53 @@ internal static class MusicNameRules
         return found;
     }
 
-    /// <summary>The game's own tracks that are not point of interest music (start, respawn, fight, home).</summary>
-    internal static readonly string[] NotPoi = { "intro", "respawn", "combat", "home", "menu" };
+    /// <summary>
+    ///     The tracks the player can pick for "plays all the time", from the game's own track list (read from the
+    ///     game's files 2026-12-22): the music of the biomes, sailing (sea) and the points of interest (dungeons,
+    ///     fortresses, ruins, villages, traders, towers, the home base). Boss, fight, event, start, respawn, menu,
+    ///     credits and the morning / evening tracks are not offered.
+    /// </summary>
+    internal static readonly string[] Choices =
+    {
+        "meadows", "blackforest", "swamp", "mountain", "plains", "mistlands", "ashlands", "deepnorth",
+        "sailing", "sailing_ashlands",
+        "home", "location_forest", "location_haldor", "forestcrypt", "forestcrypthildir", "frostcaves",
+        "frostcaveshildir", "plainstower", "location_dvergrtower", "location_dvergrexc",
+        "location_ashlands_ruins", "location_deepnorth_memorialsite", "location_deepnorth_timberhallvillage",
+        "deepnorth_morkhalla", "deepnorth_windingtunnels"
+    };
 
     /// <summary>
-    ///     Expected outcome: the tracks that fit "point of interest music" (the places, sailing, dungeons, fortresses,
-    ///     traders): every track of the game except boss tracks, the fixed tracks in <see cref="NotPoi" /> and the
-    ///     biome / time of day tracks the weather plays (<paramref name="environment" />). Sorted, no doubles.
+    ///     Expected outcome: the <see cref="Choices" /> the game really has (names compared without case), in the order
+    ///     of <see cref="Choices" />.
     /// </summary>
-    internal static List<string> PoiOnly(IEnumerable<string> all, ICollection<string> environment)
+    internal static List<string> Available(IEnumerable<string> all)
     {
-        var poi = new List<string>();
+        var present = new List<string>();
         if (all != null)
         {
+            var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (string name in all)
             {
-                bool other = string.IsNullOrEmpty(name) || IsBoss(name) || Array.IndexOf(NotPoi, name) >= 0 ||
-                             (environment != null && environment.Contains(name));
-                if (!other && !poi.Contains(name))
-                {
-                    poi.Add(name);
-                }
+                have.Add(name ?? string.Empty);
             }
 
-            poi.Sort(StringComparer.Ordinal);
+            foreach (string choice in Choices)
+            {
+                if (have.Contains(choice))
+                {
+                    present.Add(choice);
+                }
+            }
         }
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicNameRules.PoiOnly", Number2, $"MusicNameRules.PoiOnly: returns {poi.Count} name(s)");
+            RuleLog.Every("MusicNameRules.Available", Number2,
+                $"MusicNameRules.Available: returns {present.Count} of {Choices.Length}");
         }
 
-        return poi;
+        return present;
     }
     private static string FindExact(string key, IReadOnlyList<string> available)
     {

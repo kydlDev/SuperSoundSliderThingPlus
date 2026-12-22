@@ -72,17 +72,30 @@ internal static class MusicSettings
         return _enable;
     }
 
+    private static string[] Choices()
+    {
+        var all = new string[MusicNameRules.Choices.Length + 1];
+        all[0] = string.Empty;
+        MusicNameRules.Choices.CopyTo(all, 1);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"MusicSettings.Choices: returns {all.Length} value(s)");
+        }
+
+        return all;
+    }
     /// <summary>Binds the music extras in [Music]. Expected outcome: true when every entry is bound.</summary>
     internal static bool BindMusic(ConfigFile c, string section)
     {
-        _always = c.Bind(section, "Always Play Music", string.Empty,
-            "A point of interest track (the music of a biome place, sailing, a dungeon, a fortress, a trader) that " +
-            "plays all the time, whatever place you are in. Write the name of one of those tracks, or a word of " +
-            "it. Only point of interest tracks are accepted: the names that fit are written to the BepInEx log " +
-            "once you are in the game (look for 'POI music tracks'); a name that is not on that list plays " +
-            "nothing and is reported in the log. Boss and event music do not play over it unless you tick the " +
-            "two boxes below. Empty = the game chooses.");
-        _bossOver = c.Bind(section, "Boss Music Plays Over Always Music", false,
+        _always = c.Bind(section, "Always Play Music", string.Empty, new ConfigDescription(
+            "A music track that plays all the time, whatever place you are in. Pick from the list: the music of a " +
+            "biome (meadows, blackforest, swamp, mountain, plains, mistlands, ashlands, deepnorth), sailing and " +
+            "sailing_ashlands (the sea), or a place (home, location_forest = Black Forest village, " +
+            "location_haldor = trader Haldor, forestcrypt = Black Forest crypts, frostcaves, plainstower, " +
+            "location_dvergrtower, location_dvergrexc, location_ashlands_ruins = Ashlands ruins and fortresses, " +
+            "location_deepnorth_*, deepnorth_*, forestcrypthildir, frostcaveshildir = Hildir's places). Boss and " +
+            "event music do not play over it unless you tick the two boxes below. Empty = the game chooses.",
+            new AcceptableValueList<string>(Choices())));        _bossOver = c.Bind(section, "Boss Music Plays Over Always Music", false,
             "Boss music plays over the track above (and the track comes back when the boss music ends). Off = the " +
             "track above keeps playing during boss fights.");
         _eventOver = c.Bind(section, "Event Music Plays Over Always Music", false,

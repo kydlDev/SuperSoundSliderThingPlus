@@ -122,49 +122,16 @@ internal static class MusicFields
         return cleared;
     }
 
-    /// <summary>
-    ///     The names of the point of interest tracks: every track of the game except boss tracks, the fixed ones
-    ///     (start, respawn, fight, home) and the tracks the weather plays for the biomes and times of day
-    ///     (<see cref="MusicNameRules.PoiOnly" />).
-    /// </summary>
+    /// <summary>The names the player can pick that the game really has (<see cref="MusicNameRules.Choices" />).</summary>
     internal static List<string> PoiTrackNames(MusicMan music)
     {
-        var environment = new HashSet<string>();
-        if (EnvMan.instance != null && EnvMan.instance.m_environments != null)
-        {
-            foreach (EnvSetup setup in EnvMan.instance.m_environments)
-            {
-                AddNames(environment, setup.m_musicMorning, setup.m_musicDay, setup.m_musicEvening,
-                    setup.m_musicNight);
-            }
-        }
-
-        List<string> poi = MusicNameRules.PoiOnly(TrackNames(music), environment);
+        List<string> available = MusicNameRules.Available(TrackNames(music));
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"MusicFields.PoiTrackNames(music={music}): returns {poi.Count} name(s), " +
-                           $"{environment.Count} weather track(s) left out");
+            ModLog.Verbose($"MusicFields.PoiTrackNames(music={music}): returns {available.Count} name(s)");
         }
 
-        return poi;
-    }
-
-    private static int AddNames(HashSet<string> names, params string[] more)
-    {
-        foreach (string name in more)
-        {
-            if (!string.IsNullOrEmpty(name))
-            {
-                names.Add(name);
-            }
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("MusicFields.AddNames", 2d, $"MusicFields.AddNames: returns {names.Count}");
-        }
-
-        return names.Count;
+        return available;
     }
     /// <summary>The names of every track the game has (empty when the game has none yet).</summary>
     internal static List<string> TrackNames(MusicMan music)

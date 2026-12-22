@@ -131,7 +131,7 @@ internal static class AlwaysMusic
         if (!_listed && names.Count > 0)
         {
             _listed = true;
-            ModLog.Info("POI music tracks: " + string.Join(", ", names.ToArray()));
+            ModLog.Info("Music tracks that can be picked: " + string.Join(", ", names.ToArray()));
         }
 
         if (written != _writtenFor || (_resolved == null && names.Count != _namesSeen))

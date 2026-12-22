@@ -115,12 +115,25 @@ public class MusicExtrasRulesTests
     }
 
     [Test]
-    public void PoiOnly_LeavesOutBossFixedAndWeatherTracks()
+    public void Available_KeepsOnlyTheChoicesTheGameHas_InChoiceOrder()
     {
-        var all = new[] { "meadows", "boss_eikthyr", "intro", "combat", "morning", "trader", "meadows", "" };
-        var weather = new HashSet<string> { "morning" };
-        Assert.That(MusicNameRules.PoiOnly(all, weather), Is.EqualTo(new[] { "meadows", "trader" }));
-        Assert.That(MusicNameRules.PoiOnly(null, weather), Is.Empty);
-        Assert.That(MusicNameRules.PoiOnly(all, null), Does.Contain("morning"));
+        var all = new[] { "trader", "Sailing", "meadows", "boss_eikthyr", "combat", "morning", "frostcaves" };
+        Assert.That(MusicNameRules.Available(all), Is.EqualTo(new[] { "meadows", "sailing", "frostcaves" }));
+        Assert.That(MusicNameRules.Available(null), Is.Empty);
+    }
+
+    [Test]
+    public void Choices_HaveNoBossFightEventOrStartTracks()
+    {
+        foreach (string choice in MusicNameRules.Choices)
+        {
+            Assert.That(choice, Does.Not.StartWith("boss"));
+            Assert.That(choice, Does.Not.Contain("combat"));
+        }
+
+        Assert.That(MusicNameRules.Choices, Does.Contain("sailing"));
+        Assert.That(MusicNameRules.Choices, Does.Contain("sailing_ashlands"));
+        Assert.That(MusicNameRules.Choices, Does.Contain("meadows"));
+        Assert.That(MusicNameRules.Choices, Is.Unique);
     }
 }
