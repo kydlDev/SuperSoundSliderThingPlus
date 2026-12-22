@@ -24,6 +24,10 @@ public class SoundIdentityTests
 
     [TestCase("sfx", true)]
     [TestCase("randomambientbase", true)]
+    [TestCase("audio", true)]
+    [TestCase("sound", true)]
+    [TestCase("audiosource", true)]
+    [TestCase("gameobject", true)]
     [TestCase("", true)]
     [TestCase(null, true)]
     [TestCase("sfx_fire", false)]

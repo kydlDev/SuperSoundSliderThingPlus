@@ -94,6 +94,12 @@ public class RulesLoggingTests
             LoudnessRules.Gain(0.1f, 0.1f, 3f, 0.25f);
             return LoudnessRules.Gain(0.2f, 0.1f, 0.25f, 3f);
         });
+        yield return Case("LoudnessEstimate.Add", () =>
+        {
+            var estimate = new LoudnessEstimate();
+            estimate.Add(float.NaN);
+            return estimate.Add(0.2f);
+        });
         yield return Case("MasterVolumeRules.MuteFromVolume", () =>
         {
             MasterVolumeRules.MuteFromVolume(float.NaN);

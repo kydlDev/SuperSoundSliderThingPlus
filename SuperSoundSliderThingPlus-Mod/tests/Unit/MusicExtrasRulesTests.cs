@@ -24,9 +24,19 @@ public class MusicExtrasRulesTests
     [TestCase(9f, 4f, 1f)]
     [TestCase(-1f, 4f, 0f)]
     [TestCase(1f, 0f, 1f)]
+    [TestCase(0f, 0f, 1f)] // no fade: done at once
+    [TestCase(-1f, -2f, 1f)]
     public void Progress_RunsFromZeroToOne(float elapsed, float seconds, float expected)
     {
         Assert.That(MusicFadeRules.Progress(elapsed, seconds), Is.EqualTo(expected).Within(0.0001f));
+    }
+
+    [TestCase(0.25f, 0.84375f)]
+    [TestCase(0.5f, 0.5f)]
+    [TestCase(0.75f, 0.15625f)]
+    public void LeavingFactor_IsASmoothCurve(float progress, float expected)
+    {
+        Assert.That(MusicFadeRules.LeavingFactor(progress), Is.EqualTo(expected).Within(0.0001f));
     }
 
     [Test]
@@ -110,8 +120,31 @@ public class MusicExtrasRulesTests
     }
 
     [TestCase("Meadows", "meadows")]
-    [TestCase("  sailing (ashlands) ", "sailing_ashlands")]
+    [TestCase("Black Forest", "blackforest")]
+    [TestCase("Swamp", "swamp")]
+    [TestCase("Mountain", "mountain")]
+    [TestCase("Plains", "plains")]
+    [TestCase("Mistlands", "mistlands")]
+    [TestCase("Ashlands", "ashlands")]
+    [TestCase("Deep North", "deepnorth")]
+    [TestCase("Sailing", "sailing")]
+    [TestCase("Sailing (Ashlands)", "sailing_ashlands")]
+    [TestCase("Home", "home")]
+    [TestCase("Black Forest camps", "location_forest")]
     [TestCase("Trader Haldor", "location_haldor")]
+    [TestCase("Black Forest crypts", "forestcrypt")]
+    [TestCase("Black Forest crypts (Hildir)", "forestcrypthildir")]
+    [TestCase("Frost caves", "frostcaves")]
+    [TestCase("Frost caves (Hildir)", "frostcaveshildir")]
+    [TestCase("Plains tower", "plainstower")]
+    [TestCase("Mistlands Dvergr tower", "location_dvergrtower")]
+    [TestCase("Mistlands Dvergr excavation", "location_dvergrexc")]
+    [TestCase("Ashlands ruins and fortresses", "location_ashlands_ruins")]
+    [TestCase("Deep North memorial site", "location_deepnorth_memorialsite")]
+    [TestCase("Deep North timber hall village", "location_deepnorth_timberhallvillage")]
+    [TestCase("Deep North Morkhalla", "deepnorth_morkhalla")]
+    [TestCase("Deep North winding tunnels", "deepnorth_windingtunnels")]
+    [TestCase("  sailing (ashlands) ", "sailing_ashlands")]
     [TestCase("", null)]
     [TestCase("nothing", null)]
     [TestCase(null, null)]
@@ -134,6 +167,7 @@ public class MusicExtrasRulesTests
     public void Entries_AreUnique_AndOfferNoBossFightOrEventTrack()
     {
         string[] labels = MusicNameRules.Labels();
+        Assert.That(labels, Has.Length.EqualTo(25));
         Assert.That(labels, Is.Unique);
         foreach (string[] entry in MusicNameRules.Entries)
         {
