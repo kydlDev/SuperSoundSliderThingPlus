@@ -19,6 +19,8 @@ internal static class MusicSettings
 
     private static ConfigEntry<bool> _enable;
     private static ConfigEntry<string> _always;
+    private static ConfigEntry<bool> _bossOver;
+    private static ConfigEntry<bool> _eventOver;
     private static ConfigEntry<int> _fade;
     private static ConfigEntry<string> _file;
     private static ConfigEntry<bool> _equalize;
@@ -40,6 +42,12 @@ internal static class MusicSettings
 
     /// <summary>What the player wrote for the track that plays all the time ("" = none).</summary>
     internal static string AlwaysWritten => _always == null ? string.Empty : _always.Value ?? string.Empty;
+
+    /// <summary>May boss music play over the always-play track? (off by default)</summary>
+    internal static bool BossOver => _bossOver != null && _bossOver.Value;
+
+    /// <summary>May event music play over the always-play track? (off by default)</summary>
+    internal static bool EventOver => _eventOver != null && _eventOver.Value;
 
     /// <summary>The fade between overlapping POI tracks in whole seconds, 0..6 (0 = the game's own change).</summary>
     internal static int FadeSeconds => _fade == null ? 0 : MusicFadeRules.ClampSeconds(_fade.Value);
@@ -68,11 +76,18 @@ internal static class MusicSettings
     internal static bool BindMusic(ConfigFile c, string section)
     {
         _always = c.Bind(section, "Always Play Music", string.Empty,
-            "A track that plays all the time, whatever biome or place you are in. Write the name of a game track or " +
-            "just a word of it, for example: meadows, forest, swamp, mountain, plains, mistlands, ashlands, " +
-            "sailing, crypt, trader. Boss music and events still play when they start. The names of all tracks " +
-            "are written to the BepInEx log when the game starts (look for 'Music tracks'). Empty = the game " +
-            "chooses.");
+            "A point of interest track (the music of a biome place, sailing, a dungeon, a fortress, a trader) that " +
+            "plays all the time, whatever place you are in. Write the name of one of those tracks, or a word of " +
+            "it. Only point of interest tracks are accepted: the names that fit are written to the BepInEx log " +
+            "once you are in the game (look for 'POI music tracks'); a name that is not on that list plays " +
+            "nothing and is reported in the log. Boss and event music do not play over it unless you tick the " +
+            "two boxes below. Empty = the game chooses.");
+        _bossOver = c.Bind(section, "Boss Music Plays Over Always Music", false,
+            "Boss music plays over the track above (and the track comes back when the boss music ends). Off = the " +
+            "track above keeps playing during boss fights.");
+        _eventOver = c.Bind(section, "Event Music Plays Over Always Music", false,
+            "Event music (raids and other random events) plays over the track above. Off = the track above keeps " +
+            "playing during events.");
         _fade = c.Bind(section, "POI music fade seconds", 0, new ConfigDescription(
             "How long the music takes to change from one point of interest to the next (when [Music] POI music " +
             "overlap picks the nearer one): the old track gets quieter while the new one gets louder up to its " +
@@ -86,7 +101,8 @@ internal static class MusicSettings
         _equalize = c.Bind(section, "External Music Equalize", true,
             "Match the loudness of your music file to the other game sounds (like [General] EqualizeLoudness does " +
             "for the game's own sounds), so a loud song does not drown them. Off = the file plays as it is.");
-        bool bound = _always != null && _fade != null && _file != null && _equalize != null;
+        bool bound = _always != null && _bossOver != null && _eventOver != null && _fade != null &&
+                     _file != null && _equalize != null;
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"MusicSettings.BindMusic(c={c}, section={section}): returns {bound}");

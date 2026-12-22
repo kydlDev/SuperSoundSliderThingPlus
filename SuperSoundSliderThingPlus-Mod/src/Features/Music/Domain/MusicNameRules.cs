@@ -73,6 +73,39 @@ internal static class MusicNameRules
         return found;
     }
 
+    /// <summary>The game's own tracks that are not point of interest music (start, respawn, fight, home).</summary>
+    internal static readonly string[] NotPoi = { "intro", "respawn", "combat", "home", "menu" };
+
+    /// <summary>
+    ///     Expected outcome: the tracks that fit "point of interest music" (the places, sailing, dungeons, fortresses,
+    ///     traders): every track of the game except boss tracks, the fixed tracks in <see cref="NotPoi" /> and the
+    ///     biome / time of day tracks the weather plays (<paramref name="environment" />). Sorted, no doubles.
+    /// </summary>
+    internal static List<string> PoiOnly(IEnumerable<string> all, ICollection<string> environment)
+    {
+        var poi = new List<string>();
+        if (all != null)
+        {
+            foreach (string name in all)
+            {
+                bool other = string.IsNullOrEmpty(name) || IsBoss(name) || Array.IndexOf(NotPoi, name) >= 0 ||
+                             (environment != null && environment.Contains(name));
+                if (!other && !poi.Contains(name))
+                {
+                    poi.Add(name);
+                }
+            }
+
+            poi.Sort(StringComparer.Ordinal);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("MusicNameRules.PoiOnly", Number2, $"MusicNameRules.PoiOnly: returns {poi.Count} name(s)");
+        }
+
+        return poi;
+    }
     private static string FindExact(string key, IReadOnlyList<string> available)
     {
         string exact = null;

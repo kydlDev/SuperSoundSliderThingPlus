@@ -79,21 +79,93 @@ internal static class MusicFields
         return location;
     }
 
-    /// <summary>Is boss music or an event track going (the current track, the location track or an event)?</summary>
-    internal static bool BossOrEvent(MusicMan music)
+    /// <summary>Is boss music going (the current track or the location track is a boss track)?</summary>
+    internal static bool BossPlaying(MusicMan music)
     {
         MusicMan.NamedMusic current = CurrentOf(music);
         bool boss = music != null && (MusicOverlapRules.IsBossTrack(current?.m_name) ||
-                                      MusicOverlapRules.IsBossTrack(LocationOf(music)) ||
-                                      !string.IsNullOrEmpty(EventField(music)));
+                                      MusicOverlapRules.IsBossTrack(LocationOf(music)));
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"MusicFields.BossOrEvent(music={music}): returns {boss}");
+            ModLog.Verbose($"MusicFields.BossPlaying(music={music}): returns {boss}");
         }
 
         return boss;
     }
 
+    /// <summary>Is an event track set (raids and other random events)?</summary>
+    internal static bool EventActive(MusicMan music)
+    {
+        bool active = music != null && !string.IsNullOrEmpty(EventField(music));
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"MusicFields.EventActive(music={music}): returns {active}");
+        }
+
+        return active;
+    }
+
+    /// <summary>Forgets the event track so the game does not play it. Expected outcome: true when one was set.</summary>
+    internal static bool ClearEvent(MusicMan music)
+    {
+        bool cleared = EventActive(music);
+        if (cleared)
+        {
+            EventField(music) = null;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"MusicFields.ClearEvent(music={music}): returns {cleared}");
+        }
+
+        return cleared;
+    }
+
+    /// <summary>
+    ///     The names of the point of interest tracks: every track of the game except boss tracks, the fixed ones
+    ///     (start, respawn, fight, home) and the tracks the weather plays for the biomes and times of day
+    ///     (<see cref="MusicNameRules.PoiOnly" />).
+    /// </summary>
+    internal static List<string> PoiTrackNames(MusicMan music)
+    {
+        var environment = new HashSet<string>();
+        if (EnvMan.instance != null && EnvMan.instance.m_environments != null)
+        {
+            foreach (EnvSetup setup in EnvMan.instance.m_environments)
+            {
+                AddNames(environment, setup.m_musicMorning, setup.m_musicDay, setup.m_musicEvening,
+                    setup.m_musicNight);
+            }
+        }
+
+        List<string> poi = MusicNameRules.PoiOnly(TrackNames(music), environment);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"MusicFields.PoiTrackNames(music={music}): returns {poi.Count} name(s), " +
+                           $"{environment.Count} weather track(s) left out");
+        }
+
+        return poi;
+    }
+
+    private static int AddNames(HashSet<string> names, params string[] more)
+    {
+        foreach (string name in more)
+        {
+            if (!string.IsNullOrEmpty(name))
+            {
+                names.Add(name);
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MusicFields.AddNames", 2d, $"MusicFields.AddNames: returns {names.Count}");
+        }
+
+        return names.Count;
+    }
     /// <summary>The names of every track the game has (empty when the game has none yet).</summary>
     internal static List<string> TrackNames(MusicMan music)
     {

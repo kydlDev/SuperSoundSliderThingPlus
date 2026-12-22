@@ -12,9 +12,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// <summary>
 ///     A track that plays all the time (1.1.0). The player writes the name of a game track, or a word of it, in [Music]
 ///     Always Play Music. Twice a second the game's location music is set to that track whenever it is not already: the
-///     game plays location music before sailing, the weather or the biome, so the track wins over them. Boss music and
-///     events still win (they are checked first), and the other points of interest are held back by <see cref="Permits" />
-///     so they do not change the track. The name is matched against the game's own list of tracks
+///     game plays location music before sailing, the weather or the biome, so the track wins over them. It also wins over boss and event music unless the boxes Boss / Event Music Plays Over Always Music are ticked (both off by default). The other points of interest are held back by <see cref="Holds" /> so they do not change the track. The name is matched against the game's own list of tracks
 ///     (<see cref="MusicNameRules" />); that list is written to the log once.
 /// </summary>
 internal static class AlwaysMusic
@@ -74,7 +72,7 @@ internal static class AlwaysMusic
     internal static bool Holds(string requested)
     {
         bool holds = Active && _resolved != null && !string.IsNullOrEmpty(requested) && requested != _resolved &&
-                     !MusicOverlapRules.IsBossTrack(requested);
+                     !(MusicSettings.BossOver && MusicOverlapRules.IsBossTrack(requested));
         if (RuleLog.IsOn())
         {
             ModLog.Every("AlwaysMusic.Holds", Number2,
@@ -87,12 +85,13 @@ internal static class AlwaysMusic
     private static bool Assert(MusicMan music)
     {
         string name = NameFor(music);
-        bool ask = name != null && !ExternalMusic.Playing && !MusicFields.BossOrEvent(music) &&
+        bool ask = name != null && !ExternalMusic.Playing && !YieldsTo(music) &&
                    MusicFields.LocationOf(music) != name;
         if (ask)
         {
             music.LocationMusic(name);
-            ModLog.Every("AlwaysMusic.Ask", Number2 * Number2 * Number2, $"AlwaysMusic: the game is asked to play '{name}' (written: '{MusicSettings.AlwaysWritten}')");
+            ModLog.Every("AlwaysMusic.Ask", Number2 * Number2 * Number2,
+                $"AlwaysMusic: the game is asked to play '{name}' (written: '{MusicSettings.AlwaysWritten}')");
         }
 
         if (RuleLog.IsOn())
@@ -103,15 +102,36 @@ internal static class AlwaysMusic
         return ask;
     }
 
+    /// <summary>
+    ///     Expected outcome: true when boss or event music may play over the always-play track right now (the matching
+    ///     box is ticked). An event track the player did not allow is forgotten so the game does not start it.
+    /// </summary>
+    private static bool YieldsTo(MusicMan music)
+    {
+        if (!MusicSettings.EventOver)
+        {
+            MusicFields.ClearEvent(music);
+        }
+
+        bool yields = (MusicSettings.BossOver && MusicFields.BossPlaying(music)) ||
+                      (MusicSettings.EventOver && MusicFields.EventActive(music));
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"AlwaysMusic.YieldsTo(music={music}): returns {yields}");
+        }
+
+        return yields;
+    }
+
     /// <summary>Expected outcome: the game's track name for what the player wrote (null = none fits).</summary>
     private static string NameFor(MusicMan music)
     {
         string written = MusicSettings.AlwaysWritten;
-        List<string> names = MusicFields.TrackNames(music);
+        List<string> names = MusicFields.PoiTrackNames(music);
         if (!_listed && names.Count > 0)
         {
             _listed = true;
-            ModLog.Info("Music tracks: " + string.Join(", ", names.ToArray()));
+            ModLog.Info("POI music tracks: " + string.Join(", ", names.ToArray()));
         }
 
         if (written != _writtenFor || (_resolved == null && names.Count != _namesSeen))

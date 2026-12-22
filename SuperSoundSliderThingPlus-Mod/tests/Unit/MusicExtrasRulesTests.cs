@@ -113,4 +113,14 @@ public class MusicExtrasRulesTests
         Assert.That(ExternalMusicRules.ResolvePath("   ", folder), Is.Null);
         Assert.That(ExternalMusicRules.ResolvePath(null, folder), Is.Null);
     }
+
+    [Test]
+    public void PoiOnly_LeavesOutBossFixedAndWeatherTracks()
+    {
+        var all = new[] { "meadows", "boss_eikthyr", "intro", "combat", "morning", "trader", "meadows", "" };
+        var weather = new HashSet<string> { "morning" };
+        Assert.That(MusicNameRules.PoiOnly(all, weather), Is.EqualTo(new[] { "meadows", "trader" }));
+        Assert.That(MusicNameRules.PoiOnly(null, weather), Is.Empty);
+        Assert.That(MusicNameRules.PoiOnly(all, null), Does.Contain("morning"));
+    }
 }
