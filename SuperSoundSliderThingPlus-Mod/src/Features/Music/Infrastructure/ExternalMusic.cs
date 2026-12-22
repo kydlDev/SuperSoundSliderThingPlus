@@ -154,6 +154,9 @@ internal static class ExternalMusic
             case ".mp3":
                 type = AudioType.MPEG;
                 break;
+            default:
+                type = AudioType.WAV;
+                break;
         }
 
         if (RuleLog.IsOn())
