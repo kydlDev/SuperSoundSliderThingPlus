@@ -28,9 +28,8 @@ namespace SuperSoundSliderThingPlus.Ui
             var window = UiKit.Window(UiText.English("supersoundsliderthingplus_menu_title"), UiText.English("superso" +
                 "undsliderthingplus_menu_footer"), () => Debug.Log("[MenuPreview] close pressed"), out UiScroll body);
             // the sliders are config entries: in game KydlCore draws them in its config tabs (user, 2026-11-17: no own
-            // Sound tab); the preview shows the example tab
-            ExamplePage page = new ExamplePage(50f, 0f, 100f, v => UiLog.Verbose("MenuPreview: example " + v));
-            body.Content.Add(ExampleTabView.Build(UiText.English, page));
+            // Sound tab), so the preview shows the empty window with the name of that tab
+            body.Content.Add(UiKit.TextLabel(UiText.English("supersoundsliderthingplus_tab_settings"), TextRole.Body));
             root.Add(window);
             Debug.Log("[MenuPreview] SuperSoundSliderThingPlus menu shown");
         }

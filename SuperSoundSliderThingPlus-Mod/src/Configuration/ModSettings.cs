@@ -37,10 +37,6 @@ internal static class ModSettings
 
     // --- dev-only fixed values (Tunables): not in the config file, KydlTools changes them for testing
     // -----------------------------------
-    internal static readonly Tunable<float> ExampleSpeed = new("Example", "ExampleSpeed", 1f, 0f, 10f,
-        "Example dev-only value (0-10, with a range as PROJECT_RULES 11 asks): replace or remove. Read it with " +
-        "ModSettings.ExampleSpeed.Value.");
-
     internal static readonly Tunable<float> OwnerRadius = new("Sound", "OwnerRadius", 1.5f, 0.1f, 5f,
         "Dev-only (metres, 0.1-5): a sound belongs to the creature standing within this distance of it (tells a wolf " +
         "pup's sounds from an adult's).");

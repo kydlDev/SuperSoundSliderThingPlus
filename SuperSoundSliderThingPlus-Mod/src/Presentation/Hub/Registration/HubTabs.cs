@@ -1,12 +1,10 @@
 // HubTabs.cs - What this mod puts into the KY hub of KydlCore (F6) - the mod DECLARES its page here, ...
 
-using System;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;
 using SuperSoundSliderThingPlus.Bootstrap;
 using SuperSoundSliderThingPlus.Core;
-using SuperSoundSliderThingPlus.Ui;
 
 namespace SuperSoundSliderThingPlus.Presentation.Hub.Registration;
 
@@ -23,9 +21,7 @@ namespace SuperSoundSliderThingPlus.Presentation.Hub.Registration;
 /// </summary>
 internal static class HubTabs
 {
-    internal const string ExampleId = "example";
     internal const string SettingsId = "settings";
-    private const int ExampleOrder = 1;
     private const int SettingsOrder = 100;
 
     /// Once from ModInstaller.Install: the mod's title and its settings tab. Expected outcome: the settings tab is
@@ -37,28 +33,6 @@ internal static class HubTabs
             () => KyHub.ConfigEntries(config), SettingsOrder);
         ModLog.Verbose("HubTabs: title + settings tab " + (settings != null ? "registered" : "FAILED"));
         return settings != null;
-    }
-
-    /// The example feature's tab (its Start). `page` builds the view model each time the tab is opened. Expected
-    /// outcome: the tab is registered.
-    internal static bool AddExampleTab(Func<ExamplePage> page)
-    {
-        KyTab tab = KyHub.AddTab(Plugin.ModGuid, ExampleId, Loc.T("supersoundsliderthingplus_tab_example"),
-            () => ExampleTabView.Build(k => Loc.T(k), page()), ExampleOrder);
-        ModLog.Verbose("HubTabs: example tab " + (tab != null ? "registered" : "FAILED"));
-        return tab != null;
-    }
-
-    /// The example feature's Stop. Expected outcome: the tab is gone (true also when it was never there).
-    internal static bool RemoveExampleTab()
-    {
-        bool removeExampleTabResult = RemoveTab(ExampleId);
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"HubTabs.RemoveExampleTab: returns {removeExampleTabResult}");
-        }
-
-        return removeExampleTabResult;
     }
 
     /// Mod unload: every tab of this mod is removed. Expected outcome: the settings tab is gone.

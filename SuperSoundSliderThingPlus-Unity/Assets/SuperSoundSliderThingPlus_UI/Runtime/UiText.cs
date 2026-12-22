@@ -15,16 +15,8 @@ internal static class UiText
     {
         { "supersoundsliderthingplus_menu_title", "SuperSoundSliderThingPlus" },
         { "supersoundsliderthingplus_menu_footer", "Esc to close" },
-        { "supersoundsliderthingplus_tab_example", "Example" },
-        { "supersoundsliderthingplus_tab_settings", "Settings" },
-        { "supersoundsliderthingplus_tab_example_section", "Example" },
-        {
-            "supersoundsliderthingplus_tab_example_note",
-            "This is the starting tab of the mod in the KY hub (F6). Replace its content in ExampleTabView."
-        },
-        { "supersoundsliderthingplus_tab_example_slider", "Example value" }
+        { "supersoundsliderthingplus_tab_settings", "Settings" }
     };
-
 
     /// English text (the Unity preview; the game reads the same table through KydlCore.Common.Loc).
     internal static string English(string key)
