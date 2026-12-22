@@ -13,8 +13,8 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 ///     location music is set to it whenever it is not already: the game plays location music before sailing, the
 ///     weather or the biome, so the track wins over them. Requests of points of interest, and the game's requests to
 ///     stop the location music, are held back (<see cref="Holds" />). Boss and event music come before location music
-///     in the game, so they are held back on their own (<see cref="HoldsEvent" />) unless the player ticked the box
-///     for them. Runs every frame: the name is looked up only when the setting changes, and nothing is allocated.
+///     in the game, so they are held back on their own (<see cref="HoldsEvent" />) unless the player ticked the box for
+///     them. Runs every frame: the name is looked up only when the setting changes, and nothing is allocated.
 /// </summary>
 internal static class AlwaysMusic
 {
@@ -70,8 +70,8 @@ internal static class AlwaysMusic
     }
 
     /// <summary>
-    ///     A request for the game's location music. Expected outcome: true = it is held back because it would replace or
-    ///     stop the always-play track; false = it goes through (also while the always-play track is off).
+    ///     A request for the game's location music. Expected outcome: true = it is held back because it would replace
+    ///     or stop the always-play track; false = it goes through (also while the always-play track is off).
     /// </summary>
     internal static bool Holds(MusicMan music, string requested)
     {
@@ -132,8 +132,12 @@ internal static class AlwaysMusic
         if (ask)
         {
             MusicFields.SetLocation(music, name);
-            ModLog.Every("AlwaysMusic.Ask", Number8,
-                $"AlwaysMusic: the game is asked to play '{name}' (picked: '{MusicSettings.AlwaysWritten}')");
+
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("AlwaysMusic.Ask", Number8,
+                    $"AlwaysMusic: the game is asked to play '{name}' (picked: '{MusicSettings.AlwaysWritten}')");
+            }
         }
 
         if (RuleLog.IsOn())

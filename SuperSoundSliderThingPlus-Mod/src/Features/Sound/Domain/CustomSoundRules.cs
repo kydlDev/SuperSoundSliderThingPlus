@@ -210,6 +210,22 @@ internal static class CustomSoundRules
     }
 
     /// <summary>
+    ///     Does the sound's name hold the written name, as written or with "_" for its blanks? The second text is built
+    ///     only when there is a blank. Expected outcome: true when one of both is found.
+    /// </summary>
+    private static bool Holds(string sound, string name)
+    {
+        bool holds = sound.Contains(name) || (name.IndexOf(' ') >= 0 && sound.Contains(name.Replace(' ', '_')));
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("CustomSoundRules.Holds", Number2,
+                $"CustomSoundRules.Holds(sound={sound}, name={name}): returns {holds}");
+        }
+
+        return holds;
+    }
+
+    /// <summary>
     ///     Expected outcome: the index of the longest name that the (normalised) sound name contains; -1 when none
     ///     matches.
     /// </summary>
@@ -221,8 +237,8 @@ internal static class CustomSoundRules
         for (int i = 0; i < count; i++)
         {
             string n = names[i];
-            bool contained = !string.IsNullOrEmpty(n) && (sound.Contains(n) || sound.Contains(n.Replace(' ', '_')));
-            if (contained && (best < 0 || n.Length > names[best].Length))
+            bool longer = !string.IsNullOrEmpty(n) && (best < 0 || n.Length > names[best].Length);
+            if (longer && Holds(sound, n))
             {
                 best = i;
             }

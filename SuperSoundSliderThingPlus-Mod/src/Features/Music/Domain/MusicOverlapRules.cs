@@ -90,8 +90,8 @@ internal static class MusicOverlapRules
     }
 
     /// <summary>
-    ///     May this event track play over the track that plays all the time? Boss fights are events of the game too, so a
-    ///     boss track asks the boss box and every other track the event box. Expected outcome: the box that counts.
+    ///     May this event track play over the track that plays all the time? Boss fights are events of the game too, so
+    ///     a boss track asks the boss box and every other track the event box. Expected outcome: the box that counts.
     /// </summary>
     internal static bool MayPlayOverAlways(string trackName, bool bossOver, bool eventOver)
     {

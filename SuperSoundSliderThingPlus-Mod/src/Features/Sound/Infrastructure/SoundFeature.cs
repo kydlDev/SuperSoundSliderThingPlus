@@ -222,12 +222,15 @@ internal sealed class SoundFeature : IFeature
             GameVolume.Save();
         }
 
-        ModLog.Every("sound.tick", Number30, "SoundFeature: master mute " +
-                                             SoundLevels.MuteOf(SoundSlider.Master)
-                                                 .ToString("0.#", CultureInfo.InvariantCulture) + ", game volume " +
-                                             GameVolume.Master().ToString("F2", CultureInfo.InvariantCulture)
-                                             + ", first-run defaults " +
-                                             (ModSettings.DefaultsApplied.Value ? "done" : "pending"));
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("sound.tick", Number30, "SoundFeature: master mute " +
+                                                 SoundLevels.MuteOf(SoundSlider.Master)
+                                                     .ToString("0.#", CultureInfo.InvariantCulture) + ", game volume " +
+                                                 GameVolume.Master().ToString("F2", CultureInfo.InvariantCulture)
+                                                 + ", first-run defaults " +
+                                                 (ModSettings.DefaultsApplied.Value ? "done" : "pending"));
+        }
     }
 
     /// <summary>Slider -> game (the hub, the settings tab or the config file changed a synced slider).</summary>

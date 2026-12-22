@@ -13,12 +13,12 @@ namespace SuperSoundSliderThingPlus.Benchmarks;
 [MemoryDiagnoser]
 public class MusicRulesBenchmarks
 {
+    private float _age;
     private string _always;
     private string _configFolder;
     private string _known;
     private string _location;
     private string _track;
-    private float _age;
 
     /// <summary>What the player wrote for the music file ("" = the setting is not used, the usual case).</summary>
     [Params("", "song.ogg")]

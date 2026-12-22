@@ -53,7 +53,9 @@ internal static class CustomSounds
         }
 
         _config = config;
-        _config.SettingChanged += (s, e) => _stale = true;
+        // only a change in [Custom sounds] (the list or a slider): a new version makes every loaded sound look for its
+        // slider again, and dragging any other slider changes a setting every frame
+        _config.SettingChanged += (s, e) => _stale |= e.ChangedSetting.Definition.Section == ModSettings.SectionCustom;
         {
             int sync = Sync();
             if (RuleLog.IsOn())
