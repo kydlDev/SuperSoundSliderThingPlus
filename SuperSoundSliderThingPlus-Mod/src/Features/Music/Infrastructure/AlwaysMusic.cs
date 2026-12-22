@@ -75,12 +75,26 @@ internal static class AlwaysMusic
     /// </summary>
     internal static bool Holds(string requested)
     {
-        bool holds = Active && Resolved != null && !string.IsNullOrEmpty(requested) && requested != Resolved &&
-                     !(MusicSettings.BossOver && MusicOverlapRules.IsBossTrack(requested));
+        bool holds = Active && Resolved != null && IsOtherTrack(requested);
         if (RuleLog.IsOn())
         {
             ModLog.Every("AlwaysMusic.Holds", Number2,
                 $"AlwaysMusic.Holds(requested={requested}): returns {holds} (always={Resolved})");
+        }
+
+        return holds;
+    }
+
+    /// <summary>Expected outcome: true for a track other than the always-play one that may not take over.</summary>
+    private static bool IsOtherTrack(string requested)
+    {
+        bool other = !string.IsNullOrEmpty(requested) && requested != Resolved;
+        bool bossAllowed = MusicSettings.BossOver && MusicOverlapRules.IsBossTrack(requested);
+        bool holds = other && !bossAllowed;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("AlwaysMusic.IsOtherTrack", Number2,
+                $"AlwaysMusic.IsOtherTrack(requested={requested}): returns {holds}");
         }
 
         return holds;

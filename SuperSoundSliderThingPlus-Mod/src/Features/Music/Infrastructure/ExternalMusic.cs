@@ -28,6 +28,8 @@ internal static class ExternalMusic
 {
     private const double Number2 = 2d;
     private const double Number30 = 30d;
+    private const long BytesPerMegabyte = 1024L * 1024L;
+    private const float MinObservedVolume = 0.01f;
 
     private static string _path;
     private static string _failedPath;
@@ -82,7 +84,7 @@ internal static class ExternalMusic
         if (started)
         {
             _path = path;
-            _request = UnityWebRequestMultimedia.GetAudioClip(new Uri(path).AbsoluteUri, TypeOf(path));
+            _request = UnityWebRequestMultimedia.GetAudioClip(new Uri(path), TypeOf(path));
             ((DownloadHandlerAudioClip)_request.downloadHandler).streamAudio = false;
             _request.SendWebRequest();
             ModLog.Info($"ExternalMusic: loading '{path}'");
@@ -104,20 +106,7 @@ internal static class ExternalMusic
     /// <summary>Expected outcome: why the file cannot be played, or null when it can.</summary>
     private static string Check(string path)
     {
-        string problem = null;
-        if (!ExternalMusicRules.IsSupported(path))
-        {
-            problem = "only .wav, .ogg and .mp3 files are supported";
-        }
-        else if (!File.Exists(path))
-        {
-            problem = "the file does not exist (a bare name is looked for in " + MusicFolder + ")";
-        }
-        else if (new FileInfo(path).Length > ExternalMusicRules.MaxBytes)
-        {
-            problem = "the file is bigger than " + ExternalMusicRules.MaxBytes / (1024 * 1024) + " MB";
-        }
-
+        string problem = ProblemOf(path);
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"ExternalMusic.Check(path={path}): returns {problem ?? "ok"}");
@@ -126,11 +115,47 @@ internal static class ExternalMusic
         return problem;
     }
 
+    /// <summary>Expected outcome: why the file cannot be played, or null when it can.</summary>
+    private static string ProblemOf(string path)
+    {
+        string problem = null;
+        if (!ExternalMusicRules.IsSupported(path))
+        {
+            problem = "only .wav, .ogg and .mp3 files are supported";
+        }
+
+        if (problem == null && !File.Exists(path))
+        {
+            problem = "the file does not exist (a bare name is looked for in " + MusicFolder + ")";
+        }
+
+        if (problem == null && new FileInfo(path).Length > ExternalMusicRules.MaxBytes)
+        {
+            problem = "the file is bigger than " + ExternalMusicRules.MaxBytes / BytesPerMegabyte + " MB";
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.ProblemOf(path={path}): returns {problem ?? "none"}");
+        }
+
+        return problem;
+    }
+
     private static AudioType TypeOf(string path)
     {
         string extension = Path.GetExtension(path).ToLowerInvariant();
-        AudioType type = extension == ".ogg" ? AudioType.OGGVORBIS :
-            extension == ".mp3" ? AudioType.MPEG : AudioType.WAV;
+        AudioType type = AudioType.WAV;
+        switch (extension)
+        {
+            case ".ogg":
+                type = AudioType.OGGVORBIS;
+                break;
+            case ".mp3":
+                type = AudioType.MPEG;
+                break;
+        }
+
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"ExternalMusic.TypeOf(path={path}): returns {type}");
@@ -204,7 +229,7 @@ internal static class ExternalMusic
         float gain = _gain;
         if (MusicSettings.EqualizeFile)
         {
-            ClipMeter.Observe(source, Mathf.Max(source.volume, 0.01f));
+            ClipMeter.Observe(source, Mathf.Max(source.volume, MinObservedVolume));
             float rms = ClipMeter.RmsOf(source.clip);
             if (rms > 0f)
             {
@@ -243,15 +268,9 @@ internal static class ExternalMusic
         }
     }
 
-    /// <summary>Stops the song and gives the music back to the game.</summary>
-    private static void Release()
+    /// <summary>Stops the playing song and frees it.</summary>
+    private static void StopSource()
     {
-        if (_request != null)
-        {
-            _request.Dispose();
-            _request = null;
-        }
-
         if (_source != null)
         {
             ModLog.Info($"ExternalMusic: the song '{_source.clip?.name}' is stopped, the game's music plays");
@@ -265,6 +284,22 @@ internal static class ExternalMusic
             }
         }
 
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.StopSource: the song is gone ({_source == null})");
+        }
+    }
+
+    /// <summary>Stops the song and gives the music back to the game.</summary>
+    private static void Release()
+    {
+        if (_request != null)
+        {
+            _request.Dispose();
+            _request = null;
+        }
+
+        StopSource();
         if (_path != null || _failedPath != null)
         {
             _path = null;

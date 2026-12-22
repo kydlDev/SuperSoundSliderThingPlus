@@ -1,5 +1,6 @@
 // MusicSettings.cs - The settings of the music extras (1.1.0): a track that plays all the time, a fade between ...
 
+using System;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Core;
@@ -114,8 +115,8 @@ internal static class MusicSettings
         _equalize = c.Bind(section, "External Music Equalize", true,
             "Match the loudness of your music file to the other game sounds (like [General] EqualizeLoudness does " +
             "for the game's own sounds), so a loud song does not drown them. Off = the file plays as it is.");
-        bool bound = _always != null && _bossOver != null && _eventOver != null && _fade != null &&
-                     _file != null && _equalize != null;
+        bool bound = Array.TrueForAll(new object[] { _always, _bossOver, _eventOver, _fade, _file, _equalize },
+            entry => entry != null);
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"MusicSettings.BindMusic(c={c}, section={section}): returns {bound}");
