@@ -1,4 +1,5 @@
-// MusicFadeRules.cs - Pure maths of the POI music crossfade (1.1.0): how long, how far along, how loud the old track is ...
+// MusicFadeRules.cs - Pure maths of the POI music crossfade (1.1.0): how long, how far along, how loud the old track is
+// ...
 
 using System;
 using SuperSoundSliderThingPlus.Core;

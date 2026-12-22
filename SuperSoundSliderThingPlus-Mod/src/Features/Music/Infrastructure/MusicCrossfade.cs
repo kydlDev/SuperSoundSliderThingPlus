@@ -197,9 +197,9 @@ internal static class MusicCrossfade
     /// <summary>One track that fades out on its own source.</summary>
     private sealed class Leaving
     {
+        private readonly float _seconds;
         private readonly AudioSource _source;
         private readonly float _volume;
-        private readonly float _seconds;
         private float _age;
 
         internal Leaving(AudioSource source, float volume, float seconds)

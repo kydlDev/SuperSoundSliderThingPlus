@@ -1,6 +1,7 @@
 // MusicExtrasRulesTests.cs - The pure rules of the music extras (1.1.0): fade curves, track names, music files
 
 using System.Collections.Generic;
+using System.IO;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 
 namespace SuperSoundSliderThingPlus.Tests.Unit;
@@ -105,11 +106,11 @@ public class MusicExtrasRulesTests
     [Test]
     public void ResolvePath_KeepsFullPaths_AndPutsBareNamesInTheMusicFolder()
     {
-        string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "music");
-        string full = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "x", "a.ogg");
+        string folder = Path.Combine(Path.GetTempPath(), "music");
+        string full = Path.Combine(Path.GetTempPath(), "x", "a.ogg");
         Assert.That(ExternalMusicRules.ResolvePath("\"" + full + "\"", folder), Is.EqualTo(full));
         Assert.That(ExternalMusicRules.ResolvePath(" a.ogg ", folder),
-            Is.EqualTo(System.IO.Path.Combine(folder, "a.ogg")));
+            Is.EqualTo(Path.Combine(folder, "a.ogg")));
         Assert.That(ExternalMusicRules.ResolvePath("   ", folder), Is.Null);
         Assert.That(ExternalMusicRules.ResolvePath(null, folder), Is.Null);
     }
@@ -128,7 +129,7 @@ public class MusicExtrasRulesTests
     [Test]
     public void InGame_FindsTheGamesOwnSpelling_OrNull()
     {
-        var all = new[] { "Meadows", "combat" };
+        string[] all = new[] { "Meadows", "combat" };
         Assert.That(MusicNameRules.InGame("meadows", all), Is.EqualTo("Meadows"));
         Assert.That(MusicNameRules.InGame("swamp", all), Is.Null);
         Assert.That(MusicNameRules.InGame(null, all), Is.Null);

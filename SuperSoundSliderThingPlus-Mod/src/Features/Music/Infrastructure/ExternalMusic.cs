@@ -12,6 +12,7 @@ using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Integrations.Valheim;
 using UnityEngine;
 using UnityEngine.Networking;
+using Object = UnityEngine.Object;
 
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 
@@ -128,7 +129,8 @@ internal static class ExternalMusic
     private static AudioType TypeOf(string path)
     {
         string extension = Path.GetExtension(path).ToLowerInvariant();
-        AudioType type = extension == ".ogg" ? AudioType.OGGVORBIS : extension == ".mp3" ? AudioType.MPEG : AudioType.WAV;
+        AudioType type = extension == ".ogg" ? AudioType.OGGVORBIS :
+            extension == ".mp3" ? AudioType.MPEG : AudioType.WAV;
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"ExternalMusic.TypeOf(path={path}): returns {type}");
@@ -255,11 +257,11 @@ internal static class ExternalMusic
             ModLog.Info($"ExternalMusic: the song '{_source.clip?.name}' is stopped, the game's music plays");
             AudioClip clip = _source.clip;
             _source.Stop();
-            UnityEngine.Object.Destroy(_source.gameObject);
+            Object.Destroy(_source.gameObject);
             _source = null;
             if (clip != null)
             {
-                UnityEngine.Object.Destroy(clip);
+                Object.Destroy(clip);
             }
         }
 

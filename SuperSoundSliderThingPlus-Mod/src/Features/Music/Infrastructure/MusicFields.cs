@@ -105,7 +105,9 @@ internal static class MusicFields
         return active;
     }
 
-    /// <summary>Forgets the event track so the game does not play it. Expected outcome: true when one was set.</summary>
+    /// <summary>
+    ///     Forgets the event track so the game does not play it. Expected outcome: true when one was set.
+    /// </summary>
     internal static bool ClearEvent(MusicMan music)
     {
         bool cleared = EventActive(music);

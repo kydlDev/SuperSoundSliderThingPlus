@@ -75,7 +75,7 @@ internal static class MusicSettings
     private static string[] Choices()
     {
         string[] labels = MusicNameRules.Labels();
-        var all = new string[labels.Length + 1];
+        string[] all = new string[labels.Length + 1];
         all[0] = string.Empty;
         labels.CopyTo(all, 1);
         if (RuleLog.IsOn())
@@ -85,6 +85,7 @@ internal static class MusicSettings
 
         return all;
     }
+
     /// <summary>Binds the music extras in [Music]. Expected outcome: true when every entry is bound.</summary>
     internal static bool BindMusic(ConfigFile c, string section)
     {
@@ -93,7 +94,8 @@ internal static class MusicSettings
             "a biome, Sailing (the sea) or a place (Home, the crypts, the traders, the towers, the ruins and " +
             "fortresses ...). Boss and event music do not play over it unless you tick the two boxes below. " +
             "Empty = the game chooses.",
-            new AcceptableValueList<string>(Choices())));        _bossOver = c.Bind(section, "Boss Music Plays Over Always Music", false,
+            new AcceptableValueList<string>(Choices())));
+        _bossOver = c.Bind(section, "Boss Music Plays Over Always Music", false,
             "Boss music plays over the track above (and the track comes back when the boss music ends). Off = the " +
             "track above keeps playing during boss fights.");
         _eventOver = c.Bind(section, "Event Music Plays Over Always Music", false,

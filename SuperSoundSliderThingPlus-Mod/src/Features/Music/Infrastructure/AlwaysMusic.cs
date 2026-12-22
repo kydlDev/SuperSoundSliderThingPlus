@@ -12,8 +12,11 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// <summary>
 ///     A track that plays all the time (1.1.0). The player writes the name of a game track, or a word of it, in [Music]
 ///     Always Play Music. Twice a second the game's location music is set to that track whenever it is not already: the
-///     game plays location music before sailing, the weather or the biome, so the track wins over them. It also wins over boss and event music unless the boxes Boss / Event Music Plays Over Always Music are ticked (both off by default). The other points of interest are held back by <see cref="Holds" /> so they do not change the track. The name is matched against the game's own list of tracks
-///     (<see cref="MusicNameRules" />); that list is written to the log once.
+///     game plays location music before sailing, the weather or the biome, so the track wins over them. It also wins
+///     over boss and event music unless the boxes Boss / Event Music Plays Over Always Music are ticked (both off by
+///     default). The other points of interest are held back by <see cref="Holds" /> so they do not change the track.
+///     The name is matched against the game's own list of tracks (<see cref="MusicNameRules" />); that list is written
+///     to the log once.
 /// </summary>
 internal static class AlwaysMusic
 {
@@ -21,13 +24,14 @@ internal static class AlwaysMusic
     private const double Number2 = 2d;
 
     private static string _writtenFor = string.Empty;
-    private static string _resolved;
     private static float _nextCheck;
     private static bool _listed;
     private static int _namesSeen = -1;
 
-    /// <summary>The track that plays all the time right now (null = none: off, or no track fits what was written).</summary>
-    internal static string Resolved => _resolved;
+    /// <summary>
+    ///     The track that plays all the time right now (null = none: off, or no track fits what was written).
+    /// </summary>
+    internal static string Resolved { get; private set; }
 
     /// <summary>Does the always-play track work: the music extras are on and something is written?</summary>
     internal static bool Active
@@ -71,12 +75,12 @@ internal static class AlwaysMusic
     /// </summary>
     internal static bool Holds(string requested)
     {
-        bool holds = Active && _resolved != null && !string.IsNullOrEmpty(requested) && requested != _resolved &&
+        bool holds = Active && Resolved != null && !string.IsNullOrEmpty(requested) && requested != Resolved &&
                      !(MusicSettings.BossOver && MusicOverlapRules.IsBossTrack(requested));
         if (RuleLog.IsOn())
         {
             ModLog.Every("AlwaysMusic.Holds", Number2,
-                $"AlwaysMusic.Holds(requested={requested}): returns {holds} (always={_resolved})");
+                $"AlwaysMusic.Holds(requested={requested}): returns {holds} (always={Resolved})");
         }
 
         return holds;
@@ -134,19 +138,19 @@ internal static class AlwaysMusic
             ModLog.Info("Music tracks of the game: " + string.Join(", ", names.ToArray()));
         }
 
-        if (written != _writtenFor || (_resolved == null && names.Count != _namesSeen))
+        if (written != _writtenFor || (Resolved == null && names.Count != _namesSeen))
         {
             _writtenFor = written;
             _namesSeen = names.Count;
-            _resolved = MusicNameRules.InGame(MusicNameRules.TrackFor(written), names);
-            ModLog.Info($"AlwaysMusic: '{written}' picks the track '{_resolved ?? "none (no track fits)"}'");
+            Resolved = MusicNameRules.InGame(MusicNameRules.TrackFor(written), names);
+            ModLog.Info($"AlwaysMusic: '{written}' picks the track '{Resolved ?? "none (no track fits)"}'");
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"AlwaysMusic.NameFor(music={music}): returns {_resolved}");
+            ModLog.Verbose($"AlwaysMusic.NameFor(music={music}): returns {Resolved}");
         }
 
-        return _resolved;
+        return Resolved;
     }
 }

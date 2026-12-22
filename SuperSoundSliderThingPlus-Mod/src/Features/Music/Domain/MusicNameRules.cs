@@ -9,15 +9,43 @@ namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 /// <summary>
 ///     Pure choice of the track that plays all the time (1.1.0). The player writes a name in the setting: the exact
 ///     name of a game track (as the log lists them), or just a word of it ("meadows", "crypt", "trader"). The track
-///     list comes from the game while it runs; this class only compares texts, so it needs no Unity / Valheim types
-///     and no ModLog (guard test): every branch is unit-tested.
+///     list comes from the game while it runs; this class only compares texts, so it needs no Unity / Valheim types and
+///     no ModLog (guard test): every branch is unit-tested.
 /// </summary>
 internal static class MusicNameRules
 {
     private const double Number2 = 2d;
 
-    /// <summary>The game names its boss tracks "boss_..."; they are never picked by a word, only by their full name.</summary>
+    /// <summary>
+    ///     The game names its boss tracks "boss_..."; they are never picked by a word, only by their full name.
+    /// </summary>
     internal const string BossPrefix = "boss";
+
+    /// <summary>
+    ///     The tracks the player can pick for "plays all the time", with the name the settings page shows (this is the
+    ///     value in the config file and the text in English.json that players can translate), from the game's own track
+    ///     list (read from the game's files 2026-12-22): the music of the biomes, sailing (sea) and the points of
+    ///     interest. Boss, fight, event, start, respawn, menu, credits and the morning / evening tracks are not
+    ///     offered.
+    /// </summary>
+    internal static readonly string[][] Entries =
+    {
+        new[] { "Meadows", "meadows" }, new[] { "Black Forest", "blackforest" }, new[] { "Swamp", "swamp" },
+        new[] { "Mountain", "mountain" }, new[] { "Plains", "plains" }, new[] { "Mistlands", "mistlands" },
+        new[] { "Ashlands", "ashlands" }, new[] { "Deep North", "deepnorth" },
+        new[] { "Sailing", "sailing" }, new[] { "Sailing (Ashlands)", "sailing_ashlands" },
+        new[] { "Home", "home" }, new[] { "Black Forest camps", "location_forest" },
+        new[] { "Trader Haldor", "location_haldor" }, new[] { "Black Forest crypts", "forestcrypt" },
+        new[] { "Black Forest crypts (Hildir)", "forestcrypthildir" }, new[] { "Frost caves", "frostcaves" },
+        new[] { "Frost caves (Hildir)", "frostcaveshildir" }, new[] { "Plains tower", "plainstower" },
+        new[] { "Mistlands Dvergr tower", "location_dvergrtower" },
+        new[] { "Mistlands Dvergr excavation", "location_dvergrexc" },
+        new[] { "Ashlands ruins and fortresses", "location_ashlands_ruins" },
+        new[] { "Deep North memorial site", "location_deepnorth_memorialsite" },
+        new[] { "Deep North timber hall village", "location_deepnorth_timberhallvillage" },
+        new[] { "Deep North Morkhalla", "deepnorth_morkhalla" },
+        new[] { "Deep North winding tunnels", "deepnorth_windingtunnels" }
+    };
 
     /// <summary>
     ///     Expected outcome: the text in lower case with only letters and digits ("Black Forest" and "black_forest"
@@ -50,10 +78,10 @@ internal static class MusicNameRules
     }
 
     /// <summary>
-    ///     Expected outcome: the game's track name to play for what the player wrote, or null (nothing written, the list
-    ///     is empty or no track fits). Order: the exact name (case does not matter), the same name without spaces and
-    ///     dashes, then the shortest track whose name holds what was written (a tie goes to the name that sorts first).
-    ///     A boss track is only taken by its full name.
+    ///     Expected outcome: the game's track name to play for what the player wrote, or null (nothing written, the
+    ///     list is empty or no track fits). Order: the exact name (case does not matter), the same name without spaces
+    ///     and dashes, then the shortest track whose name holds what was written (a tie goes to the name that sorts
+    ///     first). A boss track is only taken by its full name.
     /// </summary>
     internal static string Resolve(string wanted, IReadOnlyList<string> available)
     {
@@ -73,35 +101,10 @@ internal static class MusicNameRules
         return found;
     }
 
-    /// <summary>
-    ///     The tracks the player can pick for "plays all the time", with the name the settings page shows (this is the
-    ///     value in the config file and the text in English.json that players can translate), from the game's own
-    ///     track list (read from the game's files 2026-12-22): the music of the biomes, sailing (sea) and the points of
-    ///     interest. Boss, fight, event, start, respawn, menu, credits and the morning / evening tracks are not offered.
-    /// </summary>
-    internal static readonly string[][] Entries =
-    {
-        new[] { "Meadows", "meadows" }, new[] { "Black Forest", "blackforest" }, new[] { "Swamp", "swamp" },
-        new[] { "Mountain", "mountain" }, new[] { "Plains", "plains" }, new[] { "Mistlands", "mistlands" },
-        new[] { "Ashlands", "ashlands" }, new[] { "Deep North", "deepnorth" },
-        new[] { "Sailing", "sailing" }, new[] { "Sailing (Ashlands)", "sailing_ashlands" },
-        new[] { "Home", "home" }, new[] { "Black Forest camps", "location_forest" },
-        new[] { "Trader Haldor", "location_haldor" }, new[] { "Black Forest crypts", "forestcrypt" },
-        new[] { "Black Forest crypts (Hildir)", "forestcrypthildir" }, new[] { "Frost caves", "frostcaves" },
-        new[] { "Frost caves (Hildir)", "frostcaveshildir" }, new[] { "Plains tower", "plainstower" },
-        new[] { "Mistlands Dvergr tower", "location_dvergrtower" },
-        new[] { "Mistlands Dvergr excavation", "location_dvergrexc" },
-        new[] { "Ashlands ruins and fortresses", "location_ashlands_ruins" },
-        new[] { "Deep North memorial site", "location_deepnorth_memorialsite" },
-        new[] { "Deep North timber hall village", "location_deepnorth_timberhallvillage" },
-        new[] { "Deep North Morkhalla", "deepnorth_morkhalla" },
-        new[] { "Deep North winding tunnels", "deepnorth_windingtunnels" }
-    };
-
     /// <summary>Expected outcome: the names the settings page shows, in order.</summary>
     internal static string[] Labels()
     {
-        var labels = new string[Entries.Length];
+        string[] labels = new string[Entries.Length];
         for (int i = 0; i < Entries.Length; i++)
         {
             labels[i] = Entries[i][0];
@@ -164,6 +167,7 @@ internal static class MusicNameRules
 
         return found;
     }
+
     private static string FindExact(string key, IReadOnlyList<string> available)
     {
         string exact = null;

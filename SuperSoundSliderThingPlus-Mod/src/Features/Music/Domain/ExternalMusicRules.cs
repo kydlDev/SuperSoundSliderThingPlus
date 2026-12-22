@@ -1,4 +1,5 @@
-// ExternalMusicRules.cs - Pure rules for the player's own music file (1.1.0): which files are accepted, where a name ...
+// ExternalMusicRules.cs - Pure rules for the player's own music file (1.1.0): which files are accepted, where a name
+// ...
 
 using System;
 using System.IO;
@@ -8,18 +9,17 @@ namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 
 /// <summary>
 ///     Pure rules for the player's own music file (1.1.0): which file types are accepted, where a name without a folder
-///     is looked for. No Unity / Valheim types and no
-///     ModLog (guard test): every branch is unit-tested.
+///     is looked for. No Unity / Valheim types and no ModLog (guard test): every branch is unit-tested.
 /// </summary>
 internal static class ExternalMusicRules
 {
     private const double Number2 = 2d;
 
-    /// <summary>The file types the game's audio loader reads on every system (.mp3 on Windows too).</summary>
-    internal static readonly string[] Extensions = { ".wav", ".ogg", ".mp3" };
-
     /// <summary>A bigger file is refused: the game would unpack all of it into memory.</summary>
     internal const long MaxBytes = 120L * 1024 * 1024;
+
+    /// <summary>The file types the game's audio loader reads on every system (.mp3 on Windows too).</summary>
+    internal static readonly string[] Extensions = { ".wav", ".ogg", ".mp3" };
 
     /// <summary>Expected outcome: true for a path that ends in .wav, .ogg or .mp3 (case does not matter).</summary>
     internal static bool IsSupported(string path)
