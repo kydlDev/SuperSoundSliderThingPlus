@@ -49,11 +49,14 @@ internal static class ZsfxCustomUpdatePatch
         }
 
         SoundEntry entry = Entries.GetValue(__instance, Classify);
-        entry.Raw = ___m_audioSource.volume;
-        Rename(entry, ___m_audioSource);
+        // this runs for every sound in every frame, and each of these is a call into the engine: read once
+        float volume = ___m_audioSource.volume;
+        AudioClip clip = ___m_audioSource.clip;
+        entry.Raw = volume;
+        Rename(entry, clip);
         // the game has just set the volume (unscaled); the audio heard right now was made with the previous scale
         // applied
-        LoudnessEqualizer.Observe(___m_audioSource, ___m_audioSource.volume * entry.LastScale);
+        LoudnessEqualizer.Observe(___m_audioSource, volume * entry.LastScale);
         if (!entry.Listed && SoundList.On && ___m_audioSource.isPlaying)
         {
             entry.Listed = true;
@@ -61,7 +64,7 @@ internal static class ZsfxCustomUpdatePatch
         }
 
         float scale = SoundLevels.Factor(entry.Category) * CustomFactorOf(entry) *
-                      LoudnessEqualizer.GainFor(___m_audioSource.clip);
+                      LoudnessEqualizer.GainFor(clip);
         // a source without a mixer group (the candle sounds) never meets the game's master volume: apply it here, with
         // the mixer's curve (amplitude = sqrt(volume))
         if (___m_audioSource.outputAudioMixerGroup == null)
@@ -72,19 +75,19 @@ internal static class ZsfxCustomUpdatePatch
         entry.LastScale = scale;
         if (!FloatCompare.Same(scale, 1f))
         {
-            ___m_audioSource.volume *= scale;
+            volume = Mathf.Clamp01(volume * scale); // the engine keeps a volume between 0 and 1
+            ___m_audioSource.volume = volume;
         }
 
-        entry.Scaled = ___m_audioSource.volume;
+        entry.Scaled = volume;
     }
 
     /// <summary>
     ///     A generic sound name (SFX, RandomAmbientBase) follows the clip that plays now; the custom factor is worked
     ///     out again when the name changed.
     /// </summary>
-    private static void Rename(SoundEntry entry, AudioSource source)
+    private static void Rename(SoundEntry entry, AudioClip current)
     {
-        AudioClip current = source.clip;
         if (RuleLog.IsOn())
         {
             ModLog.Every("SoundEntry.Rename", Number2,
@@ -104,9 +107,8 @@ internal static class ZsfxCustomUpdatePatch
         }
 
         entry.Clip = current;
-        string clip = current != null ? current.name : string.Empty;
-        entry.ClipName = clip;
-        entry.Name = SoundIdentity.Make(entry.ObjectName, entry.RootName, clip);
+        entry.ClipName = current != null ? current.name : string.Empty;
+        entry.Name = SoundIdentity.Make(entry.ObjectName, entry.RootName, entry.ClipName);
         entry.CustomVersion = -1;
         entry.Listed = false;
     }
