@@ -1,0 +1,144 @@
+{
+  "name": "music-always",
+  "description": "Always Play Music: the picked track plays, is not restarted, is not replaced by a point of interest, and lets go",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Music",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Master",
+        "value": 50
+      },
+      "contains": "Success",
+      "label": "master at half: the music source runs"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": "Swamp"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "playing=swamp"
+      },
+      "timeout": 30,
+      "label": "the picked track plays"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.steady",
+        "args": {
+          "track": "swamp",
+          "seconds": 8
+        },
+        "expect": true
+      },
+      "timeout": 30,
+      "label": "it plays 8 s without a restart"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.setup",
+      "args": {
+        "mode": "Both"
+      },
+      "contains": "mode Both"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": "Plains"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "playing=plains"
+      },
+      "timeout": 30,
+      "label": "another pick replaces it"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.enter",
+      "args": {
+        "which": "A"
+      },
+      "expect": "no decision",
+      "label": "a point of interest is held back"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.music.state",
+      "contains": "playing=plains location=plains",
+      "label": "the picked track still plays"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.poi.reset",
+      "expect": "clean"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": ""
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "location=none"
+      },
+      "timeout": 30,
+      "label": "nothing picked: the game chooses again"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

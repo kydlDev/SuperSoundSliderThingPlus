@@ -1,0 +1,126 @@
+{
+  "name": "music-always-event",
+  "description": "Always Play Music: event music is held back, and plays with the box ticked",
+  "timeout": 180,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Music",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Master",
+        "value": 50
+      },
+      "contains": "Success",
+      "label": "master at half: the music source runs"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": "Swamp"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "playing=swamp"
+      },
+      "timeout": 30
+    },
+    {
+      "do": "console",
+      "command": "event army_eikthyr"
+    },
+    {
+      "do": "wait",
+      "seconds": 6
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.music.state",
+      "contains": "playing=swamp",
+      "label": "a raid does not replace the track"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Event Music Plays Over Always Music",
+      "value": "true"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "playing=Combat"
+      },
+      "timeout": 30,
+      "label": "with the box ticked the raid music plays"
+    },
+    {
+      "do": "console",
+      "command": "stopevent"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "playing=swamp"
+      },
+      "timeout": 30,
+      "label": "after the raid the track is back"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Event Music Plays Over Always Music",
+      "value": "false"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": ""
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

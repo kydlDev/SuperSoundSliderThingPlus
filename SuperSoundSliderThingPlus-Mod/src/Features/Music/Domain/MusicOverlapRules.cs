@@ -88,4 +88,40 @@ internal static class MusicOverlapRules
         return !string.IsNullOrEmpty(trackName) &&
                trackName.IndexOf("boss", StringComparison.OrdinalIgnoreCase) >= 0;
     }
+
+    /// <summary>
+    ///     May this event track play over the track that plays all the time? Boss fights are events of the game too, so a
+    ///     boss track asks the boss box and every other track the event box. Expected outcome: the box that counts.
+    /// </summary>
+    internal static bool MayPlayOverAlways(string trackName, bool bossOver, bool eventOver)
+    {
+        bool may = IsBossTrack(trackName) ? bossOver : eventOver;
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("MusicOverlapRules.MayPlayOverAlways", Number2,
+                $"MusicOverlapRules.MayPlayOverAlways(trackName={trackName}): returns {may}");
+        }
+
+        return may;
+    }
+
+    /// <summary>
+    ///     Is a request for the game's location music held back while a track plays all the time? A request to stop
+    ///     (empty) is held back only when it would stop that track: the game sends one every frame while no fading
+    ///     point of interest is near. Expected outcome: true = skip the request.
+    /// </summary>
+    internal static bool HoldsLocation(string always, string location, string requested, bool bossOver)
+    {
+        bool holds = string.IsNullOrEmpty(requested)
+            ? location == always
+            : requested != always && !(bossOver && IsBossTrack(requested));
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("MusicOverlapRules.HoldsLocation", Number2,
+                $"MusicOverlapRules.HoldsLocation(always={always}, location={location}, requested={requested}): " +
+                $"returns {holds}");
+        }
+
+        return holds;
+    }
 }

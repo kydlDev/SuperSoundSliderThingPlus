@@ -19,6 +19,43 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch]
 internal static class PoiMusicPatch
 {
+    private const double Number2 = 2d;
+
+    // This patch must stay FIRST in the class. LocationMusic is a one-line setter: when the patched PlayMusic / Update
+    // below are compiled before it is patched, Mono copies the setter into them and this prefix is never called (found
+    // 2026-12-22: the four poi-* lab tests answered "no decision").
+    [HarmonyPatch(typeof(MusicMan), "LocationMusic")]
+    [HarmonyPrefix]
+    private static bool Location(MusicMan __instance, string name)
+    {
+        bool locationResult = !AlwaysMusic.Holds(__instance, name) && PoiMusic.Allow(__instance, name);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"PoiMusicPatch.Location: returns {locationResult}");
+        }
+
+        return locationResult;
+    }
+
+    /// <summary>
+    ///     The volume of a place whose music fades with the distance: not for the track that plays all the time.
+    /// </summary>
+    [HarmonyPatch(typeof(MusicVolume), "UpdateProximityVolumes")]
+    [HarmonyPostfix]
+    private static void ProximityVolume(ref float __result)
+    {
+        if (AlwaysMusic.Owns(MusicMan.instance))
+        {
+            __result = 1f;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("PoiMusicPatch.ProximityVolume", Number2,
+                $"PoiMusicPatch.ProximityVolume: returns {__result}");
+        }
+    }
+
     [HarmonyPatch(typeof(MusicVolume), "Awake")]
     [HarmonyPostfix]
     private static void Awoke(MusicVolume __instance)
@@ -91,19 +128,6 @@ internal static class PoiMusicPatch
         }
 
         PoiMusic.Caller = __state;
-    }
-
-    [HarmonyPatch(typeof(MusicMan), "LocationMusic")]
-    [HarmonyPrefix]
-    private static bool Location(MusicMan __instance, string name)
-    {
-        bool locationResult = !AlwaysMusic.Holds(name) && PoiMusic.Allow(__instance, name);
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"PoiMusicPatch.Location: returns {locationResult}");
-        }
-
-        return locationResult;
     }
 
     /// <summary>

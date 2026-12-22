@@ -32,7 +32,8 @@ internal static class ExternalMusic
     private const float MinObservedVolume = 0.01f;
 
     private static string _path;
-    private static string _failedPath;
+    private static string _writtenFor = string.Empty;
+    private static AudioClip _clip;
     private static UnityWebRequest _request;
     private static AudioSource _source;
     private static float _gain = 1f;
@@ -48,17 +49,15 @@ internal static class ExternalMusic
     /// </summary>
     internal static bool Tick(MusicMan music)
     {
-        string wanted = MusicSettings.On
-            ? ExternalMusicRules.ResolvePath(MusicSettings.FileWritten, MusicFolder)
-            : null;
-        if (wanted == null || wanted != _path)
+        string written = MusicSettings.FileWritten;
+        if (written.Length > 0 && !MusicSettings.On)
         {
-            Release();
+            written = string.Empty;
         }
 
-        if (wanted != null && wanted != _path && wanted != _failedPath)
+        if (written != _writtenFor)
         {
-            Begin(wanted);
+            Change(written);
         }
 
         Poll(music);
@@ -76,6 +75,22 @@ internal static class ExternalMusic
         return playing;
     }
 
+    /// <summary>
+    ///     The setting changed: the old song stops and the new file is loaded. The path is worked out only here, so a
+    ///     frame without a change costs one comparison.
+    /// </summary>
+    private static void Change(string written)
+    {
+        _writtenFor = written;
+        Release();
+        string wanted = ExternalMusicRules.ResolvePath(written, MusicFolder);
+        bool started = wanted != null && Begin(wanted);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.Change(written={written}): loading={started}");
+        }
+    }
+
     /// <summary>Starts loading a file. Expected outcome: true when a request was started.</summary>
     private static bool Begin(string path)
     {
@@ -91,7 +106,6 @@ internal static class ExternalMusic
         }
         else
         {
-            _failedPath = path;
             ModLog.Warn($"ExternalMusic: '{path}' is not played: {problem}");
         }
 
@@ -178,7 +192,6 @@ internal static class ExternalMusic
             playing = done.result == UnityWebRequest.Result.Success && Start(music, done);
             if (!playing)
             {
-                _failedPath = _path;
                 ModLog.Warn($"ExternalMusic: '{_path}' could not be loaded ({done.error}); the game's music plays");
                 _path = null;
             }
@@ -201,9 +214,10 @@ internal static class ExternalMusic
         if (ok)
         {
             clip.name = Path.GetFileName(_path);
+            _clip = clip;
             _gain = 1f;
             var go = new GameObject("SuperSoundSliderThingPlus_ExternalMusic");
-            go.transform.SetParent(music.transform, false);
+            Object.DontDestroyOnLoad(go); // the song goes on from the main menu into the world
             _source = go.AddComponent<AudioSource>();
             _source.clip = clip;
             _source.loop = true;
@@ -276,24 +290,25 @@ internal static class ExternalMusic
     {
         if (_source != null)
         {
-            ModLog.Info($"ExternalMusic: the song '{_source.clip?.name}' is stopped, the game's music plays");
-            AudioClip clip = _source.clip;
             _source.Stop();
             Object.Destroy(_source.gameObject);
-            _source = null;
-            if (clip != null)
-            {
-                Object.Destroy(clip);
-            }
         }
 
+        if (_clip != null)
+        {
+            ModLog.Info($"ExternalMusic: the song '{_clip.name}' is stopped, the game's music plays");
+            Object.Destroy(_clip); // a song unpacked into memory takes about 10 MB per minute
+        }
+
+        _source = null;
+        _clip = null;
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"ExternalMusic.StopSource: the song is gone ({_source == null})");
         }
     }
 
-    /// <summary>Stops the song and gives the music back to the game.</summary>
+    /// <summary>Stops the song (or its loading) and gives the music back to the game.</summary>
     private static void Release()
     {
         if (_request != null)
@@ -303,18 +318,10 @@ internal static class ExternalMusic
         }
 
         StopSource();
-        if (_path != null || _failedPath != null)
-        {
-            _path = null;
-            if (!ModSettings.On || string.IsNullOrWhiteSpace(MusicSettings.FileWritten))
-            {
-                _failedPath = null;
-            }
-        }
-
+        _path = null;
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose("ExternalMusic.Release: the song is released (path " + (_path ?? "none") + ")");
+            ModLog.Verbose($"ExternalMusic.Release: the song is released (written: '{_writtenFor}')");
         }
     }
 }

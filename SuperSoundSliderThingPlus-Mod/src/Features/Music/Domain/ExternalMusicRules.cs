@@ -25,7 +25,7 @@ internal static class ExternalMusicRules
     internal static bool IsSupported(string path)
     {
         bool supported = false;
-        string extension = string.IsNullOrWhiteSpace(path) ? string.Empty : Path.GetExtension(path.Trim());
+        string extension = !IsPath(path) ? string.Empty : Path.GetExtension(path.Trim());
         foreach (string known in Extensions)
         {
             supported |= string.Equals(extension, known, StringComparison.OrdinalIgnoreCase);
@@ -50,7 +50,7 @@ internal static class ExternalMusicRules
         string resolved = null;
         if (text.Length > 0)
         {
-            resolved = Path.IsPathRooted(text) || string.IsNullOrEmpty(musicFolder)
+            resolved = !IsPath(text) || Path.IsPathRooted(text) || string.IsNullOrEmpty(musicFolder)
                 ? text
                 : Path.Combine(musicFolder, text);
         }
@@ -62,5 +62,18 @@ internal static class ExternalMusicRules
         }
 
         return resolved;
+    }
+
+    /// <summary>Expected outcome: false for an empty text and for one with characters no path can have.</summary>
+    private static bool IsPath(string text)
+    {
+        bool path = !string.IsNullOrWhiteSpace(text) && text.IndexOfAny(Path.GetInvalidPathChars()) < 0;
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("ExternalMusicRules.IsPath", Number2,
+                $"ExternalMusicRules.IsPath(text={text}): returns {path}");
+        }
+
+        return path;
     }
 }

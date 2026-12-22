@@ -1,0 +1,115 @@
+{
+  "name": "music-fade",
+  "description": "POI music fade seconds: the old track fades out while the new one already plays",
+  "timeout": 120,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Music",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Master",
+        "value": 50
+      },
+      "contains": "Success",
+      "label": "master at half: the music source runs"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "POI music fade seconds",
+      "value": "4"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": "Swamp"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.steady",
+        "args": {
+          "track": "swamp",
+          "seconds": 6
+        },
+        "expect": true
+      },
+      "timeout": 30
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": "Plains"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "playing=plains location=plains fading=1"
+      },
+      "timeout": 4,
+      "label": "the new track plays while the old one fades"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "playing=plains location=plains fading=0"
+      },
+      "timeout": 8,
+      "label": "the old track is gone"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "POI music fade seconds",
+      "value": "0"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "Always Play Music",
+      "value": ""
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

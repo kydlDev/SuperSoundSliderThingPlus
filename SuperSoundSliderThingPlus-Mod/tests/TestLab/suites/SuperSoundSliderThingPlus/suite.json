@@ -13,6 +13,36 @@
                     ],
     "configOverrides":  [
                             {
+    "guid": "com.kydldev.SuperSoundSliderThingPlus",
+    "section": "Music",
+    "key": "Always Play Music",
+    "value": ""
+},
+{
+    "guid": "com.kydldev.SuperSoundSliderThingPlus",
+    "section": "Music",
+    "key": "Boss Music Plays Over Always Music",
+    "value": "false"
+},
+{
+    "guid": "com.kydldev.SuperSoundSliderThingPlus",
+    "section": "Music",
+    "key": "Event Music Plays Over Always Music",
+    "value": "false"
+},
+{
+    "guid": "com.kydldev.SuperSoundSliderThingPlus",
+    "section": "Music",
+    "key": "POI music fade seconds",
+    "value": "0"
+},
+{
+    "guid": "com.kydldev.SuperSoundSliderThingPlus",
+    "section": "Music",
+    "key": "External Music File",
+    "value": ""
+},
+{
                                 "guid":  "com.kydldev.SuperSoundSliderThingPlus",
                                 "section":  "General",
                                 "key":  "Enable Mod",
@@ -162,6 +192,10 @@
         "poi-keep-playing",
         "poi-boss",
         "custom-sounds",
-        "sound-list"
+        "sound-list",
+        "music-always",
+        "music-always-event",
+        "music-fade",
+        "music-external"
               ]
 }

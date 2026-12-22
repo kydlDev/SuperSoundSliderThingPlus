@@ -1,6 +1,5 @@
 // MusicExtrasRulesTests.cs - The pure rules of the music extras (1.1.0): fade curves, track names, music files
 
-using System.Collections.Generic;
 using System.IO;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 
@@ -9,11 +8,6 @@ namespace SuperSoundSliderThingPlus.Tests.Unit;
 /// The pure rules of the music extras (1.1.0).
 public class MusicExtrasRulesTests
 {
-    private static readonly IReadOnlyList<string> Tracks = new[]
-    {
-        "meadows", "forest", "sailing", "boss_bonemass", "sunken crypt", "crypt_big", "trader"
-    };
-
     [TestCase(-3, 0)]
     [TestCase(0, 0)]
     [TestCase(4, 4)]
@@ -61,34 +55,34 @@ public class MusicExtrasRulesTests
         Assert.That(MusicFadeRules.ShouldCrossfade(seconds, playing, current, next), Is.EqualTo(expected));
     }
 
-    [TestCase("Black Forest", "blackforest")]
-    [TestCase("boss_Bonemass-2", "bossbonemass2")]
-    [TestCase("", "")]
-    [TestCase(null, "")]
-    public void Normalize_KeepsLettersAndDigits(string text, string expected)
+    [TestCase("boss_eikthyr", false, true, false)] // a boss fight asks the boss box
+    [TestCase("boss_eikthyr", true, false, true)]
+    [TestCase("CombatEventL1", true, false, false)] // a raid asks the event box
+    [TestCase("CombatEventL1", false, true, true)]
+    public void MayPlayOverAlways_AsksTheMatchingBox(string track, bool bossOver, bool eventOver, bool expected)
     {
-        Assert.That(MusicNameRules.Normalize(text), Is.EqualTo(expected));
+        Assert.That(MusicOverlapRules.MayPlayOverAlways(track, bossOver, eventOver), Is.EqualTo(expected));
     }
 
-    [TestCase("Meadows", "meadows")]
-    [TestCase("sunken_crypt", "sunken crypt")]
-    [TestCase("crypt", "crypt_big")] // shortest name that holds the word
-    [TestCase("trad", "trader")]
-    [TestCase("bone", null)] // a boss track is not taken by a word
-    [TestCase("boss_bonemass", "boss_bonemass")] // but by its full name
-    [TestCase("nothing like it", null)]
-    [TestCase("", null)]
-    [TestCase(null, null)]
-    public void Resolve_FindsTheTrackTheWordMeans(string wanted, string expected)
+    [TestCase("swamp", "swamp", null, false, true)] // the game's "stop" every frame would restart the track
+    [TestCase("swamp", "swamp", "", false, true)]
+    [TestCase("swamp", "boss_fader", null, true, false)] // boss music that was let in may end
+    [TestCase("swamp", null, null, false, false)]
+    [TestCase("swamp", "swamp", "swamp", false, false)]
+    [TestCase("swamp", "swamp", "meadows", true, true)]
+    [TestCase("swamp", "swamp", "boss_fader", false, true)]
+    [TestCase("swamp", "swamp", "boss_fader", true, false)]
+    public void HoldsLocation_KeepsTheAlwaysTrack(string always, string location, string requested, bool bossOver,
+        bool expected)
     {
-        Assert.That(MusicNameRules.Resolve(wanted, Tracks), Is.EqualTo(expected));
+        Assert.That(MusicOverlapRules.HoldsLocation(always, location, requested, bossOver), Is.EqualTo(expected));
     }
 
     [Test]
-    public void Resolve_WithoutATrackList_GivesNull()
+    public void APathNoSystemAllows_IsKeptAsWritten_AndNotSupported()
     {
-        Assert.That(MusicNameRules.Resolve("meadows", null), Is.Null);
-        Assert.That(MusicNameRules.Resolve("meadows", new List<string>()), Is.Null);
+        Assert.That(ExternalMusicRules.ResolvePath("a\0b.ogg", "music"), Is.EqualTo("a\0b.ogg"));
+        Assert.That(ExternalMusicRules.IsSupported("a\0b.ogg"), Is.False);
     }
 
     [TestCase("song.wav", true)]

@@ -20,6 +20,25 @@ internal static class MusicExtrasPatch
 {
     private const double Number2 = 2d;
 
+    /// <summary>Raids and boss fights come before every other music: held back for the always-play track.</summary>
+    [HarmonyPatch(typeof(MusicMan), "HandleEventMusic")]
+    [HarmonyPrefix]
+    private static bool EventMusic(MusicMan __instance, ref bool __result)
+    {
+        bool held = AlwaysMusic.HoldsEvent(__instance);
+        if (held)
+        {
+            __result = false;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MusicExtrasPatch.EventMusic", Number2, $"MusicExtrasPatch.EventMusic: returns {!held}");
+        }
+
+        return !held;
+    }
+
     [HarmonyPatch(typeof(MusicMan), "UpdateCurrentMusic")]
     [HarmonyPostfix]
     private static void DecidedMusic(MusicMan __instance)

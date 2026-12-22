@@ -1,0 +1,107 @@
+{
+  "name": "music-external",
+  "description": "External Music File: the own song plays, the game music is silent, and comes back",
+  "timeout": 120,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Music",
+        "value": 0
+      },
+      "contains": "Success"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.mute.set",
+      "args": {
+        "slider": "Master",
+        "value": 50
+      },
+      "contains": "Success",
+      "label": "master at half: the music source runs"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.music.makeSong",
+      "args": {
+        "seconds": 20
+      },
+      "expect": "ssst_lab_song.wav"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "External Music File",
+      "value": "ssst_lab_song.wav"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "external=True"
+      },
+      "timeout": 30,
+      "label": "the own song plays"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.music.gameVolume",
+      "expect": 0,
+      "label": "the game music is silent"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "External Music File",
+      "value": "no_such_song.ogg"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.music.state",
+        "contains": "external=False"
+      },
+      "timeout": 30,
+      "label": "a missing file: the game music plays"
+    },
+    {
+      "do": "setConfig",
+      "guid": "com.kydldev.SuperSoundSliderThingPlus",
+      "section": "Music",
+      "key": "External Music File",
+      "value": ""
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.music.removeSong",
+      "expect": "removed"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

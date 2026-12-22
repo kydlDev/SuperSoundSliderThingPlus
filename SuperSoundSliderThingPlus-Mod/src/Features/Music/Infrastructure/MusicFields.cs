@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using HarmonyLib;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Core;
-using SuperSoundSliderThingPlus.Features.Music.Domain;
 using UnityEngine;
 
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
@@ -16,6 +15,8 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// </summary>
 internal static class MusicFields
 {
+    private const double Number2 = 2d;
+
     private static readonly AccessTools.FieldRef<MusicMan, string> LocationField =
         AccessTools.FieldRefAccess<MusicMan, string>("m_locationMusic");
 
@@ -30,6 +31,9 @@ internal static class MusicFields
 
     private static readonly AccessTools.FieldRef<MusicMan, AudioSource> SourceField =
         AccessTools.FieldRefAccess<MusicMan, AudioSource>("m_musicSource");
+
+    private static readonly AccessTools.FieldRef<MusicMan, float> ResetTimerField =
+        AccessTools.FieldRefAccess<MusicMan, float>("m_resetMusicTimer");
 
     /// <summary>The audio source the game plays its music on.</summary>
     internal static AudioSource SourceOf(MusicMan music)
@@ -79,49 +83,44 @@ internal static class MusicFields
         return location;
     }
 
-    /// <summary>Is boss music going (the current track or the location track is a boss track)?</summary>
-    internal static bool BossPlaying(MusicMan music)
+    /// <summary>
+    ///     Sets the location track directly (null = none), without the game's LocationMusic: the rules for points of
+    ///     interest are for the game's own requests. The wait before the same track may start again is taken away too:
+    ///     the game keeps it when "continuous music" is off.
+    /// </summary>
+    internal static void SetLocation(MusicMan music, string track)
     {
-        MusicMan.NamedMusic current = CurrentOf(music);
-        bool boss = music != null && (MusicOverlapRules.IsBossTrack(current?.m_name) ||
-                                      MusicOverlapRules.IsBossTrack(LocationOf(music)));
+        LocationField(music) = track;
+        ResetTimerField(music) = 0f;
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"MusicFields.BossPlaying(music={music}): returns {boss}");
+            ModLog.Verbose($"MusicFields.SetLocation(music={music}, track={track})");
         }
-
-        return boss;
-    }
-
-    /// <summary>Is an event track set (raids and other random events)?</summary>
-    internal static bool EventActive(MusicMan music)
-    {
-        bool active = music != null && !string.IsNullOrEmpty(EventField(music));
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"MusicFields.EventActive(music={music}): returns {active}");
-        }
-
-        return active;
     }
 
     /// <summary>
-    ///     Forgets the event track so the game does not play it. Expected outcome: true when one was set.
+    ///     The track of the event that runs now, boss fights included (null = none). Asked every frame.
     /// </summary>
-    internal static bool ClearEvent(MusicMan music)
+    internal static string EventTrack()
     {
-        bool cleared = EventActive(music);
-        if (cleared)
-        {
-            EventField(music) = null;
-        }
-
+        RandEventSystem events = RandEventSystem.instance;
+        string track = events == null ? null : events.GetMusicOverride();
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"MusicFields.ClearEvent(music={music}): returns {cleared}");
+            ModLog.Every("MusicFields.EventTrack", Number2, $"MusicFields.EventTrack: returns {track}");
         }
 
-        return cleared;
+        return track;
+    }
+
+    /// <summary>Forgets the event track, so the game no longer lowers its other music for it.</summary>
+    internal static void ForgetEvent(MusicMan music)
+    {
+        EventField(music) = null;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MusicFields.ForgetEvent", Number2, $"MusicFields.ForgetEvent(music={music})");
+        }
     }
 
     /// <summary>The names of every track the game has (empty when the game has none yet).</summary>

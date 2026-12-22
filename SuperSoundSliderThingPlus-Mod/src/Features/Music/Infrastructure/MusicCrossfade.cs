@@ -26,6 +26,7 @@ internal static class MusicCrossfade
 
     private static readonly List<Leaving> Leavers = new();
     private static readonly Dictionary<MusicMan.NamedMusic, float> Restore = new();
+    private static readonly List<MusicMan.NamedMusic> Started = new(); // reused, so a fade allocates nothing per frame
 
     /// <summary>How many tracks are fading out right now (tests).</summary>
     internal static int Fading => Leavers.Count;
@@ -143,17 +144,17 @@ internal static class MusicCrossfade
         if (Restore.Count > 0)
         {
             MusicMan.NamedMusic queued = MusicFields.QueuedOf(music);
-            var done = new List<MusicMan.NamedMusic>();
+            Started.Clear();
             foreach (KeyValuePair<MusicMan.NamedMusic, float> pair in Restore)
             {
                 if (pair.Key != queued)
                 {
                     pair.Key.m_fadeInTime = pair.Value;
-                    done.Add(pair.Key);
+                    Started.Add(pair.Key);
                 }
             }
 
-            foreach (MusicMan.NamedMusic key in done)
+            foreach (MusicMan.NamedMusic key in Started)
             {
                 Restore.Remove(key);
             }

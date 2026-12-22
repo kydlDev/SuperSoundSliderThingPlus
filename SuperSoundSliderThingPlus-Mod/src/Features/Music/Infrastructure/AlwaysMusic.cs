@@ -1,44 +1,41 @@
-// AlwaysMusic.cs - A track that plays all the time (1.1.0): the player writes the name of a game track ...
+// AlwaysMusic.cs - A track that plays all the time (1.1.0): the player picks one of the game's tracks ...
 
 using System.Collections.Generic;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Configuration;
 using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
-using UnityEngine;
 
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 
 /// <summary>
-///     A track that plays all the time (1.1.0). The player writes the name of a game track, or a word of it, in [Music]
-///     Always Play Music. Twice a second the game's location music is set to that track whenever it is not already: the
-///     game plays location music before sailing, the weather or the biome, so the track wins over them. It also wins
-///     over boss and event music unless the boxes Boss / Event Music Plays Over Always Music are ticked (both off by
-///     default). The other points of interest are held back by <see cref="Holds" /> so they do not change the track.
-///     The name is matched against the game's own list of tracks (<see cref="MusicNameRules" />); that list is written
-///     to the log once.
+///     A track that plays all the time (1.1.0). The player picks a track in [Music] Always Play Music; the game's
+///     location music is set to it whenever it is not already: the game plays location music before sailing, the
+///     weather or the biome, so the track wins over them. Requests of points of interest, and the game's requests to
+///     stop the location music, are held back (<see cref="Holds" />). Boss and event music come before location music
+///     in the game, so they are held back on their own (<see cref="HoldsEvent" />) unless the player ticked the box
+///     for them. Runs every frame: the name is looked up only when the setting changes, and nothing is allocated.
 /// </summary>
 internal static class AlwaysMusic
 {
-    private const float CheckEvery = 0.5f;
     private const double Number2 = 2d;
+    private const double Number8 = 8d;
 
     private static string _writtenFor = string.Empty;
-    private static float _nextCheck;
     private static bool _listed;
-    private static int _namesSeen = -1;
+    private static int _tracksSeen = -1;
 
     /// <summary>
-    ///     The track that plays all the time right now (null = none: off, or no track fits what was written).
+    ///     The track that plays all the time right now (null = none: off, or the game has no such track).
     /// </summary>
     internal static string Resolved { get; private set; }
 
-    /// <summary>Does the always-play track work: the music extras are on and something is written?</summary>
-    internal static bool Active
+    /// <summary>Does the always-play track work: the music extras are on and a track is picked?</summary>
+    private static bool Active
     {
         get
         {
-            bool active = MusicSettings.On && !string.IsNullOrWhiteSpace(MusicSettings.AlwaysWritten);
+            bool active = MusicSettings.AlwaysWritten.Length > 0 && MusicSettings.On;
             if (RuleLog.IsOn())
             {
                 ModLog.Every("AlwaysMusic.Active", Number2, $"AlwaysMusic.Active: returns {active}");
@@ -49,16 +46,19 @@ internal static class AlwaysMusic
     }
 
     /// <summary>
-    ///     Called after the game decided its music for the frame. Expected outcome: true when it asked the game to play
+    ///     Called every frame after the game decided its music. Expected outcome: true when it asked the game to play
     ///     the always-play track now.
     /// </summary>
     internal static bool Tick(MusicMan music)
     {
         bool asked = false;
-        if (Active && music != null && Player.m_localPlayer != null && Time.unscaledTime >= _nextCheck)
+        if (Active)
         {
-            _nextCheck = Time.unscaledTime + CheckEvery;
-            asked = Assert(music);
+            asked = Player.m_localPlayer != null && Ask(music);
+        }
+        else
+        {
+            LetGo(music);
         }
 
         if (RuleLog.IsOn())
@@ -70,12 +70,13 @@ internal static class AlwaysMusic
     }
 
     /// <summary>
-    ///     Expected outcome: false = the request for this location track goes through (the always-play track itself, a
-    ///     boss track, a request to stop, or the always-play track is off); true = it is held back.
+    ///     A request for the game's location music. Expected outcome: true = it is held back because it would replace or
+    ///     stop the always-play track; false = it goes through (also while the always-play track is off).
     /// </summary>
-    internal static bool Holds(string requested)
+    internal static bool Holds(MusicMan music, string requested)
     {
-        bool holds = Active && Resolved != null && IsOtherTrack(requested);
+        bool holds = Resolved != null && MusicOverlapRules.HoldsLocation(Resolved, MusicFields.LocationOf(music),
+            requested, MusicSettings.BossOver);
         if (RuleLog.IsOn())
         {
             ModLog.Every("AlwaysMusic.Holds", Number2,
@@ -85,84 +86,111 @@ internal static class AlwaysMusic
         return holds;
     }
 
-    /// <summary>Expected outcome: true for a track other than the always-play one that may not take over.</summary>
-    private static bool IsOtherTrack(string requested)
+    /// <summary>
+    ///     Asked before the game handles event music (raids and boss fights). Expected outcome: true = an event track
+    ///     would play over the always-play track and the player did not allow it: the game skips it.
+    /// </summary>
+    internal static bool HoldsEvent(MusicMan music)
     {
-        bool other = !string.IsNullOrEmpty(requested) && requested != Resolved;
-        bool bossAllowed = MusicSettings.BossOver && MusicOverlapRules.IsBossTrack(requested);
-        bool holds = other && !bossAllowed;
+        string track = Resolved == null ? null : MusicFields.EventTrack();
+        bool holds = track != null &&
+                     !MusicOverlapRules.MayPlayOverAlways(track, MusicSettings.BossOver, MusicSettings.EventOver);
+        if (holds)
+        {
+            MusicFields.ForgetEvent(music);
+        }
+
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.IsOtherTrack", Number2,
-                $"AlwaysMusic.IsOtherTrack(requested={requested}): returns {holds}");
+            ModLog.Every("AlwaysMusic.HoldsEvent", Number2, $"AlwaysMusic.HoldsEvent(track={track}): returns {holds}");
         }
 
         return holds;
     }
 
-    private static bool Assert(MusicMan music)
+    /// <summary>
+    ///     Expected outcome: true while the always-play track is the game's location music (it then plays at its full
+    ///     volume, also at the edge of a place whose music fades with the distance).
+    /// </summary>
+    internal static bool Owns(MusicMan music)
+    {
+        bool owns = Resolved != null && MusicFields.LocationOf(music) == Resolved;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("AlwaysMusic.Owns", Number2, $"AlwaysMusic.Owns(music={music}): returns {owns}");
+        }
+
+        return owns;
+    }
+
+    private static bool Ask(MusicMan music)
     {
         string name = NameFor(music);
-        bool ask = name != null && !ExternalMusic.Playing && !YieldsTo(music) &&
-                   MusicFields.LocationOf(music) != name;
+        string location = MusicFields.LocationOf(music);
+        bool boss = MusicSettings.BossOver && MusicOverlapRules.IsBossTrack(location);
+        bool ask = name != null && location != name && !boss;
         if (ask)
         {
-            music.LocationMusic(name);
-            ModLog.Every("AlwaysMusic.Ask", Number2 * Number2 * Number2,
-                $"AlwaysMusic: the game is asked to play '{name}' (written: '{MusicSettings.AlwaysWritten}')");
+            MusicFields.SetLocation(music, name);
+            ModLog.Every("AlwaysMusic.Ask", Number8,
+                $"AlwaysMusic: the game is asked to play '{name}' (picked: '{MusicSettings.AlwaysWritten}')");
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"AlwaysMusic.Assert(music={music}): returns {ask} (name={name})");
+            ModLog.Every("AlwaysMusic.Ask:return", Number2, $"AlwaysMusic.Ask(music={music}): returns {ask} ({name})");
         }
 
         return ask;
     }
 
-    /// <summary>
-    ///     Expected outcome: true when boss or event music may play over the always-play track right now (the matching
-    ///     box is ticked). An event track the player did not allow is forgotten so the game does not start it.
-    /// </summary>
-    private static bool YieldsTo(MusicMan music)
+    /// <summary>The setting was emptied or switched off: the game chooses its music again.</summary>
+    private static void LetGo(MusicMan music)
     {
-        if (!MusicSettings.EventOver)
+        if (Resolved != null)
         {
-            MusicFields.ClearEvent(music);
+            if (Owns(music))
+            {
+                MusicFields.SetLocation(music, null);
+            }
+
+            ModLog.Info($"AlwaysMusic: '{Resolved}' no longer plays all the time, the game chooses its music");
+            Resolved = null;
+            _writtenFor = string.Empty;
         }
 
-        bool yields = (MusicSettings.BossOver && MusicFields.BossPlaying(music)) ||
-                      (MusicSettings.EventOver && MusicFields.EventActive(music));
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"AlwaysMusic.YieldsTo(music={music}): returns {yields}");
+            ModLog.Every("AlwaysMusic.LetGo", Number2, $"AlwaysMusic.LetGo(music={music}): track {Resolved}");
         }
-
-        return yields;
     }
 
-    /// <summary>Expected outcome: the game's track name for what the player wrote (null = none fits).</summary>
+    /// <summary>
+    ///     Expected outcome: the game's track name for what the player picked (null = the game has no such track). The
+    ///     game's list is read only when the setting changed, or while nothing was found and the list grew.
+    /// </summary>
     private static string NameFor(MusicMan music)
     {
         string written = MusicSettings.AlwaysWritten;
-        List<string> names = MusicFields.TrackNames(music);
-        if (!_listed && names.Count > 0)
+        int tracks = music.m_music.Count;
+        if (written != _writtenFor || (Resolved == null && tracks != _tracksSeen))
         {
-            _listed = true;
-            ModLog.Info("Music tracks of the game: " + string.Join(", ", names.ToArray()));
-        }
+            List<string> names = MusicFields.TrackNames(music);
+            if (!_listed)
+            {
+                _listed = true;
+                ModLog.Info("Music tracks of the game: " + string.Join(", ", names.ToArray()));
+            }
 
-        if (written != _writtenFor || (Resolved == null && names.Count != _namesSeen))
-        {
             _writtenFor = written;
-            _namesSeen = names.Count;
+            _tracksSeen = tracks;
             Resolved = MusicNameRules.InGame(MusicNameRules.TrackFor(written), names);
             ModLog.Info($"AlwaysMusic: '{written}' picks the track '{Resolved ?? "none (no track fits)"}'");
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"AlwaysMusic.NameFor(music={music}): returns {Resolved}");
+            ModLog.Every("AlwaysMusic.NameFor", Number2, $"AlwaysMusic.NameFor(music={music}): returns {Resolved}");
         }
 
         return Resolved;
