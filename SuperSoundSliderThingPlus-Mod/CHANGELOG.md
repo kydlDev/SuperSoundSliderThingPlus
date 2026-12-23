@@ -9,6 +9,7 @@
 - New switch `[General] Enable Music Extras`.
 
 ### Changed
+- The code that starts the mod, adds its F6 page and reads the settings of older versions comes from KydlCore 1.3.0 instead of an own copy. Nothing changes while you play.
 - Needs KydlCore 1.3.0 or newer.
 - The settings page (F6) shows every section name, setting name and description in your language too, including the sliders you add in `[Custom sounds]`: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
 - Every caught error is written to the log with its exact error.
