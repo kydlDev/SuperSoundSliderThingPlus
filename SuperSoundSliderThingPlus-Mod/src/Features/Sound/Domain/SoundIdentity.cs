@@ -28,15 +28,13 @@ internal static class SoundIdentity
         }
 
         bool generic = string.IsNullOrEmpty(normalisedName) || Array.IndexOf(GenericNames, normalisedName) >= 0;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("SoundIdentity.IsGeneric:26", LogSeconds,
-                    $"SoundIdentity.IsGeneric: returns {generic} (line 26) - inputs (normalisedName={normalisedName})");
-            }
-
-            return generic;
+            RuleLog.Every("SoundIdentity.IsGeneric:26", LogSeconds,
+                $"SoundIdentity.IsGeneric: returns {generic} (line 26) - inputs (normalisedName={normalisedName})");
         }
+
+        return generic;
     }
 
     /// <summary>
@@ -77,15 +75,13 @@ internal static class SoundIdentity
             result += "/" + clip;
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("SoundIdentity.Make:43", LogSeconds,
-                    $"SoundIdentity.Make: returns {result} (line 43) - inputs (objectName={objectName}, " +
-                    $"rootName={rootName}, clipName={clipName})");
-            }
-
-            return result;
+            RuleLog.Every("SoundIdentity.Make:43", LogSeconds,
+                $"SoundIdentity.Make: returns {result} (line 43) - inputs (objectName={objectName}, " +
+                $"rootName={rootName}, clipName={clipName})");
         }
+
+        return result;
     }
 }

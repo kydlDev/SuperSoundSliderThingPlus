@@ -56,14 +56,12 @@ internal sealed class LoudnessEstimate
 
         _sumPower += (double)blockRms * blockRms;
         Blocks++;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("LoudnessEstimate.Add:35", LogSeconds,
-                    $"LoudnessEstimate.Add: returns true (line 35) - inputs (blockRms={blockRms})");
-            }
-
-            return true;
+            RuleLog.Every("LoudnessEstimate.Add:35", LogSeconds,
+                $"LoudnessEstimate.Add: returns true (line 35) - inputs (blockRms={blockRms})");
         }
+
+        return true;
     }
 }

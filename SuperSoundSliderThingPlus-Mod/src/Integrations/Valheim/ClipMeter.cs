@@ -87,15 +87,13 @@ internal static class ClipMeter
         }
 
         LoudnessEstimate estimate = clip == null ? null : EstimateFor(clip, false);
+        float rmsOf = estimate != null && estimate.IsReady ? estimate.Rms : Unknown;
+        if (RuleLog.IsOn())
         {
-            float rmsOf = estimate != null && estimate.IsReady ? estimate.Rms : Unknown;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ClipMeter.RmsOf:45", LogSeconds, $"ClipMeter.RmsOf: returns {rmsOf} (line 45)");
-            }
-
-            return rmsOf;
+            ModLog.Every("ClipMeter.RmsOf:45", LogSeconds, $"ClipMeter.RmsOf: returns {rmsOf} (line 45)");
         }
+
+        return rmsOf;
     }
 
     /// <summary>Forgets every estimate (tests).</summary>
@@ -107,15 +105,13 @@ internal static class ClipMeter
         }
 
         Estimates.Clear();
+        bool clear = Estimates.Count == 0;
+        if (RuleLog.IsOn())
         {
-            bool clear = Estimates.Count == 0;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ClipMeter.Clear: returns {clear} (line 53)");
-            }
-
-            return clear;
+            ModLog.Verbose($"ClipMeter.Clear: returns {clear} (line 53)");
         }
+
+        return clear;
     }
 
     private static LoudnessEstimate EstimateFor(AudioClip clip, bool create)
@@ -152,15 +148,13 @@ internal static class ClipMeter
 
         estimate = new LoudnessEstimate();
         Estimates[id] = estimate;
+        LoudnessEstimate estimateForResult = estimate;
+        if (RuleLog.IsOn())
         {
-            LoudnessEstimate estimateForResult = estimate;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ClipMeter.EstimateFor:65", LogSeconds,
-                    $"ClipMeter.EstimateFor: returns {estimateForResult} (line 65)");
-            }
-
-            return estimateForResult;
+            ModLog.Every("ClipMeter.EstimateFor:65", LogSeconds,
+                $"ClipMeter.EstimateFor: returns {estimateForResult} (line 65)");
         }
+
+        return estimateForResult;
     }
 }

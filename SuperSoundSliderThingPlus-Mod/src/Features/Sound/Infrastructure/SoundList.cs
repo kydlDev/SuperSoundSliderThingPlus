@@ -50,15 +50,13 @@ internal static class SoundList
                       (english.Length > 0 && !english.Equals(clean, StringComparison.OrdinalIgnoreCase)
                           ? " - " + english
                           : string.Empty);
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundList.LineOf:32", LogSeconds,
-                    $"SoundList.LineOf: returns {line} (line 32) - inputs (kind={kind}, name={name})");
-            }
-
-            return line;
+            ModLog.Every("SoundList.LineOf:32", LogSeconds,
+                $"SoundList.LineOf: returns {line} (line 32) - inputs (kind={kind}, name={name})");
         }
+
+        return line;
     }
 
     /// <summary>
@@ -97,15 +95,13 @@ internal static class SoundList
 
         ModLog.Info("Sound list: " + line);
         Append(line);
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundList.Add:42", LogSeconds,
-                    $"SoundList.Add: returns true (line 42) - inputs (kind={kind}, name={name})");
-            }
-
-            return true;
+            ModLog.Every("SoundList.Add:42", LogSeconds,
+                $"SoundList.Add: returns true (line 42) - inputs (kind={kind}, name={name})");
         }
+
+        return true;
     }
 
     /// <summary>Is the sound in the list (memory)?</summary>
@@ -161,15 +157,13 @@ internal static class SoundList
         Seen.Clear();
         _loaded = false;
         _fileFailed = false;
+        bool reset = Seen.Count == 0;
+        if (RuleLog.IsOn())
         {
-            bool reset = Seen.Count == 0;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SoundList.Reset: returns {reset} (line 52)");
-            }
-
-            return reset;
+            ModLog.Verbose($"SoundList.Reset: returns {reset} (line 52)");
         }
+
+        return reset;
     }
 
     private static string CleanName(string name)
@@ -179,17 +173,15 @@ internal static class SoundList
             ModLog.Every("SoundList.CleanName", LogSeconds, $"SoundList.CleanName(name={name})");
         }
 
+        string cleanName = (name ?? string.Empty).Replace("(Clone)", string.Empty).Replace("(clone)", string.Empty)
+            .Trim();
+        if (RuleLog.IsOn())
         {
-            string cleanName = (name ?? string.Empty).Replace("(Clone)", string.Empty).Replace("(clone)", string.Empty)
-                .Trim();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundList.CleanName:58", LogSeconds,
-                    $"SoundList.CleanName: returns {cleanName} (line 58)");
-            }
-
-            return cleanName;
+            ModLog.Every("SoundList.CleanName:58", LogSeconds,
+                $"SoundList.CleanName: returns {cleanName} (line 58)");
         }
+
+        return cleanName;
     }
 
     private static string Path()
@@ -204,15 +196,13 @@ internal static class SoundList
             _path = ModCache.File(Plugin.ModName, FileName);
         }
 
+        string pathResult = _path;
+        if (RuleLog.IsOn())
         {
-            string pathResult = _path;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundList.Path:65", LogSeconds, $"SoundList.Path: returns {pathResult} (line 65)");
-            }
-
-            return pathResult;
+            ModLog.Every("SoundList.Path:65", LogSeconds, $"SoundList.Path: returns {pathResult} (line 65)");
         }
+
+        return pathResult;
     }
 
     private static void Load()

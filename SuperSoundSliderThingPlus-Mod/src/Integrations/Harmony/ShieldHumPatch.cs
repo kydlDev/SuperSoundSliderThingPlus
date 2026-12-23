@@ -42,15 +42,13 @@ internal static class ShieldHumPatch
         baseVolume = _baseVolume;
         applied = _applied;
         clip = _clip;
+        bool tryGetLast = _tracked != null;
+        if (RuleLog.IsOn())
         {
-            bool tryGetLast = _tracked != null;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ShieldHumPatch.TryGetLast: returns {tryGetLast} (line 30)");
-            }
-
-            return tryGetLast;
+            ModLog.Verbose($"ShieldHumPatch.TryGetLast: returns {tryGetLast} (line 30)");
         }
+
+        return tryGetLast;
     }
 
     [HarmonyPostfix]

@@ -78,15 +78,13 @@ internal static class SoundEnglish
             ? normalisedSound.Substring(slash + 1)
             : normalisedSound;
         string made = Made(part);
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("SoundEnglish.Of:50", LogSeconds,
-                    $"SoundEnglish.Of: returns {made} (line 50) - inputs (normalisedSound={normalisedSound})");
-            }
-
-            return made;
+            RuleLog.Every("SoundEnglish.Of:50", LogSeconds,
+                $"SoundEnglish.Of: returns {made} (line 50) - inputs (normalisedSound={normalisedSound})");
         }
+
+        return made;
     }
 
     private static string Made(string name)
@@ -114,14 +112,12 @@ internal static class SoundEnglish
 
         string words = sb.ToString().Trim();
         string result = words.Length == 0 ? original : char.ToUpperInvariant(words[0]) + words.Substring(1);
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("SoundEnglish.Made:63", LogSeconds,
-                    $"SoundEnglish.Made: returns {result} (line 63) - inputs (name={name})");
-            }
-
-            return result;
+            RuleLog.Every("SoundEnglish.Made:63", LogSeconds,
+                $"SoundEnglish.Made: returns {result} (line 63) - inputs (name={name})");
         }
+
+        return result;
     }
 }

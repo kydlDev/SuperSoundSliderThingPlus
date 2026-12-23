@@ -143,16 +143,14 @@ internal static class ZsfxCustomUpdatePatch
             }
         }
 
+        float customFactorOf = entry.CustomFactor;
+        if (RuleLog.IsOn())
         {
-            float customFactorOf = entry.CustomFactor;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundEntry.CustomFactorOf:71", LogSeconds,
-                    $"SoundEntry.CustomFactorOf: returns {customFactorOf} (line 71)");
-            }
-
-            return customFactorOf;
+            ModLog.Every("SoundEntry.CustomFactorOf:71", LogSeconds,
+                $"SoundEntry.CustomFactorOf: returns {customFactorOf} (line 71)");
         }
+
+        return customFactorOf;
     }
 
     /// <summary>
@@ -182,14 +180,12 @@ internal static class ZsfxCustomUpdatePatch
         category = entry.Category;
         raw = entry.Raw;
         scaled = entry.Scaled;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SoundEntry.TryGetLast: returns true (line 85) - inputs (sfx={sfx})");
-            }
-
-            return true;
+            ModLog.Verbose($"SoundEntry.TryGetLast: returns true (line 85) - inputs (sfx={sfx})");
         }
+
+        return true;
     }
 
     private static SoundEntry ClassifyNew(ZSFX sfx)
@@ -210,15 +206,13 @@ internal static class ZsfxCustomUpdatePatch
         made.ObjectName = sound;
         made.RootName = root;
         made.Generic = SoundIdentity.IsGeneric(CustomSoundRules.Normalise(sound));
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundEntry.ClassifyNew:109", LogSeconds,
-                    $"SoundEntry.ClassifyNew: returns entry (line 109) - name={made.Name}, category={category}");
-            }
-
-            return made;
+            ModLog.Every("SoundEntry.ClassifyNew:109", LogSeconds,
+                $"SoundEntry.ClassifyNew: returns entry (line 109) - name={made.Name}, category={category}");
         }
+
+        return made;
     }
 
     private sealed class SoundEntry

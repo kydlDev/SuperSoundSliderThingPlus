@@ -140,26 +140,22 @@ internal static class ModSettings
             bool b;
             if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
             {
+                bool oldResult = b;
+                if (RuleLog.IsOn())
                 {
-                    bool oldResult = b;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ModSettings.Old: returns {oldResult} (line 76)");
-                    }
-
-                    return oldResult;
+                    ModLog.Verbose($"ModSettings.Old: returns {oldResult} (line 76)");
                 }
+
+                return oldResult;
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSettings.Old: returns true (line 80) - inputs (c={c})");
-            }
-
-            return true;
+            ModLog.Verbose($"ModSettings.Old: returns true (line 80) - inputs (c={c})");
         }
+
+        return true;
     }
 
     /// Expected outcome: every player entry is bound (returns that check).

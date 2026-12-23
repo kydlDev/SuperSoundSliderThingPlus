@@ -64,15 +64,12 @@ internal sealed class MuteExecutor
         }
 
         _apply(slider, level);
+        var applyResult = OperationResponse<float>.Success(level, Applied);
+        if (RuleLog.IsOn())
         {
-            var applyResult = OperationResponse<float>.Success(level, Applied);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("MuteExecutor.Apply:33", LogSeconds, $"MuteExecutor.Apply: returns {applyResult} (line " +
-                    $"33)");
-            }
-
-            return applyResult;
+            RuleLog.Every("MuteExecutor.Apply:33", LogSeconds, $"MuteExecutor.Apply: returns {applyResult} (line 33)");
         }
+
+        return applyResult;
     }
 }

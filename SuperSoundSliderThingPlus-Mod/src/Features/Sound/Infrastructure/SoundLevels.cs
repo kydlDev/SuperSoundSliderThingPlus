@@ -88,16 +88,14 @@ internal static class SoundLevels
             return 1f;
         }
 
+        float sqrt = Mathf.Sqrt(GameVolume.Master());
+        if (RuleLog.IsOn())
         {
-            float sqrt = Mathf.Sqrt(GameVolume.Master());
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundLevels.UngroupedMasterFactor:36", LogSeconds,
-                    $"SoundLevels.UngroupedMasterFactor: returns {sqrt} (line 36)");
-            }
-
-            return sqrt;
+            ModLog.Every("SoundLevels.UngroupedMasterFactor:36", LogSeconds,
+                $"SoundLevels.UngroupedMasterFactor: returns {sqrt} (line 36)");
         }
+
+        return sqrt;
     }
 
     /// <summary>The mute level (percent) of one category slider; 0 while the config is not bound yet.</summary>

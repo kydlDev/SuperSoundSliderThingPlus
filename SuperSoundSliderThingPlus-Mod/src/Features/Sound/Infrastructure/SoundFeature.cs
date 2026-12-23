@@ -137,15 +137,13 @@ internal sealed class SoundFeature : IFeature
             ok &= PullOne(slider);
         }
 
+        bool pull = ok;
+        if (RuleLog.IsOn())
         {
-            bool pull = ok;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SoundFeature.Pull:85", LogSeconds, $"SoundFeature.Pull: returns {pull} (line 85)");
-            }
-
-            return pull;
+            ModLog.Every("SoundFeature.Pull:85", LogSeconds, $"SoundFeature.Pull: returns {pull} (line 85)");
         }
+
+        return pull;
     }
 
     private bool PullOne(SoundSlider slider)

@@ -47,17 +47,15 @@ internal static class MasterVolumeRules
         // Stryker disable once Equality : equivalent - at the limit itself both comparisons give the same value
         float v = Math.Min(Math.Max(volume, 0f), 1f);
         float mute = (float)Math.Round((1f - v) * 100f, 1);
+        var muteFromVolumeResult =
+            OperationResponse<float>.Success(mute, FloatCompare.Same(v, volume) ? InRange : Clamped);
+        if (RuleLog.IsOn())
         {
-            var muteFromVolumeResult =
-                OperationResponse<float>.Success(mute, FloatCompare.Same(v, volume) ? InRange : Clamped);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("MasterVolumeRules.MuteFromVolume:24", LogSeconds,
-                    $"MasterVolumeRules.MuteFromVolume: returns {muteFromVolumeResult} (line 24)");
-            }
-
-            return muteFromVolumeResult;
+            RuleLog.Every("MasterVolumeRules.MuteFromVolume:24", LogSeconds,
+                $"MasterVolumeRules.MuteFromVolume: returns {muteFromVolumeResult} (line 24)");
         }
+
+        return muteFromVolumeResult;
     }
 
     /// <summary>
@@ -84,16 +82,14 @@ internal static class MasterVolumeRules
 
         // Stryker disable once Equality : equivalent - at the limit itself both comparisons give the same value
         float m = Math.Min(Math.Max(mute, 0f), 100f);
+        var volumeFromMuteResult =
+            OperationResponse<float>.Success(1f - m / 100f, FloatCompare.Same(m, mute) ? InRange : Clamped);
+        if (RuleLog.IsOn())
         {
-            var volumeFromMuteResult =
-                OperationResponse<float>.Success(1f - m / 100f, FloatCompare.Same(m, mute) ? InRange : Clamped);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"MasterVolumeRules.VolumeFromMute: returns {volumeFromMuteResult} (line 34)");
-            }
-
-            return volumeFromMuteResult;
+            RuleLog.Verbose($"MasterVolumeRules.VolumeFromMute: returns {volumeFromMuteResult} (line 34)");
         }
+
+        return volumeFromMuteResult;
     }
 
     /// <summary>

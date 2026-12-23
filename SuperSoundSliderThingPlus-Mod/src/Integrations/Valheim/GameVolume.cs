@@ -105,15 +105,13 @@ internal static class GameVolume
         }
 
         Apply(true);
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("GameVolume.Reassert:51", LogSeconds,
-                    $"GameVolume.Reassert: returns true (line 51) - set again to master {Master():0.###}");
-            }
-
-            return true;
+            ModLog.Every("GameVolume.Reassert:51", LogSeconds,
+                $"GameVolume.Reassert: returns true (line 51) - set again to master {Master():0.###}");
         }
+
+        return true;
     }
 
     /// <summary>Writes the preferences to disk.</summary>
@@ -126,16 +124,14 @@ internal static class GameVolume
         }
 
         PlatformPrefs.Save();
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("GameVolume.Save:59", LogSeconds,
-                    $"GameVolume.Save: returns true (line 59) - preferences written, sfx volume " +
-                    $"{AudioMan.GetSFXVolume():0.###}");
-            }
-
-            return true;
+            ModLog.Every("GameVolume.Save:59", LogSeconds,
+                $"GameVolume.Save: returns true (line 59) - preferences written, sfx volume " +
+                $"{AudioMan.GetSFXVolume():0.###}");
         }
+
+        return true;
     }
 
     /// <summary>The volume the mixer plays SFX at right now (tests).</summary>

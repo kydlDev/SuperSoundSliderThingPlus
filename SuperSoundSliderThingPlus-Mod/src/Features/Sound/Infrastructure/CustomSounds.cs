@@ -56,16 +56,14 @@ internal static class CustomSounds
         // only a change in [Custom sounds] (the list or a slider): a new version makes every loaded sound look for its
         // slider again, and dragging any other slider changes a setting every frame
         _config.SettingChanged += (s, e) => _stale |= e.ChangedSetting.Definition.Section == ModSettings.SectionCustom;
+        int sync = Sync();
+        if (RuleLog.IsOn())
         {
-            int sync = Sync();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CustomSounds.Initialize:34", LogSeconds,
-                    $"CustomSounds.Initialize: returns {sync} (line 34)");
-            }
-
-            return sync;
+            ModLog.Every("CustomSounds.Initialize:34", LogSeconds,
+                $"CustomSounds.Initialize: returns {sync} (line 34)");
         }
+
+        return sync;
     }
 
     /// <summary>The names that have a slider, in the order they were written.</summary>
@@ -77,15 +75,13 @@ internal static class CustomSounds
         }
 
         Ensure();
+        var namesResult = new List<string>(_names);
+        if (RuleLog.IsOn())
         {
-            var namesResult = new List<string>(_names);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CustomSounds.Names: returns {namesResult} (line 42)");
-            }
-
-            return namesResult;
+            ModLog.Verbose($"CustomSounds.Names: returns {namesResult} (line 42)");
         }
+
+        return namesResult;
     }
 
     /// <summary>
@@ -125,16 +121,14 @@ internal static class CustomSounds
             return 1f;
         }
 
+        float factorFor = CustomSoundRules.Factor(entry.Value);
+        if (RuleLog.IsOn())
         {
-            float factorFor = CustomSoundRules.Factor(entry.Value);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CustomSounds.FactorFor:57", LogSeconds,
-                    $"CustomSounds.FactorFor: returns {factorFor} (line 57)");
-            }
-
-            return factorFor;
+            ModLog.Every("CustomSounds.FactorFor:57", LogSeconds,
+                $"CustomSounds.FactorFor: returns {factorFor} (line 57)");
         }
+
+        return factorFor;
     }
 
     /// <summary>The slider entry of a name (null when the name has none).</summary>
@@ -180,15 +174,13 @@ internal static class CustomSounds
 
         ModSettings.CustomSoundNames.Value = CustomSoundRules.AddName(ModSettings.CustomSoundNames.Value, wanted);
         Sync();
+        bool containsKey = Bound.ContainsKey(wanted);
+        if (RuleLog.IsOn())
         {
-            bool containsKey = Bound.ContainsKey(wanted);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CustomSounds.Add:68", LogSeconds, $"CustomSounds.Add: returns {containsKey} (line 68)");
-            }
-
-            return containsKey;
+            ModLog.Every("CustomSounds.Add:68", LogSeconds, $"CustomSounds.Add: returns {containsKey} (line 68)");
         }
+
+        return containsKey;
     }
 
     /// <summary>Removes a name and its slider. Expected outcome: true when the name was there.</summary>
@@ -203,15 +195,13 @@ internal static class CustomSounds
         bool was = Bound.ContainsKey(wanted);
         ModSettings.CustomSoundNames.Value = CustomSoundRules.RemoveName(ModSettings.CustomSoundNames.Value, wanted);
         Sync();
+        bool remove = was && !Bound.ContainsKey(wanted);
+        if (RuleLog.IsOn())
         {
-            bool remove = was && !Bound.ContainsKey(wanted);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CustomSounds.Remove:79", LogSeconds, $"CustomSounds.Remove: returns {remove} (line 79)");
-            }
-
-            return remove;
+            ModLog.Every("CustomSounds.Remove:79", LogSeconds, $"CustomSounds.Remove: returns {remove} (line 79)");
         }
+
+        return remove;
     }
 
     /// <summary>
@@ -240,15 +230,13 @@ internal static class CustomSounds
             ConfigManagerRefresh.Rebuild();
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CustomSounds.Pump:rebuilt", LogSeconds,
-                    $"CustomSounds.Pump: returns {rebuild} - names={_names.Count}, version={_version}");
-            }
-
-            return rebuild;
+            ModLog.Every("CustomSounds.Pump:rebuilt", LogSeconds,
+                $"CustomSounds.Pump: returns {rebuild} - names={_names.Count}, version={_version}");
         }
+
+        return rebuild;
     }
 
     private static void Ensure()

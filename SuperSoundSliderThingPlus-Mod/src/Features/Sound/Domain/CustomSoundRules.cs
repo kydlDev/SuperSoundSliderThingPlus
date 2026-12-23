@@ -76,16 +76,14 @@ internal static class CustomSoundRules
             return false;
         }
 
+        bool isValid = !string.Equals(name, ListKey, StringComparison.OrdinalIgnoreCase);
+        if (RuleLog.IsOn())
         {
-            bool isValid = !string.Equals(name, ListKey, StringComparison.OrdinalIgnoreCase);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("CustomSoundRules.IsValid:32", LogSeconds,
-                    $"CustomSoundRules.IsValid: returns {isValid} (line 32)");
-            }
-
-            return isValid;
+            RuleLog.Every("CustomSoundRules.IsValid:32", LogSeconds,
+                $"CustomSoundRules.IsValid: returns {isValid} (line 32)");
         }
+
+        return isValid;
     }
 
     /// <summary>
@@ -121,16 +119,14 @@ internal static class CustomSoundRules
             }
         }
 
+        List<string> parseListResult = names;
+        if (RuleLog.IsOn())
         {
-            List<string> parseListResult = names;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("CustomSoundRules.ParseList:46", LogSeconds,
-                    $"CustomSoundRules.ParseList: returns {parseListResult} (line 46)");
-            }
-
-            return parseListResult;
+            RuleLog.Every("CustomSoundRules.ParseList:46", LogSeconds,
+                $"CustomSoundRules.ParseList: returns {parseListResult} (line 46)");
         }
+
+        return parseListResult;
     }
 
     /// <summary>
@@ -159,16 +155,14 @@ internal static class CustomSoundRules
         }
 
         names.Add(wanted);
+        string join = string.Join(", ", names.ToArray());
+        if (RuleLog.IsOn())
         {
-            string join = string.Join(", ", names.ToArray());
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("CustomSoundRules.AddName:57", LogSeconds,
-                    $"CustomSoundRules.AddName: returns {join} (line 57)");
-            }
-
-            return join;
+            RuleLog.Every("CustomSoundRules.AddName:57", LogSeconds,
+                $"CustomSoundRules.AddName: returns {join} (line 57)");
         }
+
+        return join;
     }
 
     /// <summary>
@@ -195,16 +189,14 @@ internal static class CustomSoundRules
             return removeName;
         }
 
+        string removeNameResult = string.Join(", ", names.ToArray());
+        if (RuleLog.IsOn())
         {
-            string removeNameResult = string.Join(", ", names.ToArray());
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("CustomSoundRules.RemoveName:67", LogSeconds,
-                    $"CustomSoundRules.RemoveName: returns {removeNameResult} (line 67)");
-            }
-
-            return removeNameResult;
+            RuleLog.Every("CustomSoundRules.RemoveName:67", LogSeconds,
+                $"CustomSoundRules.RemoveName: returns {removeNameResult} (line 67)");
         }
+
+        return removeNameResult;
     }
 
     /// <summary>
@@ -263,15 +255,13 @@ internal static class CustomSoundRules
         }
 
         OperationResponse<float> r = SoundMixRules.Factor(SoundMixRules.MinMute, mute);
+        float factorResult = r.IsSuccess ? r.Value : 1f;
+        if (RuleLog.IsOn())
         {
-            float factorResult = r.IsSuccess ? r.Value : 1f;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("CustomSoundRules.Factor:89", LogSeconds,
-                    $"CustomSoundRules.Factor: returns {factorResult} (line 89)");
-            }
-
-            return factorResult;
+            RuleLog.Every("CustomSoundRules.Factor:89", LogSeconds,
+                $"CustomSoundRules.Factor: returns {factorResult} (line 89)");
         }
+
+        return factorResult;
     }
 }

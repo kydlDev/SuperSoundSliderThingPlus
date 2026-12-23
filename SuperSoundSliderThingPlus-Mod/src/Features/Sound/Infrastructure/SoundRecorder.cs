@@ -43,15 +43,13 @@ internal static class SoundRecorder
         if (Seen.TryGetValue(key, out entry))
         {
             entry.Count++;
+            bool record = entry.Count == 1;
+            if (RuleLog.IsOn())
             {
-                bool record = entry.Count == 1;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"Entry.Record: returns {record} (line 37)");
-                }
-
-                return record;
+                ModLog.Verbose($"Entry.Record: returns {record} (line 37)");
             }
+
+            return record;
         }
 
         bool added = Seen.Count < MaxEntries;
@@ -60,15 +58,13 @@ internal static class SoundRecorder
             Seen[key] = new Entry { Category = category, Count = 1 };
         }
 
+        bool recordResult = added;
+        if (RuleLog.IsOn())
         {
-            bool recordResult = added;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"Entry.Record: returns {recordResult} (line 41)");
-            }
-
-            return recordResult;
+            ModLog.Verbose($"Entry.Record: returns {recordResult} (line 41)");
         }
+
+        return recordResult;
     }
 
     /// <summary>How many different pairs were classified into the category.</summary>
@@ -88,15 +84,13 @@ internal static class SoundRecorder
             }
         }
 
+        int distinctIn = n;
+        if (RuleLog.IsOn())
         {
-            int distinctIn = n;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"Entry.DistinctIn: returns {distinctIn} (line 53)");
-            }
-
-            return distinctIn;
+            ModLog.Verbose($"Entry.DistinctIn: returns {distinctIn} (line 53)");
         }
+
+        return distinctIn;
     }
 
     /// <summary>Was a sound whose name contains the text recorded in the category?</summary>
@@ -121,15 +115,13 @@ internal static class SoundRecorder
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"Entry.Has: returns false (line 64) - inputs (soundPart={soundPart}, category={category})");
-            }
-
-            return false;
+            ModLog.Verbose(
+                $"Entry.Has: returns false (line 64) - inputs (soundPart={soundPart}, category={category})");
         }
+
+        return false;
     }
 
     /// <summary>One line per category, e.g. "WolfPup 2, ChickenLove 1" - for test details and logs.</summary>
@@ -151,15 +143,13 @@ internal static class SoundRecorder
             sb.Append(c).Append(' ').Append(DistinctIn(c));
         }
 
+        string toString = sb.ToString();
+        if (RuleLog.IsOn())
         {
-            string toString = sb.ToString();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SoundRecorder.Summary: returns {toString} (line 77)");
-            }
-
-            return toString;
+            ModLog.Verbose($"SoundRecorder.Summary: returns {toString} (line 77)");
         }
+
+        return toString;
     }
 
     /// <summary>Every recorded pair as "sound | owner = Category x count", separated by "; " (test logs).</summary>
@@ -181,15 +171,13 @@ internal static class SoundRecorder
             sb.Append(pair.Key).Append(" = ").Append(pair.Value.Category).Append(" x").Append(pair.Value.Count);
         }
 
+        string toString = sb.ToString();
+        if (RuleLog.IsOn())
         {
-            string toString = sb.ToString();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SoundRecorder.List: returns {toString} (line 90)");
-            }
-
-            return toString;
+            ModLog.Verbose($"SoundRecorder.List: returns {toString} (line 90)");
         }
+
+        return toString;
     }
 
     /// <summary>Forgets everything (tests).</summary>
@@ -201,15 +189,13 @@ internal static class SoundRecorder
         }
 
         Seen.Clear();
+        bool clear = Seen.Count == 0;
+        if (RuleLog.IsOn())
         {
-            bool clear = Seen.Count == 0;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SoundRecorder.Clear: returns {clear} (line 98)");
-            }
-
-            return clear;
+            ModLog.Verbose($"SoundRecorder.Clear: returns {clear} (line 98)");
         }
+
+        return clear;
     }
 
     private sealed class Entry

@@ -50,16 +50,14 @@ internal static class SoundMixRules
         float category = Clamp(categoryMute);
         bool clamped = !FloatCompare.Same(master, masterMute) || !FloatCompare.Same(category, categoryMute);
         float factor = (1f - master / MaxMute) * (1f - category / MaxMute);
+        var factorResult = OperationResponse<float>.Success(factor, clamped ? Clamped : InRange);
+        if (RuleLog.IsOn())
         {
-            var factorResult = OperationResponse<float>.Success(factor, clamped ? Clamped : InRange);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("SoundMixRules.Factor:25", LogSeconds,
-                    $"SoundMixRules.Factor: returns {factorResult} (line 25)");
-            }
-
-            return factorResult;
+            RuleLog.Every("SoundMixRules.Factor:25", LogSeconds,
+                $"SoundMixRules.Factor: returns {factorResult} (line 25)");
         }
+
+        return factorResult;
     }
 
     /// <summary>
@@ -85,16 +83,14 @@ internal static class SoundMixRules
         }
 
         float level = Clamp(requested);
+        var levelResult =
+            OperationResponse<float>.Success(level, FloatCompare.Same(level, requested) ? InRange : Clamped);
+        if (RuleLog.IsOn())
         {
-            var levelResult =
-                OperationResponse<float>.Success(level, FloatCompare.Same(level, requested) ? InRange : Clamped);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"SoundMixRules.Level: returns {levelResult} (line 34)");
-            }
-
-            return levelResult;
+            RuleLog.Verbose($"SoundMixRules.Level: returns {levelResult} (line 34)");
         }
+
+        return levelResult;
     }
 
     /// <summary>

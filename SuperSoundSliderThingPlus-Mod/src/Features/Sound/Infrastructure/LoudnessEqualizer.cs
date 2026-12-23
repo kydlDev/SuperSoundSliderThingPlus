@@ -33,17 +33,15 @@ internal static class LoudnessEqualizer
         }
 
         SoundFeature feature = SoundFeature.Instance;
+        bool active = feature != null && feature.Running && ModSettings.EqualizeLoudness != null &&
+                      ModSettings.EqualizeLoudness.Value;
+        if (RuleLog.IsOn())
         {
-            bool active = feature != null && feature.Running && ModSettings.EqualizeLoudness != null &&
-                          ModSettings.EqualizeLoudness.Value;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("LoudnessEqualizer.Active:23", LogSeconds,
-                    $"LoudnessEqualizer.Active: returns {active} (line 23)");
-            }
-
-            return active;
+            ModLog.Every("LoudnessEqualizer.Active:23", LogSeconds,
+                $"LoudnessEqualizer.Active: returns {active} (line 23)");
         }
+
+        return active;
     }
 
     /// <summary>
@@ -83,16 +81,14 @@ internal static class LoudnessEqualizer
             return 1f;
         }
 
+        float gainFor = r.Value;
+        if (RuleLog.IsOn())
         {
-            float gainFor = r.Value;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("LoudnessEqualizer.GainFor:38", LogSeconds,
-                    $"LoudnessEqualizer.GainFor: returns {gainFor} (line 38)");
-            }
-
-            return gainFor;
+            ModLog.Every("LoudnessEqualizer.GainFor:38", LogSeconds,
+                $"LoudnessEqualizer.GainFor: returns {gainFor} (line 38)");
         }
+
+        return gainFor;
     }
 
     /// <summary>

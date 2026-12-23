@@ -271,15 +271,13 @@ internal static class PoiMusic
             }
         }
 
+        float nearestOtherResult = nearest;
+        if (RuleLog.IsOn())
         {
-            float nearestOtherResult = nearest;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"PoiMusic.NearestOther: returns {nearestOtherResult} (line 86)");
-            }
-
-            return nearestOtherResult;
+            ModLog.Verbose($"PoiMusic.NearestOther: returns {nearestOtherResult} (line 86)");
         }
+
+        return nearestOtherResult;
     }
 
     private static void Report(string name, bool allow, string inputs)
@@ -331,15 +329,13 @@ internal static class PoiMusic
 
         _poiTrack = string.Empty;
         _poiTrackAt = -LongAgo;
+        bool cleared = _poiTrack.Length == 0;
+        if (RuleLog.IsOn())
         {
-            bool cleared = _poiTrack.Length == 0;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"PoiMusic.ForgetTrack: returns {cleared}");
-            }
-
-            return cleared;
+            ModLog.Verbose($"PoiMusic.ForgetTrack: returns {cleared}");
         }
+
+        return cleared;
     }
 
     /// <summary>Tests: forgets the volumes and the last outcome.</summary>
@@ -355,14 +351,12 @@ internal static class PoiMusic
         _lastOutcome = string.Empty;
         _poiTrack = string.Empty;
         _poiTrackAt = -LongAgo;
+        bool reset = Volumes.Count == 0;
+        if (RuleLog.IsOn())
         {
-            bool reset = Volumes.Count == 0;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"PoiMusic.Reset: returns {reset} (line 109)");
-            }
-
-            return reset;
+            ModLog.Verbose($"PoiMusic.Reset: returns {reset} (line 109)");
         }
+
+        return reset;
     }
 }
