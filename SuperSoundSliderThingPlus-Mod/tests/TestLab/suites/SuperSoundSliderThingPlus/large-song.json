@@ -1,0 +1,55 @@
+{
+  "name": "large-song",
+  "description": "An mp3 of ten minutes is loaded without a freeze",
+  "timeout": 120,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.song.start",
+      "args": {
+        "minutes": 10
+      },
+      "expect": "started"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "SuperSoundSliderThingPlus.song.done",
+        "expect": true
+      },
+      "timeout": 60
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.song.result",
+      "contains": "compressed: 6",
+      "label": "the longest frame, unpacked and compressed"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}

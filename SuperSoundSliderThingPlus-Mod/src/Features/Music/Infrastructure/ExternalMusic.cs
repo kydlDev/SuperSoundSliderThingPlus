@@ -19,10 +19,11 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// <summary>
 ///     The player's own music file instead of the game's music (1.0.4). [Music] External Music File names a .wav, .ogg
 ///     or .mp3. The file is read with the game's audio loader (a web request on a file address, polled each frame, so
-///     the game never waits for it), unpacked into memory once, measured for its loudness and played on repeat on an
-///     audio source of its own that uses the game's music mixer. While it plays the game's own music source is kept
-///     silent. A change of the setting loads the new file; an empty setting (or a file that cannot be read) gives the
-///     music back to the game. The measuring and the gain are the same rules the sound equalizer uses.
+///     the game never waits for it), measured for its loudness and played on repeat on an audio source of its own that
+///     uses the game's music mixer. An .ogg or .mp3 stays compressed in memory: unpacking a whole song at once makes
+///     the game wait and takes about 10 MB per minute. While it plays the game's own music source is kept silent. A
+///     change of the setting loads the new file; an empty setting (or a file that cannot be read) gives the music back
+///     to the game. The measuring and the gain are the same rules the sound equalizer uses.
 /// </summary>
 internal static class ExternalMusic
 {
@@ -98,8 +99,7 @@ internal static class ExternalMusic
         if (started)
         {
             _path = path;
-            _request = UnityWebRequestMultimedia.GetAudioClip(new Uri(path), TypeOf(path));
-            ((DownloadHandlerAudioClip)_request.downloadHandler).streamAudio = false;
+            _request = RequestOf(path, TypeOf(path) != AudioType.WAV);
             _request.SendWebRequest();
             ModLog.Info($"ExternalMusic: loading '{path}'");
         }
@@ -114,6 +114,23 @@ internal static class ExternalMusic
         }
 
         return started;
+    }
+
+    /// <summary>
+    ///     A request for a song, not sent yet. Compressed: the song is unpacked bit by bit while it plays.
+    /// </summary>
+    internal static UnityWebRequest RequestOf(string path, bool compressed)
+    {
+        UnityWebRequest request = UnityWebRequestMultimedia.GetAudioClip(new Uri(path), TypeOf(path));
+        var handler = (DownloadHandlerAudioClip)request.downloadHandler;
+        handler.streamAudio = false;
+        handler.compressed = compressed;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ExternalMusic.RequestOf(path={path}, compressed={compressed}): returns {request.url}");
+        }
+
+        return request;
     }
 
     /// <summary>Expected outcome: why the file cannot be played, or null when it can.</summary>
@@ -296,7 +313,7 @@ internal static class ExternalMusic
         if (_clip != null)
         {
             ModLog.Info($"ExternalMusic: the song '{_clip.name}' is stopped, the game's music plays");
-            Object.Destroy(_clip); // a song unpacked into memory takes about 10 MB per minute
+            Object.Destroy(_clip); // a .wav takes about 10 MB per minute
         }
 
         _source = null;

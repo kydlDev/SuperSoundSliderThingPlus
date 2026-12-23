@@ -176,7 +176,7 @@ internal static class SoundList
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"SoundList.CleanName(name={name})");
+            ModLog.Every("SoundList.CleanName", LogSeconds, $"SoundList.CleanName(name={name})");
         }
 
         {
@@ -184,7 +184,8 @@ internal static class SoundList
                 .Trim();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SoundList.CleanName: returns {cleanName} (line 58)");
+                ModLog.Every("SoundList.CleanName:58", LogSeconds,
+                    $"SoundList.CleanName: returns {cleanName} (line 58)");
             }
 
             return cleanName;
