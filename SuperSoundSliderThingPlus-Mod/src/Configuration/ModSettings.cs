@@ -6,6 +6,7 @@ using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
@@ -109,7 +110,7 @@ internal static class ModSettings
     /// mod with one feature: Enable Mod only). Read at call time, never cached, so a config change applies at once.
     internal static bool FeatureOn(ConfigEntry<bool> ownEnable)
     {
-        bool featureOnResult = On && (ownEnable == null || ownEnable.Value);
+        bool featureOnResult = FeatureRules.IsOn(On, ownEnable == null || ownEnable.Value);
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"ModSettings.FeatureOn: returns {featureOnResult}");
