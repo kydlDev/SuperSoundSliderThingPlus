@@ -53,8 +53,8 @@ public class Plugin : BaseUnityPlugin
                     File.GetLastWriteTime(typeof(Plugin).Assembly.Location)
                         .ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) +
                     ")");
-        RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
-        RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
+        // the pure code logs through ModLog (PROJECT_RULES 8)
+        RuleLog.Connect(ModLog.Verbose, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
 
         // the UI kit, its log, the input lock and the F6 hub belong to KydlCore: this mod sets no log sink / owner /
         // lock and has no menu key
