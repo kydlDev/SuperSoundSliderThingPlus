@@ -1,0 +1,857 @@
+{
+  "name": "large-40-sliders",
+  "description": "Forty own sliders while thirty creatures make their sounds: every sound of the game is compared with every slider",
+  "timeout": 120,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_00"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_01"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_02"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_03"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_04"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_05"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_06"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_07"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_08"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_09"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_10"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_11"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_12"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_13"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_14"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_15"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_16"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_17"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_18"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_19"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_20"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_21"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_22"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_23"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_24"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_25"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_26"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_27"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_28"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_29"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_30"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_31"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_32"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_33"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_34"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_35"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_36"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_37"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_38"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.add",
+      "args": {
+        "name": "sfx_large_test_39"
+      },
+      "contains": "bound"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -10.0,
+      "dz": 8,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": -6.0,
+      "dz": 8,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -2.0,
+      "dz": 8,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 2.0,
+      "dz": 8,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": 6.0,
+      "dz": 8,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 10.0,
+      "dz": 8,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -10.0,
+      "dz": 13,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": -6.0,
+      "dz": 13,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -2.0,
+      "dz": 13,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 2.0,
+      "dz": 13,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": 6.0,
+      "dz": 13,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 10.0,
+      "dz": 13,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -10.0,
+      "dz": 18,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": -6.0,
+      "dz": 18,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -2.0,
+      "dz": 18,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 2.0,
+      "dz": 18,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": 6.0,
+      "dz": 18,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 10.0,
+      "dz": 18,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -10.0,
+      "dz": 23,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": -6.0,
+      "dz": 23,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -2.0,
+      "dz": 23,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 2.0,
+      "dz": 23,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": 6.0,
+      "dz": 23,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 10.0,
+      "dz": 23,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -10.0,
+      "dz": 28,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": -6.0,
+      "dz": 28,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": -2.0,
+      "dz": 28,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 2.0,
+      "dz": 28,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Boar",
+      "dx": 6.0,
+      "dz": 28,
+      "owner": "me"
+    },
+    {
+      "do": "spawn",
+      "prefab": "Lox",
+      "dx": 10.0,
+      "dz": 28,
+      "owner": "me"
+    },
+    {
+      "do": "wait",
+      "seconds": 20
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.hasEntry",
+      "args": {
+        "name": "sfx_large_test_39"
+      },
+      "expect": true,
+      "label": "all forty sliders are there"
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_00"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_01"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_02"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_03"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_04"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_05"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_06"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_07"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_08"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_09"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_10"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_11"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_12"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_13"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_14"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_15"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_16"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_17"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_18"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_19"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_20"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_21"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_22"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_23"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_24"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_25"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_26"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_27"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_28"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_29"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_30"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_31"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_32"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_33"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_34"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_35"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_36"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_37"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_38"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.remove",
+      "args": {
+        "name": "sfx_large_test_39"
+      }
+    },
+    {
+      "do": "hook",
+      "name": "SuperSoundSliderThingPlus.custom.names",
+      "expect": "none",
+      "label": "no slider is left"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "SuperSoundSliderThingPlus"
+    }
+  ]
+}
