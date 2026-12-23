@@ -17,8 +17,15 @@
 ### Fixed
 - **Portal hum and far sounds with FiresEasyBakeMeshes.** That mod skips the game's own volume update for a finished portal hum and for sounds more than 60 m away. With a slider between 0 and 100 the sound then got quieter in every frame until it was silent. It now stays at the volume the slider says.
 
-### Not tested in game yet
-- The three music features and the fix above are covered by unit tests, but were not played in the game yet.
+### Testing
+- Unit tests: 370 passed.
+- Integration tests: 71 passed.
+- Property-based tests (FsCheck, included in the unit tests above): 9 property checks with generated inputs.
+- Coverage of the testable code: 98.3%. Mutation testing (Stryker): 97.3% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 32. In game with large amounts: 40 custom sliders, a song of ten minutes.
+- Static analysis (SonarQube): no Medium or High issues.
+- TestLab tests (in game with DrakesTestLab): the full suite of 36 tests per run, run 3 times in a row on the release build, all green (the release requirement). New: the music that plays all the time, the fade and your own music file.
+- Visual tests: 0 (the mod has no icons or 3D views of its own); the tabs in the KY hub (F6) were checked by eye.
 
 ## 1.0.3
 
