@@ -18,7 +18,7 @@ namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 /// </summary>
 internal sealed class MobTour : MonoBehaviour
 {
-    private const float Number0p3 = 0.3f;
+    private const float AboveGround = 0.3f;
 
     private const float ClearRadius = 150f;
     private const float SpawnDistance = 5f;
@@ -323,7 +323,7 @@ internal sealed class MobTour : MonoBehaviour
     private static void StepBack(GameObject mob, Vector3 back, int phase)
     {
         Vector3 to = mob.transform.position + back * (phase == PhaseMid ? NearBack : FarBack);
-        to.y = ZoneSystem.instance.GetGroundHeight(to) + Number0p3;
+        to.y = ZoneSystem.instance.GetGroundHeight(to) + AboveGround;
         MovePlayer(to);
         if (RuleLog.IsOn())
         {

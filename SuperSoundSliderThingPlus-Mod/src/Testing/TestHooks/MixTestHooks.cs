@@ -19,9 +19,9 @@ namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 /// </summary>
 internal static class MixTestHooks
 {
-    private const int Number2 = 2;
+    private const int StereoChannels = 2;
     private const double Epsilon0p005 = 0.005;
-    private const int Number5 = 5;
+    private const int ShownDigits = 5;
 
     private const int BlockSize = 1024;
     private const int SampleRate = 44100;
@@ -109,7 +109,7 @@ internal static class MixTestHooks
     {
         _marked = Measure();
         ModLog.Info("SoundTestHooks: MIX mark " + _marked.ToString("F5", CultureInfo.InvariantCulture));
-        return Math.Round(_marked, Number5);
+        return Math.Round(_marked, ShownDigits);
     }
 
     /// <summary>
@@ -258,6 +258,6 @@ internal static class MixTestHooks
             sum += Left[i] * Left[i] + Right[i] * Right[i];
         }
 
-        return Math.Sqrt(sum / (Number2 * BlockSize));
+        return Math.Sqrt(sum / (StereoChannels * BlockSize));
     }
 }

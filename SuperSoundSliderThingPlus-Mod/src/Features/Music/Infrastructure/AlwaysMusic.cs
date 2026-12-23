@@ -18,8 +18,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// </summary>
 internal static class AlwaysMusic
 {
-    private const double Number2 = 2d;
-    private const double Number8 = 8d;
+    private const double LogSeconds = 2d;
 
     private static string _writtenFor = string.Empty;
     private static bool _listed;
@@ -38,7 +37,7 @@ internal static class AlwaysMusic
             bool active = MusicSettings.AlwaysWritten.Length > 0 && MusicSettings.On;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AlwaysMusic.Active", Number2, $"AlwaysMusic.Active: returns {active}");
+                ModLog.Every("AlwaysMusic.Active", LogSeconds, $"AlwaysMusic.Active: returns {active}");
             }
 
             return active;
@@ -63,7 +62,7 @@ internal static class AlwaysMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.Tick", Number2, $"AlwaysMusic.Tick(music={music}): returns {asked}");
+            ModLog.Every("AlwaysMusic.Tick", LogSeconds, $"AlwaysMusic.Tick(music={music}): returns {asked}");
         }
 
         return asked;
@@ -79,7 +78,7 @@ internal static class AlwaysMusic
             requested, MusicSettings.BossOver);
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.Holds", Number2,
+            ModLog.Every("AlwaysMusic.Holds", LogSeconds,
                 $"AlwaysMusic.Holds(requested={requested}): returns {holds} (always={Resolved})");
         }
 
@@ -102,7 +101,8 @@ internal static class AlwaysMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.HoldsEvent", Number2, $"AlwaysMusic.HoldsEvent(track={track}): returns {holds}");
+            ModLog.Every("AlwaysMusic.HoldsEvent", LogSeconds, $"AlwaysMusic.HoldsEvent(track={track}): returns " +
+                $"{holds}");
         }
 
         return holds;
@@ -117,7 +117,7 @@ internal static class AlwaysMusic
         bool owns = Resolved != null && MusicFields.LocationOf(music) == Resolved;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.Owns", Number2, $"AlwaysMusic.Owns(music={music}): returns {owns}");
+            ModLog.Every("AlwaysMusic.Owns", LogSeconds, $"AlwaysMusic.Owns(music={music}): returns {owns}");
         }
 
         return owns;
@@ -135,14 +135,15 @@ internal static class AlwaysMusic
 
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AlwaysMusic.Ask", Number8,
+                ModLog.Every("AlwaysMusic.Ask", LogSeconds,
                     $"AlwaysMusic: the game is asked to play '{name}' (picked: '{MusicSettings.AlwaysWritten}')");
             }
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.Ask:return", Number2, $"AlwaysMusic.Ask(music={music}): returns {ask} ({name})");
+            ModLog.Every("AlwaysMusic.Ask:return", LogSeconds, $"AlwaysMusic.Ask(music={music}): returns {ask} " +
+                $"({name})");
         }
 
         return ask;
@@ -165,7 +166,7 @@ internal static class AlwaysMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.LetGo", Number2, $"AlwaysMusic.LetGo(music={music}): track {Resolved}");
+            ModLog.Every("AlwaysMusic.LetGo", LogSeconds, $"AlwaysMusic.LetGo(music={music}): track {Resolved}");
         }
     }
 
@@ -194,7 +195,7 @@ internal static class AlwaysMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AlwaysMusic.NameFor", Number2, $"AlwaysMusic.NameFor(music={music}): returns {Resolved}");
+            ModLog.Every("AlwaysMusic.NameFor", LogSeconds, $"AlwaysMusic.NameFor(music={music}): returns {Resolved}");
         }
 
         return Resolved;

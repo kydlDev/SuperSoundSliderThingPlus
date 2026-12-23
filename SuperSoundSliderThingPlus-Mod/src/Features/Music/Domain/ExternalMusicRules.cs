@@ -13,7 +13,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 /// </summary>
 internal static class ExternalMusicRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     /// <summary>A bigger file is refused: the game would unpack all of it into memory.</summary>
     internal const long MaxBytes = 120L * 1024 * 1024;
@@ -33,7 +33,7 @@ internal static class ExternalMusicRules
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("ExternalMusicRules.IsSupported", Number2,
+            RuleLog.Every("ExternalMusicRules.IsSupported", LogSeconds,
                 $"ExternalMusicRules.IsSupported(path={path}): returns {supported}");
         }
 
@@ -57,7 +57,7 @@ internal static class ExternalMusicRules
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("ExternalMusicRules.ResolvePath", Number2,
+            RuleLog.Every("ExternalMusicRules.ResolvePath", LogSeconds,
                 $"ExternalMusicRules.ResolvePath(written={written}, musicFolder={musicFolder}): returns {resolved}");
         }
 
@@ -70,7 +70,7 @@ internal static class ExternalMusicRules
         bool path = !string.IsNullOrWhiteSpace(text) && text.IndexOfAny(Path.GetInvalidPathChars()) < 0;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("ExternalMusicRules.IsPath", Number2,
+            RuleLog.Every("ExternalMusicRules.IsPath", LogSeconds,
                 $"ExternalMusicRules.IsPath(text={text}): returns {path}");
         }
 

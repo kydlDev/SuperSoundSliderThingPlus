@@ -23,10 +23,10 @@ namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 /// </summary>
 internal static class PoiTestHooks
 {
-    private const float Number40 = 40f;
-    private const float Number20 = 20f;
-    private const float Number5 = 5f;
-    private const int Number2 = 2;
+    private const float VolumeRadius = 40f;
+    private const float FarVolumeDistance = 20f;
+    private const float NearVolumeDistance = 5f;
+    private const int TracksNeeded = 2;
 
     // tracks the game itself ends or replaces within seconds (intro / respawn are stopped by
     // MusicMan.UpdateCurrentMusic, menu and combat belong to other states)
@@ -76,13 +76,13 @@ internal static class PoiTestHooks
 
         ModSettings.PoiOverlap.Value = parsed;
         int found = PickTracks(music);
-        if (found < Number2)
+        if (found < TracksNeeded)
         {
             return "Failed: MusicMan has fewer than two usable tracks";
         }
 
-        Volumes.Add(Build("ssst_poiA", Tracks[0], player.transform.position + Vector3.right * Number5));
-        Volumes.Add(Build("ssst_poiB", Tracks[1], player.transform.position + Vector3.right * Number20));
+        Volumes.Add(Build("ssst_poiA", Tracks[0], player.transform.position + Vector3.right * NearVolumeDistance));
+        Volumes.Add(Build("ssst_poiB", Tracks[1], player.transform.position + Vector3.right * FarVolumeDistance));
         ModLog.Info("PoiTestHooks: set up A=" + Tracks[0] + " (5 m) and B=" + Tracks[1] + " (20 m), mode " + parsed);
         return "A=" + Tracks[0] + " B=" + Tracks[1] + " mode " + parsed;
     }
@@ -96,7 +96,7 @@ internal static class PoiTestHooks
         foreach (MusicMan.NamedMusic track in Music(music))
         {
             bool usable = track != null && track.m_enabled && track.m_clips != null && track.m_clips.Length > 0;
-            if (found < Number2 && usable && IsUsable(track.m_name) && Array.IndexOf(Tracks, track.m_name) < 0)
+            if (found < TracksNeeded && usable && IsUsable(track.m_name) && Array.IndexOf(Tracks, track.m_name) < 0)
             {
                 Tracks[found++] = track.m_name;
             }
@@ -273,7 +273,7 @@ internal static class PoiTestHooks
         go.transform.position = at;
         MusicVolume volume = go.AddComponent<MusicVolume>();
         volume.m_musicName = track;
-        volume.m_radius = Number40;
+        volume.m_radius = VolumeRadius;
         volume.m_musicChance = 1f;
         volume.m_musicCanRepeat = true;
         volume.m_maxPlaysPerActivation = 0;

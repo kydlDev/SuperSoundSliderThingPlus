@@ -21,12 +21,11 @@ namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 /// </summary>
 internal static class MobTestHooks
 {
-    private const float Number0p3 = 0.3f;
-    private const float Number31 = 31f;
-    private const int Number22 = 2;
-    private const int Number16 = 16;
+    private const float AboveGround = 0.3f;
+    private const float LowestDryGround = 31f;
+    private const int SearchSteps = 2;
+    private const int Directions = 16;
 
-    private const int Number2 = 2;
 
     private static readonly List<GameObject> Spawned = new();
 
@@ -62,9 +61,9 @@ internal static class MobTestHooks
         float baseAngle = flat.sqrMagnitude > 1f ? Mathf.Atan2(flat.z, flat.x) : 0f;
         Vector3 best = Vector3.zero;
         float bestSpread = float.MaxValue;
-        for (int i = 0; i < Number16; i++)
+        for (int i = 0; i < Directions; i++)
         {
-            float angle = baseAngle + i * Mathf.PI * 2f / Number16;
+            float angle = baseAngle + i * Mathf.PI * 2f / Directions;
             Vector3 at = start + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (float)metres;
             float spread = HeightSpread(at);
             if (spread < bestSpread)
@@ -90,9 +89,9 @@ internal static class MobTestHooks
     {
         float lo = float.MaxValue;
         float hi = float.MinValue;
-        for (int dx = -Number2; dx <= Number22; dx++)
+        for (int dx = -SearchSteps; dx <= SearchSteps; dx++)
         {
-            for (int dz = -Number22; dz <= Number2; dz++)
+            for (int dz = -SearchSteps; dz <= SearchSteps; dz++)
             {
                 float h = ZoneSystem.instance.GetGroundHeight(at + new Vector3(dx * 10f, 0f, dz * 10f));
                 lo = Mathf.Min(lo, h);
@@ -100,7 +99,7 @@ internal static class MobTestHooks
             }
         }
 
-        float spread = lo < Number31 ? float.MaxValue : hi - lo; // water (sea level is 30) never wins
+        float spread = lo < LowestDryGround ? float.MaxValue : hi - lo; // water (sea level is 30) never wins
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose($"MobTestHooks.HeightSpread(at={at}): returns {spread}");
@@ -113,7 +112,7 @@ internal static class MobTestHooks
     private static string Teleport(Player player, Vector3 spot, Vector3 start, float spread)
     {
         Vector3 best = spot;
-        best.y = ZoneSystem.instance.GetGroundHeight(best) + Number0p3;
+        best.y = ZoneSystem.instance.GetGroundHeight(best) + AboveGround;
         Rigidbody body = player.GetComponent<Rigidbody>();
         if (body != null)
         {

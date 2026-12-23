@@ -21,7 +21,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// </summary>
 internal static class MusicCrossfade
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
     private const float Silent = 0.001f;
 
     private static readonly List<Leaving> Leavers = new();
@@ -101,7 +101,7 @@ internal static class MusicCrossfade
         int fading = Leavers.Count;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MusicCrossfade.Tick", Number2, $"MusicCrossfade.Tick(dt={dt}): returns {fading}");
+            ModLog.Every("MusicCrossfade.Tick", LogSeconds, $"MusicCrossfade.Tick(dt={dt}): returns {fading}");
         }
 
         return fading;
@@ -162,7 +162,7 @@ internal static class MusicCrossfade
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MusicCrossfade.RestoreStarted", Number2,
+            ModLog.Every("MusicCrossfade.RestoreStarted", LogSeconds,
                 $"MusicCrossfade.RestoreStarted(music={music}): returns {Restore.Count} waiting");
         }
     }
@@ -234,7 +234,7 @@ internal static class MusicCrossfade
 
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MusicCrossfade.Leaving.Advance", Number2,
+                RuleLog.Every("MusicCrossfade.Leaving.Advance", LogSeconds,
                     $"MusicCrossfade.Leaving.Advance(dt={dt}): returns {done} (progress={progress})");
             }
 

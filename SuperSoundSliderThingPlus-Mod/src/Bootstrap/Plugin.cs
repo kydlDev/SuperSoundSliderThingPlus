@@ -28,7 +28,7 @@ namespace SuperSoundSliderThingPlus.Bootstrap;
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public class Plugin : BaseUnityPlugin
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).
@@ -83,7 +83,7 @@ public class Plugin : BaseUnityPlugin
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Plugin.Update", Number2,
+            ModLog.Every("Plugin.Update", LogSeconds,
                 $"Plugin.Update: tick - cfgWatcher={ConfigWatch.Running}, installer={_installer != null}");
         }
 

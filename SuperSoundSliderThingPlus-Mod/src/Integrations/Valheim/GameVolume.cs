@@ -15,7 +15,7 @@ namespace SuperSoundSliderThingPlus.Integrations.Valheim;
 /// </summary>
 internal static class GameVolume
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
     private const float Epsilon0p001 = 0.001f;
 
     internal const string MasterKey = "MasterVolume";
@@ -72,7 +72,7 @@ internal static class GameVolume
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("GameVolume.Apply", Number2, $"GameVolume.Apply(modOwnsSfx={modOwnsSfx})");
+            ModLog.Every("GameVolume.Apply", LogSeconds, $"GameVolume.Apply(modOwnsSfx={modOwnsSfx})");
         }
 
         float master = Master();
@@ -88,7 +88,7 @@ internal static class GameVolume
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("GameVolume.Reassert", Number2,
+            ModLog.Every("GameVolume.Reassert", LogSeconds,
                 $"GameVolume.Reassert: game sfx volume={AudioMan.GetSFXVolume():0.###}, master={Master():0.###}");
         }
 
@@ -96,7 +96,7 @@ internal static class GameVolume
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("GameVolume.Reassert:49", Number2,
+                ModLog.Every("GameVolume.Reassert:49", LogSeconds,
                     $"GameVolume.Reassert: returns false (line 49) - sfx volume {AudioMan.GetSFXVolume():0.###} " +
                     $"already equals master {Master():0.###}");
             }
@@ -108,7 +108,7 @@ internal static class GameVolume
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("GameVolume.Reassert:51", Number2,
+                ModLog.Every("GameVolume.Reassert:51", LogSeconds,
                     $"GameVolume.Reassert: returns true (line 51) - set again to master {Master():0.###}");
             }
 
@@ -121,7 +121,7 @@ internal static class GameVolume
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("GameVolume.Save", Number2,
+            ModLog.Every("GameVolume.Save", LogSeconds,
                 $"GameVolume.Save: writing the preferences, sfx volume={AudioMan.GetSFXVolume():0.###}");
         }
 
@@ -129,7 +129,7 @@ internal static class GameVolume
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("GameVolume.Save:59", Number2,
+                ModLog.Every("GameVolume.Save:59", LogSeconds,
                     $"GameVolume.Save: returns true (line 59) - preferences written, sfx volume " +
                     $"{AudioMan.GetSFXVolume():0.###}");
             }

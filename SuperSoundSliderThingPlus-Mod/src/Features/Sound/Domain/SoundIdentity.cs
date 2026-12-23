@@ -14,7 +14,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal static class SoundIdentity
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static readonly string[] GenericNames =
         { "sfx", "randomambientbase", "audio", "sound", "audiosource", "gameobject" };
@@ -31,7 +31,7 @@ internal static class SoundIdentity
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundIdentity.IsGeneric:26", Number2,
+                RuleLog.Every("SoundIdentity.IsGeneric:26", LogSeconds,
                     $"SoundIdentity.IsGeneric: returns {generic} (line 26) - inputs (normalisedName={normalisedName})");
             }
 
@@ -57,7 +57,7 @@ internal static class SoundIdentity
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundIdentity.Make:36", Number2,
+                RuleLog.Every("SoundIdentity.Make:36", LogSeconds,
                     $"SoundIdentity.Make: returns {name} (line 36) - inputs (objectName={objectName})");
             }
 
@@ -80,7 +80,7 @@ internal static class SoundIdentity
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundIdentity.Make:43", Number2,
+                RuleLog.Every("SoundIdentity.Make:43", LogSeconds,
                     $"SoundIdentity.Make: returns {result} (line 43) - inputs (objectName={objectName}, " +
                     $"rootName={rootName}, clipName={clipName})");
             }

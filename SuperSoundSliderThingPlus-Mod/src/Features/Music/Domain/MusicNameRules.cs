@@ -13,7 +13,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 /// </summary>
 internal static class MusicNameRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     /// <summary>
     ///     The tracks the player can pick for "plays all the time", with the name the settings page shows (this is the
@@ -52,7 +52,8 @@ internal static class MusicNameRules
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicNameRules.Labels", Number2, $"MusicNameRules.Labels: returns {labels.Length} name(s)");
+            RuleLog.Every("MusicNameRules.Labels", LogSeconds, $"MusicNameRules.Labels: returns {labels.Length} " +
+                $"name(s)");
         }
 
         return labels;
@@ -76,7 +77,7 @@ internal static class MusicNameRules
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicNameRules.TrackFor", Number2,
+            RuleLog.Every("MusicNameRules.TrackFor", LogSeconds,
                 $"MusicNameRules.TrackFor(label={label}): returns {track}");
         }
 
@@ -103,7 +104,8 @@ internal static class MusicNameRules
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicNameRules.InGame", Number2, $"MusicNameRules.InGame(track={track}): returns {found}");
+            RuleLog.Every("MusicNameRules.InGame", LogSeconds, $"MusicNameRules.InGame(track={track}): returns " +
+                $"{found}");
         }
 
         return found;

@@ -27,8 +27,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 /// </summary>
 internal sealed class SoundFeature : IFeature
 {
-    private const double Number2 = 2d;
-    private const float Number30 = 30f;
+    private const double LogSeconds = 2d;
 
     internal const string FeatureId = "sound";
 
@@ -116,7 +115,7 @@ internal sealed class SoundFeature : IFeature
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundFeature.Pull", Number2,
+            ModLog.Every("SoundFeature.Pull", LogSeconds,
                 $"SoundFeature.Pull: running={Running}, game sfx volume={GameVolume.Sfx():0.###}");
         }
 
@@ -124,7 +123,7 @@ internal sealed class SoundFeature : IFeature
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundFeature.Pull:82", Number2,
+                ModLog.Every("SoundFeature.Pull:82", LogSeconds,
                     $"SoundFeature.Pull: returns false (line 82) - when !_running || !ModSettings.MenuSoundsOn: " +
                     $"_running={Running}, ModSettings.MenuSoundsOn={ModSettings.MenuSoundsOn}");
             }
@@ -142,7 +141,7 @@ internal sealed class SoundFeature : IFeature
             bool pull = ok;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundFeature.Pull:85", Number2, $"SoundFeature.Pull: returns {pull} (line 85)");
+                ModLog.Every("SoundFeature.Pull:85", LogSeconds, $"SoundFeature.Pull: returns {pull} (line 85)");
             }
 
             return pull;
@@ -156,7 +155,7 @@ internal sealed class SoundFeature : IFeature
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundFeature.PullOne:91", Number2,
+                ModLog.Every("SoundFeature.PullOne:91", LogSeconds,
                     $"SoundFeature.PullOne: returns false (line 91) - inputs (slider={slider})");
             }
 
@@ -167,7 +166,7 @@ internal sealed class SoundFeature : IFeature
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundFeature.PullOne:92", Number2,
+                ModLog.Every("SoundFeature.PullOne:92", LogSeconds,
                     $"SoundFeature.PullOne: returns true (line 92) - inputs (slider={slider})");
             }
 
@@ -198,7 +197,7 @@ internal sealed class SoundFeature : IFeature
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundFeature.Tick:106", Number2,
+                ModLog.Every("SoundFeature.Tick:106", LogSeconds,
                     $"SoundFeature.Tick: returns (line 106) - when !_running || Time.unscaledTime < _nextTick: " +
                     $"_running={Running}, Time.unscaledTime={Time.unscaledTime}, _nextTick={_nextTick}");
             }
@@ -224,7 +223,7 @@ internal sealed class SoundFeature : IFeature
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("sound.tick", Number30, "SoundFeature: master mute " +
+            ModLog.Every("sound.tick", LogSeconds, "SoundFeature: master mute " +
                                                  SoundLevels.MuteOf(SoundSlider.Master)
                                                      .ToString("0.#", CultureInfo.InvariantCulture) + ", game volume " +
                                                  GameVolume.Master().ToString("F2", CultureInfo.InvariantCulture)
@@ -309,7 +308,7 @@ internal sealed class SoundFeature : IFeature
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundFeature.KeyOf", Number2, $"SoundFeature.KeyOf(slider={slider})");
+            ModLog.Every("SoundFeature.KeyOf", LogSeconds, $"SoundFeature.KeyOf(slider={slider})");
         }
 
         switch (slider)
@@ -319,7 +318,8 @@ internal sealed class SoundFeature : IFeature
                 const string keyOf = GameVolume.MusicKey;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SoundFeature.KeyOf:142", Number2, $"SoundFeature.KeyOf: returns {keyOf} (line 142)");
+                    ModLog.Every("SoundFeature.KeyOf:142", LogSeconds, $"SoundFeature.KeyOf: returns {keyOf} (line " +
+                        $"142)");
                 }
 
                 return keyOf;
@@ -329,7 +329,7 @@ internal sealed class SoundFeature : IFeature
                 const string keyOfResult = GameVolume.SfxKey;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SoundFeature.KeyOf:143", Number2,
+                    ModLog.Every("SoundFeature.KeyOf:143", LogSeconds,
                         $"SoundFeature.KeyOf: returns {keyOfResult} (line 143)");
                 }
 
@@ -340,7 +340,7 @@ internal sealed class SoundFeature : IFeature
                 const string keyOfValue = GameVolume.MasterKey;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SoundFeature.KeyOf:144", Number2,
+                    ModLog.Every("SoundFeature.KeyOf:144", LogSeconds,
                         $"SoundFeature.KeyOf: returns {keyOfValue} (line 144)");
                 }
 
@@ -357,7 +357,7 @@ internal sealed class SoundFeature : IFeature
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundFeature.ApplyFirstRunDefaults:151", Number2,
+                ModLog.Every("SoundFeature.ApplyFirstRunDefaults:151", LogSeconds,
                     $"SoundFeature.ApplyFirstRunDefaults: returns (line 151) - when " +
                     $"ModSettings.DefaultsApplied.Value: " +
                     $"ModSettings.DefaultsApplied.Value={ModSettings.DefaultsApplied.Value}");

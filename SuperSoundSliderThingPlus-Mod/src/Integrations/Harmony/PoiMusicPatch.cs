@@ -19,7 +19,7 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch]
 internal static class PoiMusicPatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     // This patch must stay FIRST in the class. LocationMusic is a one-line setter: when the patched PlayMusic / Update
     // below are compiled before it is patched, Mono copies the setter into them and this prefix is never called (found
@@ -51,7 +51,7 @@ internal static class PoiMusicPatch
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("PoiMusicPatch.ProximityVolume", Number2,
+            ModLog.Every("PoiMusicPatch.ProximityVolume", LogSeconds,
                 $"PoiMusicPatch.ProximityVolume: returns {__result}");
         }
     }
@@ -86,7 +86,7 @@ internal static class PoiMusicPatch
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PoiMusicPatch.UpdateStarts", Number2, $"PoiMusicPatch.UpdateStarts(__instance" +
+            RuleLog.Every("PoiMusicPatch.UpdateStarts", LogSeconds, $"PoiMusicPatch.UpdateStarts(__instance" +
                 $"={__instance})");
         }
 
@@ -100,7 +100,7 @@ internal static class PoiMusicPatch
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PoiMusicPatch.UpdateEnds", Number2, $"PoiMusicPatch.UpdateEnds(__state={__state})");
+            RuleLog.Every("PoiMusicPatch.UpdateEnds", LogSeconds, $"PoiMusicPatch.UpdateEnds(__state={__state})");
         }
 
         PoiMusic.Caller = __state;

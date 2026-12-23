@@ -16,7 +16,7 @@ namespace SuperSoundSliderThingPlus.Configuration;
 /// </summary>
 internal static class MusicSettings
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static ConfigEntry<bool> _enable;
     private static ConfigEntry<string> _always;
@@ -34,7 +34,7 @@ internal static class MusicSettings
             bool on = ModSettings.On && (_enable == null || _enable.Value);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MusicSettings.On", Number2, $"MusicSettings.On: returns {on}");
+                ModLog.Every("MusicSettings.On", LogSeconds, $"MusicSettings.On: returns {on}");
             }
 
             return on;

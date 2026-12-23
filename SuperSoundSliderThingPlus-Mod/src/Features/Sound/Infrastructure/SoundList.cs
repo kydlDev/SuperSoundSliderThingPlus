@@ -19,7 +19,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 /// </summary>
 internal static class SoundList
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     internal const string FileName = "sounds-heard.txt",
         KindSound = "sound",
@@ -53,7 +53,7 @@ internal static class SoundList
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundList.LineOf:32", Number2,
+                ModLog.Every("SoundList.LineOf:32", LogSeconds,
                     $"SoundList.LineOf: returns {line} (line 32) - inputs (kind={kind}, name={name})");
             }
 
@@ -71,7 +71,7 @@ internal static class SoundList
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundList.Add:36", Number2,
+                ModLog.Every("SoundList.Add:36", LogSeconds,
                     $"SoundList.Add: returns false (line 36) - inputs (kind={kind}, name={name})");
             }
 
@@ -88,7 +88,7 @@ internal static class SoundList
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundList.Add:39", Number2,
+                ModLog.Every("SoundList.Add:39", LogSeconds,
                     $"SoundList.Add: returns false (line 39) - inputs (kind={kind}, name={name})");
             }
 
@@ -100,7 +100,7 @@ internal static class SoundList
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundList.Add:42", Number2,
+                ModLog.Every("SoundList.Add:42", LogSeconds,
                     $"SoundList.Add: returns true (line 42) - inputs (kind={kind}, name={name})");
             }
 
@@ -195,7 +195,7 @@ internal static class SoundList
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundList.Path", Number2, $"SoundList.Path(): cached={_path != null}");
+            ModLog.Every("SoundList.Path", LogSeconds, $"SoundList.Path(): cached={_path != null}");
         }
 
         if (_path == null)
@@ -207,7 +207,7 @@ internal static class SoundList
             string pathResult = _path;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundList.Path:65", Number2, $"SoundList.Path: returns {pathResult} (line 65)");
+                ModLog.Every("SoundList.Path:65", LogSeconds, $"SoundList.Path: returns {pathResult} (line 65)");
             }
 
             return pathResult;
@@ -255,14 +255,14 @@ internal static class SoundList
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundList.Append", Number2, $"SoundList.Append(line={line})");
+            ModLog.Every("SoundList.Append", LogSeconds, $"SoundList.Append(line={line})");
         }
 
         if (_fileFailed)
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundList.Append:92", Number2,
+                ModLog.Every("SoundList.Append:92", LogSeconds,
                     $"SoundList.Append: returns (line 92) - inputs (line={line})");
             }
 

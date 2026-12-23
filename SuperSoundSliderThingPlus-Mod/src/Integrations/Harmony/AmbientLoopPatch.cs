@@ -17,14 +17,14 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch(typeof(AudioMan), "UpdateAmbientLoop")]
 internal static class AmbientLoopPatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     [HarmonyPostfix]
     private static void Postfix(AudioSource ___m_ambientLoopSource, float ___m_ambientVol)
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AmbientLoopPatch.Postfix", Number2,
+            ModLog.Every("AmbientLoopPatch.Postfix", LogSeconds,
                 $"AmbientLoopPatch.Postfix(___m_ambientLoopSource={___m_ambientLoopSource}, " +
                 $"___m_ambientVol={___m_ambientVol})");
         }
@@ -33,7 +33,7 @@ internal static class AmbientLoopPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AmbientLoopPatch.Postfix:21", Number2,
+                ModLog.Every("AmbientLoopPatch.Postfix:21", LogSeconds,
                     $"AmbientLoopPatch.Postfix: returns (line 21) - inputs " +
                     $"(___m_ambientLoopSource={___m_ambientLoopSource}, ___m_ambientVol={___m_ambientVol})");
             }
@@ -51,7 +51,7 @@ internal static class AmbientLoopPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AmbientLoopPatch.Postfix:23", Number2,
+                ModLog.Every("AmbientLoopPatch.Postfix:23", LogSeconds,
                     $"AmbientLoopPatch.Postfix: returns (line 23) - inputs " +
                     $"(___m_ambientLoopSource={___m_ambientLoopSource}, ___m_ambientVol={___m_ambientVol})");
             }

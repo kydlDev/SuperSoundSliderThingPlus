@@ -9,6 +9,7 @@ namespace SuperSoundSliderThingPlus.Benchmarks;
 ///     <see cref="LoudnessRules.Gain" /> are measured per call; the classifier runs once per new sound, with the name
 ///     lengths the game really has (scale axis = sound name). Inputs come from fields set up from [Params].
 /// </summary>
+// Runs: loaded object
 [MemoryDiagnoser]
 public class SoundRulesBenchmarks
 {

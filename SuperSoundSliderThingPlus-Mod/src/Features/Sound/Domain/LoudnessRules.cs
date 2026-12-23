@@ -14,7 +14,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal static class LoudnessRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     internal const string NotMeasurable = "no usable measurement",
         BadLimits = "gain limits are not valid",
@@ -37,7 +37,7 @@ internal static class LoudnessRules
             : RmsOf(samples, count);
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("LoudnessRules.Rms", Number2,
+            RuleLog.Every("LoudnessRules.Rms", LogSeconds,
                 $"LoudnessRules.Rms(samples={samples}, count={count}): returns {rms} (unusable={unusable})");
         }
 
@@ -60,7 +60,7 @@ internal static class LoudnessRules
             : OperationResponse<float>.Rejected(NotMeasurable);
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("LoudnessRules.RmsOf", Number2,
+            RuleLog.Every("LoudnessRules.RmsOf", LogSeconds,
                 $"LoudnessRules.RmsOf(count={count}): returns {measured} (rms={rms})");
         }
 
@@ -90,7 +90,7 @@ internal static class LoudnessRules
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("LoudnessRules.Gain", Number2,
+            RuleLog.Every("LoudnessRules.Gain", LogSeconds,
                 $"LoudnessRules.Gain(measuredRms={measuredRms}, targetRms={targetRms}, minGain={minGain}, " +
                 $"maxGain={maxGain}): returns {gainResult}");
         }
@@ -120,7 +120,7 @@ internal static class LoudnessRules
             OperationResponse<float>.Success(limited, FloatCompare.Same(limited, gain) ? Exact : Limited);
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("LoudnessRules.Limit", Number2,
+            RuleLog.Every("LoudnessRules.Limit", LogSeconds,
                 $"LoudnessRules.Limit(gain={gain}, min={minGain}, max={maxGain}): returns {limit}");
         }
 

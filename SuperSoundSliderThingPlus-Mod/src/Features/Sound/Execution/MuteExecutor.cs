@@ -13,7 +13,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Execution;
 /// </summary>
 internal sealed class MuteExecutor
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     internal const string NotOwner = "not the owner";
     internal const string Applied = "applied";
@@ -49,7 +49,7 @@ internal sealed class MuteExecutor
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MuteExecutor.Apply", Number2, $"MuteExecutor.Apply(slider={slider}, level={level})");
+            RuleLog.Every("MuteExecutor.Apply", LogSeconds, $"MuteExecutor.Apply(slider={slider}, level={level})");
         }
 
         if (!_owner.IsOwner)
@@ -57,7 +57,7 @@ internal sealed class MuteExecutor
             var rejected = OperationResponse<float>.Rejected(NotOwner);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MuteExecutor.Apply:31", Number2, $"MuteExecutor.Apply: returns {rejected} (line 31)");
+                RuleLog.Every("MuteExecutor.Apply:31", LogSeconds, $"MuteExecutor.Apply: returns {rejected} (line 31)");
             }
 
             return rejected;
@@ -68,7 +68,8 @@ internal sealed class MuteExecutor
             var applyResult = OperationResponse<float>.Success(level, Applied);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MuteExecutor.Apply:33", Number2, $"MuteExecutor.Apply: returns {applyResult} (line 33)");
+                RuleLog.Every("MuteExecutor.Apply:33", LogSeconds, $"MuteExecutor.Apply: returns {applyResult} (line " +
+                    $"33)");
             }
 
             return applyResult;

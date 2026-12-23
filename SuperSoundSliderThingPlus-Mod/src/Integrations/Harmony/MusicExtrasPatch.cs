@@ -18,7 +18,7 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch]
 internal static class MusicExtrasPatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     /// <summary>Raids and boss fights come before every other music: held back for the always-play track.</summary>
     [HarmonyPatch(typeof(MusicMan), "HandleEventMusic")]
@@ -33,7 +33,7 @@ internal static class MusicExtrasPatch
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MusicExtrasPatch.EventMusic", Number2, $"MusicExtrasPatch.EventMusic: returns {!held}");
+            ModLog.Every("MusicExtrasPatch.EventMusic", LogSeconds, $"MusicExtrasPatch.EventMusic: returns {!held}");
         }
 
         return !held;
@@ -46,7 +46,8 @@ internal static class MusicExtrasPatch
         bool asked = AlwaysMusic.Tick(__instance);
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MusicExtrasPatch.DecidedMusic", Number2, $"MusicExtrasPatch.DecidedMusic: returns {asked}");
+            ModLog.Every("MusicExtrasPatch.DecidedMusic", LogSeconds, $"MusicExtrasPatch.DecidedMusic: returns " +
+                $"{asked}");
         }
     }
 
@@ -82,7 +83,7 @@ internal static class MusicExtrasPatch
         bool playing = ExternalMusic.Tick(__instance);
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MusicExtrasPatch.UpdatedMusic", Number2,
+            ModLog.Every("MusicExtrasPatch.UpdatedMusic", LogSeconds,
                 $"MusicExtrasPatch.UpdatedMusic: returns fading={fading}, external={playing}");
         }
     }

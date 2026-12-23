@@ -13,7 +13,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 /// </summary>
 internal static class MusicFadeRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
     private const float Three = 3f;
     private const float TwoF = 2f;
 
@@ -32,7 +32,7 @@ internal static class MusicFadeRules
         int clamped = Math.Max(MinSeconds, Math.Min(MaxSeconds, seconds));
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicFadeRules.ClampSeconds", Number2,
+            RuleLog.Every("MusicFadeRules.ClampSeconds", LogSeconds,
                 $"MusicFadeRules.ClampSeconds(seconds={seconds}): returns {clamped}");
         }
 
@@ -48,7 +48,7 @@ internal static class MusicFadeRules
         float progress = seconds <= 0f ? 1f : Math.Max(0f, Math.Min(1f, elapsed / seconds));
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicFadeRules.Progress", Number2,
+            RuleLog.Every("MusicFadeRules.Progress", LogSeconds,
                 $"MusicFadeRules.Progress(elapsed={elapsed}, seconds={seconds}): returns {progress}");
         }
 
@@ -66,7 +66,7 @@ internal static class MusicFadeRules
         float factor = 1f - p * p * (Three - TwoF * p);
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicFadeRules.LeavingFactor", Number2,
+            RuleLog.Every("MusicFadeRules.LeavingFactor", LogSeconds,
                 $"MusicFadeRules.LeavingFactor(progress={progress}): returns {factor}");
         }
 
@@ -84,7 +84,7 @@ internal static class MusicFadeRules
         bool crossfade = seconds > MinSeconds && somethingPlaying && differs;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicFadeRules.ShouldCrossfade", Number2,
+            RuleLog.Every("MusicFadeRules.ShouldCrossfade", LogSeconds,
                 $"MusicFadeRules.ShouldCrossfade(seconds={seconds}, playing={somethingPlaying}, " +
                 $"current={currentName}, new={newName}): returns {crossfade}");
         }

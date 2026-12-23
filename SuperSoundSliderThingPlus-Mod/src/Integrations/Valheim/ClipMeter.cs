@@ -19,8 +19,8 @@ namespace SuperSoundSliderThingPlus.Integrations.Valheim;
 /// </summary>
 internal static class ClipMeter
 {
-    private const double Number2 = 2d;
-    private const float Number0p01 = 0.01f;
+    private const double LogSeconds = 2d;
+    private const float Inaudible = 0.01f;
 
     internal const float Unknown = -1f;
     internal const int MaxClips = 4000;
@@ -38,7 +38,7 @@ internal static class ClipMeter
     internal static bool Observe(AudioSource source, float playedVolume)
     {
         bool added = false;
-        bool unplayable = source == null || source.clip == null || !source.isPlaying || playedVolume < Number0p01;
+        bool unplayable = source == null || source.clip == null || !source.isPlaying || playedVolume < Inaudible;
         LoudnessEstimate estimate = unplayable ? null : EstimateFor(source.clip, true);
         if (estimate != null && estimate.WantsMore)
         {
@@ -47,7 +47,7 @@ internal static class ClipMeter
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ClipMeter.Observe", Number2,
+            ModLog.Every("ClipMeter.Observe", LogSeconds,
                 $"ClipMeter.Observe(source={source}, playedVolume={playedVolume}): returns {added}");
         }
 
@@ -71,7 +71,7 @@ internal static class ClipMeter
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ClipMeter.AddBlock", Number2,
+            ModLog.Every("ClipMeter.AddBlock", LogSeconds,
                 $"ClipMeter.AddBlock(clip={source.clip.name}, playedVolume={playedVolume}): returns {added}");
         }
 
@@ -83,7 +83,7 @@ internal static class ClipMeter
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ClipMeter.RmsOf", Number2, $"ClipMeter.RmsOf(clip={clip})");
+            ModLog.Every("ClipMeter.RmsOf", LogSeconds, $"ClipMeter.RmsOf(clip={clip})");
         }
 
         LoudnessEstimate estimate = clip == null ? null : EstimateFor(clip, false);
@@ -91,7 +91,7 @@ internal static class ClipMeter
             float rmsOf = estimate != null && estimate.IsReady ? estimate.Rms : Unknown;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ClipMeter.RmsOf:45", Number2, $"ClipMeter.RmsOf: returns {rmsOf} (line 45)");
+                ModLog.Every("ClipMeter.RmsOf:45", LogSeconds, $"ClipMeter.RmsOf: returns {rmsOf} (line 45)");
             }
 
             return rmsOf;
@@ -122,7 +122,7 @@ internal static class ClipMeter
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ClipMeter.EstimateFor", Number2, $"ClipMeter.EstimateFor(clip={clip}, create={create})");
+            ModLog.Every("ClipMeter.EstimateFor", LogSeconds, $"ClipMeter.EstimateFor(clip={clip}, create={create})");
         }
 
         int id = clip.GetInstanceID();
@@ -132,7 +132,7 @@ internal static class ClipMeter
             LoudnessEstimate estimateFor = estimate;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ClipMeter.EstimateFor:61", Number2,
+                ModLog.Every("ClipMeter.EstimateFor:61", LogSeconds,
                     $"ClipMeter.EstimateFor: returns {estimateFor} (line 61)");
             }
 
@@ -143,7 +143,7 @@ internal static class ClipMeter
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ClipMeter.EstimateFor:62", Number2,
+                ModLog.Every("ClipMeter.EstimateFor:62", LogSeconds,
                     $"ClipMeter.EstimateFor: returns null (line 62) - inputs (clip={clip}, create={create})");
             }
 
@@ -156,7 +156,7 @@ internal static class ClipMeter
             LoudnessEstimate estimateForResult = estimate;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ClipMeter.EstimateFor:65", Number2,
+                ModLog.Every("ClipMeter.EstimateFor:65", LogSeconds,
                     $"ClipMeter.EstimateFor: returns {estimateForResult} (line 65)");
             }
 

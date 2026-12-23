@@ -12,7 +12,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 /// </summary>
 internal static class MusicOverlapRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     /// <summary>The distance used when there is no other POI to compare with.</summary>
     internal const float NoOther = float.PositiveInfinity;
@@ -28,7 +28,7 @@ internal static class MusicOverlapRules
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicOverlapRules.Allow", Number2,
+            RuleLog.Every("MusicOverlapRules.Allow", LogSeconds,
                 $"MusicOverlapRules.Allow(mode={mode}, boss={bossMusicActive}, otherPlaying={otherPoiPlaying}, " +
                 $"own={ownDistance}m, nearestOther={nearestOtherDistance}m)");
         }
@@ -98,7 +98,7 @@ internal static class MusicOverlapRules
         bool may = IsBossTrack(trackName) ? bossOver : eventOver;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicOverlapRules.MayPlayOverAlways", Number2,
+            RuleLog.Every("MusicOverlapRules.MayPlayOverAlways", LogSeconds,
                 $"MusicOverlapRules.MayPlayOverAlways(trackName={trackName}): returns {may}");
         }
 
@@ -117,7 +117,7 @@ internal static class MusicOverlapRules
             : requested != always && !(bossOver && IsBossTrack(requested));
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MusicOverlapRules.HoldsLocation", Number2,
+            RuleLog.Every("MusicOverlapRules.HoldsLocation", LogSeconds,
                 $"MusicOverlapRules.HoldsLocation(always={always}, location={location}, requested={requested}): " +
                 $"returns {holds}");
         }

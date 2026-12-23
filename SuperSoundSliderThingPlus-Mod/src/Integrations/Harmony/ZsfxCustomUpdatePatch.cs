@@ -22,7 +22,7 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch(typeof(ZSFX), nameof(ZSFX.CustomUpdate))]
 internal static class ZsfxCustomUpdatePatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static readonly ConditionalWeakTable<ZSFX, SoundEntry> Entries = new();
     private static readonly ConditionalWeakTable<ZSFX, SoundEntry>.CreateValueCallback Classify = ClassifyNew;
@@ -32,7 +32,7 @@ internal static class ZsfxCustomUpdatePatch
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundEntry.Postfix", Number2,
+            ModLog.Every("SoundEntry.Postfix", LogSeconds,
                 $"SoundEntry.Postfix(__instance={__instance}, ___m_audioSource={___m_audioSource}, " +
                 $"__runOriginal={__runOriginal})");
         }
@@ -41,7 +41,7 @@ internal static class ZsfxCustomUpdatePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundEntry.Postfix:39", Number2,
+                ModLog.Every("SoundEntry.Postfix:39", LogSeconds,
                     $"SoundEntry.Postfix: returns (line 39) - inputs (__instance={__instance}, " +
                     $"___m_audioSource={___m_audioSource})");
             }
@@ -90,7 +90,7 @@ internal static class ZsfxCustomUpdatePatch
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundEntry.Rename", Number2,
+            ModLog.Every("SoundEntry.Rename", LogSeconds,
                 $"SoundEntry.Rename(object={entry.ObjectName}, clip={(current != null ? "set" : "none")}, known " +
                 $"clip={entry.ClipName})");
         }
@@ -99,7 +99,7 @@ internal static class ZsfxCustomUpdatePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundEntry.Rename:64", Number2,
+                ModLog.Every("SoundEntry.Rename:64", LogSeconds,
                     $"SoundEntry.Rename: returns (line 64) - unchanged, name={entry.Name}");
             }
 
@@ -124,7 +124,7 @@ internal static class ZsfxCustomUpdatePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundEntry.CustomFactorOf:62", Number2,
+                ModLog.Every("SoundEntry.CustomFactorOf:62", LogSeconds,
                     $"SoundEntry.CustomFactorOf: returns 1f (line 62) - inputs (entry={entry})");
             }
 
@@ -147,7 +147,7 @@ internal static class ZsfxCustomUpdatePatch
             float customFactorOf = entry.CustomFactor;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundEntry.CustomFactorOf:71", Number2,
+                ModLog.Every("SoundEntry.CustomFactorOf:71", LogSeconds,
                     $"SoundEntry.CustomFactorOf: returns {customFactorOf} (line 71)");
             }
 
@@ -213,7 +213,7 @@ internal static class ZsfxCustomUpdatePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundEntry.ClassifyNew:109", Number2,
+                ModLog.Every("SoundEntry.ClassifyNew:109", LogSeconds,
                     $"SoundEntry.ClassifyNew: returns entry (line 109) - name={made.Name}, category={category}");
             }
 

@@ -21,9 +21,8 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// </summary>
 internal static class PoiMusic
 {
-    private const float Number100 = 100f;
-    private const double Number5 = 5d;
-    private const double Number2 = 2d;
+    private const float LongAgo = 100f;
+    private const double LogSeconds = 5d;
 
     private const float GraceSeconds = 2f; // from "the POI's track was allowed" to the game's next frame that queues it
     private static readonly List<MusicVolume> Volumes = new();
@@ -202,7 +201,7 @@ internal static class PoiMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("PoiMusic.Active", Number2,
+            ModLog.Every("PoiMusic.Active", LogSeconds,
                 $"PoiMusic.OtherPoiTrackActive: returns {active} - last POI track '{_poiTrack}', asking for " +
                 $"'{name}', allowed {Time.unscaledTime - _poiTrackAt:0.0}s ago");
         }
@@ -293,7 +292,7 @@ internal static class PoiMusic
         }
         else if (RuleLog.IsOn())
         {
-            ModLog.Every("PoiMusic.Allow." + name, Number5, "PoiMusic: " + outcome + " (again) - " + inputs);
+            ModLog.Every("PoiMusic.Allow." + name, LogSeconds, "PoiMusic: " + outcome + " (again) - " + inputs);
         }
         else
         {
@@ -331,7 +330,7 @@ internal static class PoiMusic
         }
 
         _poiTrack = string.Empty;
-        _poiTrackAt = -Number100;
+        _poiTrackAt = -LongAgo;
         {
             bool cleared = _poiTrack.Length == 0;
             if (RuleLog.IsOn())
@@ -355,7 +354,7 @@ internal static class PoiMusic
         Caller = null;
         _lastOutcome = string.Empty;
         _poiTrack = string.Empty;
-        _poiTrackAt = -Number100;
+        _poiTrackAt = -LongAgo;
         {
             bool reset = Volumes.Count == 0;
             if (RuleLog.IsOn())

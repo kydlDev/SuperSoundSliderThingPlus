@@ -13,7 +13,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal static class SoundMixRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     internal const float MinMute = 0f;
     internal const float MaxMute = 100f;
@@ -30,7 +30,7 @@ internal static class SoundMixRules
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("SoundMixRules.Factor", Number2,
+            RuleLog.Every("SoundMixRules.Factor", LogSeconds,
                 $"SoundMixRules.Factor(masterMute={masterMute}, categoryMute={categoryMute})");
         }
 
@@ -39,7 +39,7 @@ internal static class SoundMixRules
             var rejected = OperationResponse<float>.Rejected(NotANumber);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundMixRules.Factor:20", Number2,
+                RuleLog.Every("SoundMixRules.Factor:20", LogSeconds,
                     $"SoundMixRules.Factor: returns {rejected} (line 20)");
             }
 
@@ -54,7 +54,7 @@ internal static class SoundMixRules
             var factorResult = OperationResponse<float>.Success(factor, clamped ? Clamped : InRange);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundMixRules.Factor:25", Number2,
+                RuleLog.Every("SoundMixRules.Factor:25", LogSeconds,
                     $"SoundMixRules.Factor: returns {factorResult} (line 25)");
             }
 

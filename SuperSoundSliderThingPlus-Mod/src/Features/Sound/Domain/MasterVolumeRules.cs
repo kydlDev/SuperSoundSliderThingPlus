@@ -13,7 +13,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal static class MasterVolumeRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     internal const float SameWithin = 0.05f;
     internal const string NotANumber = "not a number";
@@ -28,7 +28,7 @@ internal static class MasterVolumeRules
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MasterVolumeRules.MuteFromVolume", Number2,
+            RuleLog.Every("MasterVolumeRules.MuteFromVolume", LogSeconds,
                 $"MasterVolumeRules.MuteFromVolume(volume={volume})");
         }
 
@@ -37,7 +37,7 @@ internal static class MasterVolumeRules
             var muteFromVolume = OperationResponse<float>.Rejected(NotANumber);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MasterVolumeRules.MuteFromVolume:20", Number2,
+                RuleLog.Every("MasterVolumeRules.MuteFromVolume:20", LogSeconds,
                     $"MasterVolumeRules.MuteFromVolume: returns {muteFromVolume} (line 20)");
             }
 
@@ -52,7 +52,7 @@ internal static class MasterVolumeRules
                 OperationResponse<float>.Success(mute, FloatCompare.Same(v, volume) ? InRange : Clamped);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MasterVolumeRules.MuteFromVolume:24", Number2,
+                RuleLog.Every("MasterVolumeRules.MuteFromVolume:24", LogSeconds,
                     $"MasterVolumeRules.MuteFromVolume: returns {muteFromVolumeResult} (line 24)");
             }
 

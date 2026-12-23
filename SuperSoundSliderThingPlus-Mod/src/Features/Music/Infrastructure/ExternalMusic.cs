@@ -26,8 +26,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// </summary>
 internal static class ExternalMusic
 {
-    private const double Number2 = 2d;
-    private const double Number30 = 30d;
+    private const double LogSeconds = 2d;
     private const long BytesPerMegabyte = 1024L * 1024L;
     private const float MinObservedVolume = 0.01f;
 
@@ -69,7 +68,7 @@ internal static class ExternalMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ExternalMusic.Tick", Number2, $"ExternalMusic.Tick(music={music}): returns {playing}");
+            ModLog.Every("ExternalMusic.Tick", LogSeconds, $"ExternalMusic.Tick(music={music}): returns {playing}");
         }
 
         return playing;
@@ -201,7 +200,7 @@ internal static class ExternalMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ExternalMusic.Poll", Number2, $"ExternalMusic.Poll(music={music}): returns {playing}");
+            ModLog.Every("ExternalMusic.Poll", LogSeconds, $"ExternalMusic.Poll(music={music}): returns {playing}");
         }
 
         return playing;
@@ -262,7 +261,7 @@ internal static class ExternalMusic
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ExternalMusic.GainOf", Number30, $"ExternalMusic.GainOf(source={source}): returns {gain}");
+            ModLog.Every("ExternalMusic.GainOf", LogSeconds, $"ExternalMusic.GainOf(source={source}): returns {gain}");
         }
 
         return gain;
@@ -281,7 +280,7 @@ internal static class ExternalMusic
         _source.volume = _gain * MusicMan.m_masterMusicVolume;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ExternalMusic.Silence", Number30, $"ExternalMusic.Silence(music={music}): gain {_gain}");
+            ModLog.Every("ExternalMusic.Silence", LogSeconds, $"ExternalMusic.Silence(music={music}): gain {_gain}");
         }
     }
 

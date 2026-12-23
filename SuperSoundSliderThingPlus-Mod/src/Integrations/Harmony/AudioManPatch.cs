@@ -18,7 +18,7 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch]
 internal static class AudioManPatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     [HarmonyPatch(typeof(AudioMan), "Start")]
     [HarmonyPostfix]
@@ -42,7 +42,7 @@ internal static class AudioManPatch
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AudioManPatch.Updated", Number2,
+            ModLog.Every("AudioManPatch.Updated", LogSeconds,
                 $"AudioManPatch.Updated: AudioMan.Update ran, feature={SoundFeature.Instance != null}");
         }
 

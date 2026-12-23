@@ -15,7 +15,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal static class CustomSoundRules
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     internal const int MaxNames = 40;
     internal const int MinLength = 2;
@@ -69,7 +69,7 @@ internal static class CustomSoundRules
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.IsValid:31", Number2,
+                RuleLog.Every("CustomSoundRules.IsValid:31", LogSeconds,
                     $"CustomSoundRules.IsValid: returns false (line 31) - inputs (name={name})");
             }
 
@@ -80,7 +80,7 @@ internal static class CustomSoundRules
             bool isValid = !string.Equals(name, ListKey, StringComparison.OrdinalIgnoreCase);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.IsValid:32", Number2,
+                RuleLog.Every("CustomSoundRules.IsValid:32", LogSeconds,
                     $"CustomSoundRules.IsValid: returns {isValid} (line 32)");
             }
 
@@ -105,7 +105,7 @@ internal static class CustomSoundRules
             List<string> parseList = names;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.ParseList:40", Number2,
+                RuleLog.Every("CustomSoundRules.ParseList:40", LogSeconds,
                     $"CustomSoundRules.ParseList: returns {parseList} (line 40)");
             }
 
@@ -125,7 +125,7 @@ internal static class CustomSoundRules
             List<string> parseListResult = names;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.ParseList:46", Number2,
+                RuleLog.Every("CustomSoundRules.ParseList:46", LogSeconds,
                     $"CustomSoundRules.ParseList: returns {parseListResult} (line 46)");
             }
 
@@ -151,7 +151,7 @@ internal static class CustomSoundRules
             string addName = text ?? string.Empty;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.AddName:55", Number2,
+                RuleLog.Every("CustomSoundRules.AddName:55", LogSeconds,
                     $"CustomSoundRules.AddName: returns {addName} (line 55)");
             }
 
@@ -163,7 +163,7 @@ internal static class CustomSoundRules
             string join = string.Join(", ", names.ToArray());
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.AddName:57", Number2,
+                RuleLog.Every("CustomSoundRules.AddName:57", LogSeconds,
                     $"CustomSoundRules.AddName: returns {join} (line 57)");
             }
 
@@ -188,7 +188,7 @@ internal static class CustomSoundRules
             string removeName = text ?? string.Empty;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.RemoveName:66", Number2,
+                RuleLog.Every("CustomSoundRules.RemoveName:66", LogSeconds,
                     $"CustomSoundRules.RemoveName: returns {removeName} (line 66)");
             }
 
@@ -199,7 +199,7 @@ internal static class CustomSoundRules
             string removeNameResult = string.Join(", ", names.ToArray());
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.RemoveName:67", Number2,
+                RuleLog.Every("CustomSoundRules.RemoveName:67", LogSeconds,
                     $"CustomSoundRules.RemoveName: returns {removeNameResult} (line 67)");
             }
 
@@ -216,7 +216,7 @@ internal static class CustomSoundRules
         bool holds = sound.Contains(name) || (name.IndexOf(' ') >= 0 && sound.Contains(name.Replace(' ', '_')));
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CustomSoundRules.Holds", Number2,
+            RuleLog.Every("CustomSoundRules.Holds", LogSeconds,
                 $"CustomSoundRules.Holds(sound={sound}, name={name}): returns {holds}");
         }
 
@@ -244,7 +244,7 @@ internal static class CustomSoundRules
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CustomSoundRules.BestMatch", Number2,
+            RuleLog.Every("CustomSoundRules.BestMatch", LogSeconds,
                 $"CustomSoundRules.BestMatch({count} name(s), sound={sound}): returns {best}");
         }
 
@@ -259,7 +259,7 @@ internal static class CustomSoundRules
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CustomSoundRules.Factor", Number2, $"CustomSoundRules.Factor(mute={mute})");
+            RuleLog.Every("CustomSoundRules.Factor", LogSeconds, $"CustomSoundRules.Factor(mute={mute})");
         }
 
         OperationResponse<float> r = SoundMixRules.Factor(SoundMixRules.MinMute, mute);
@@ -267,7 +267,7 @@ internal static class CustomSoundRules
             float factorResult = r.IsSuccess ? r.Value : 1f;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CustomSoundRules.Factor:89", Number2,
+                RuleLog.Every("CustomSoundRules.Factor:89", LogSeconds,
                     $"CustomSoundRules.Factor: returns {factorResult} (line 89)");
             }
 

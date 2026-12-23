@@ -19,7 +19,7 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch(typeof(EffectFade), "Update")]
 internal static class EffectFadePatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static readonly ConditionalWeakTable<EffectFade, Owner> Owners = new();
     private static readonly ConditionalWeakTable<EffectFade, Owner>.CreateValueCallback Find = FindOwner;
@@ -29,7 +29,7 @@ internal static class EffectFadePatch
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Owner.Postfix", Number2,
+            ModLog.Every("Owner.Postfix", LogSeconds,
                 $"Owner.Postfix(__instance={__instance}, ___m_audioSource={___m_audioSource}, " +
                 $"__runOriginal={__runOriginal})");
         }
@@ -38,7 +38,7 @@ internal static class EffectFadePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Owner.Postfix:31", Number2,
+                ModLog.Every("Owner.Postfix:31", LogSeconds,
                     $"Owner.Postfix: returns (line 31) - inputs (__instance={__instance}, " +
                     $"___m_audioSource={___m_audioSource})");
             }
@@ -51,7 +51,7 @@ internal static class EffectFadePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Owner.Postfix:32", Number2,
+                ModLog.Every("Owner.Postfix:32", LogSeconds,
                     $"Owner.Postfix: returns (line 32) - inputs (__instance={__instance}, " +
                     $"___m_audioSource={___m_audioSource})");
             }

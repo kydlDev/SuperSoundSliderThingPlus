@@ -14,7 +14,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal static class SoundEnglish
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static readonly string[] Prefixes = { "sfx_", "vfx_", "fx_", "amb_" };
 
@@ -54,7 +54,7 @@ internal static class SoundEnglish
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundEnglish.Of:44", Number2,
+                RuleLog.Every("SoundEnglish.Of:44", LogSeconds,
                     $"SoundEnglish.Of: returns (empty) (line 44) - inputs (normalisedSound={normalisedSound})");
             }
 
@@ -66,7 +66,7 @@ internal static class SoundEnglish
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundEnglish.Of:46", Number2,
+                RuleLog.Every("SoundEnglish.Of:46", LogSeconds,
                     $"SoundEnglish.Of: returns {text} (line 46) - inputs (normalisedSound={normalisedSound})");
             }
 
@@ -81,7 +81,7 @@ internal static class SoundEnglish
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundEnglish.Of:50", Number2,
+                RuleLog.Every("SoundEnglish.Of:50", LogSeconds,
                     $"SoundEnglish.Of: returns {made} (line 50) - inputs (normalisedSound={normalisedSound})");
             }
 
@@ -117,7 +117,7 @@ internal static class SoundEnglish
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("SoundEnglish.Made:63", Number2,
+                RuleLog.Every("SoundEnglish.Made:63", LogSeconds,
                     $"SoundEnglish.Made: returns {result} (line 63) - inputs (name={name})");
             }
 

@@ -19,7 +19,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 /// </summary>
 internal static class SoundLevels
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     /// <summary>
     ///     Expected outcome: a factor 0..1 (1 = the sound is left alone). Never throws; a rejected level (NaN) leaves
@@ -32,7 +32,7 @@ internal static class SoundLevels
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundLevels.Factor:21", Number2,
+                ModLog.Every("SoundLevels.Factor:21", LogSeconds,
                     $"SoundLevels.Factor: returns 1f (line 21) - inputs (category={category})");
             }
 
@@ -44,7 +44,7 @@ internal static class SoundLevels
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundLevels.Factor:23", Number2,
+                ModLog.Every("SoundLevels.Factor:23", LogSeconds,
                     $"SoundLevels.Factor: returns 1f (line 23) - inputs (category={category})");
             }
 
@@ -70,7 +70,7 @@ internal static class SoundLevels
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundLevels.UngroupedMasterFactor", Number2,
+            ModLog.Every("SoundLevels.UngroupedMasterFactor", LogSeconds,
                 $"SoundLevels.UngroupedMasterFactor: feature={SoundFeature.Instance != null}, " +
                 $"running={SoundFeature.Instance != null && SoundFeature.Instance.Running}");
         }
@@ -80,7 +80,7 @@ internal static class SoundLevels
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundLevels.UngroupedMasterFactor:35", Number2,
+                ModLog.Every("SoundLevels.UngroupedMasterFactor:35", LogSeconds,
                     $"SoundLevels.UngroupedMasterFactor: returns 1f (line 35) - when feature == null || " +
                     $"!feature.Running: feature={feature}");
             }
@@ -92,7 +92,7 @@ internal static class SoundLevels
             float sqrt = Mathf.Sqrt(GameVolume.Master());
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SoundLevels.UngroupedMasterFactor:36", Number2,
+                ModLog.Every("SoundLevels.UngroupedMasterFactor:36", LogSeconds,
                     $"SoundLevels.UngroupedMasterFactor: returns {sqrt} (line 36)");
             }
 
@@ -146,7 +146,7 @@ internal static class SoundLevels
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundLevels.EntryOf", Number2, $"SoundLevels.EntryOf(slider={slider}): returns {entry}");
+            ModLog.Every("SoundLevels.EntryOf", LogSeconds, $"SoundLevels.EntryOf(slider={slider}): returns {entry}");
         }
 
         return entry;
@@ -191,7 +191,7 @@ internal static class SoundLevels
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SoundLevels.ToSlider", Number2,
+            ModLog.Every("SoundLevels.ToSlider", LogSeconds,
                 $"SoundLevels.ToSlider(category={category}): returns {slider}");
         }
 

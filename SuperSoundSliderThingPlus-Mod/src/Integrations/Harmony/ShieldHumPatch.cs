@@ -20,7 +20,7 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch(typeof(AudioMan), "UpdateShieldHum")]
 internal static class ShieldHumPatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static AudioSource _tracked;
     private static float _baseVolume;
@@ -60,7 +60,7 @@ internal static class ShieldHumPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ShieldHumPatch.Postfix:36", Number2,
+                ModLog.Every("ShieldHumPatch.Postfix:36", LogSeconds,
                     $"ShieldHumPatch.Postfix: returns (line 36) - inputs " +
                     $"(___m_shieldHumSource={___m_shieldHumSource})");
             }

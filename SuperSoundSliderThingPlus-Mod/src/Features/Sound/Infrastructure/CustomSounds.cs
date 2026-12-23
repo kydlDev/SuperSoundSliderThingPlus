@@ -19,7 +19,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 /// </summary>
 internal static class CustomSounds
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static readonly Dictionary<string, ConfigEntry<float>> Bound = new(StringComparer.Ordinal);
     private static List<string> _names = new();
@@ -60,7 +60,7 @@ internal static class CustomSounds
             int sync = Sync();
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.Initialize:34", Number2,
+                ModLog.Every("CustomSounds.Initialize:34", LogSeconds,
                     $"CustomSounds.Initialize: returns {sync} (line 34)");
             }
 
@@ -96,7 +96,7 @@ internal static class CustomSounds
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CustomSounds.FactorFor", Number2,
+            ModLog.Every("CustomSounds.FactorFor", LogSeconds,
                 $"CustomSounds.FactorFor(normalisedSound={normalisedSound})");
         }
 
@@ -104,7 +104,7 @@ internal static class CustomSounds
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.FactorFor:52", Number2,
+                ModLog.Every("CustomSounds.FactorFor:52", LogSeconds,
                     $"CustomSounds.FactorFor: returns 1f (line 52) - inputs (normalisedSound={normalisedSound})");
             }
 
@@ -118,7 +118,7 @@ internal static class CustomSounds
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.FactorFor:56", Number2,
+                ModLog.Every("CustomSounds.FactorFor:56", LogSeconds,
                     $"CustomSounds.FactorFor: returns 1f (line 56) - inputs (normalisedSound={normalisedSound})");
             }
 
@@ -129,7 +129,7 @@ internal static class CustomSounds
             float factorFor = CustomSoundRules.Factor(entry.Value);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.FactorFor:57", Number2,
+                ModLog.Every("CustomSounds.FactorFor:57", LogSeconds,
                     $"CustomSounds.FactorFor: returns {factorFor} (line 57)");
             }
 
@@ -171,7 +171,7 @@ internal static class CustomSounds
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.Add:65", Number2,
+                ModLog.Every("CustomSounds.Add:65", LogSeconds,
                     $"CustomSounds.Add: returns false (line 65) - inputs (name={name})");
             }
 
@@ -184,7 +184,7 @@ internal static class CustomSounds
             bool containsKey = Bound.ContainsKey(wanted);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.Add:68", Number2, $"CustomSounds.Add: returns {containsKey} (line 68)");
+                ModLog.Every("CustomSounds.Add:68", LogSeconds, $"CustomSounds.Add: returns {containsKey} (line 68)");
             }
 
             return containsKey;
@@ -207,7 +207,7 @@ internal static class CustomSounds
             bool remove = was && !Bound.ContainsKey(wanted);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.Remove:79", Number2, $"CustomSounds.Remove: returns {remove} (line 79)");
+                ModLog.Every("CustomSounds.Remove:79", LogSeconds, $"CustomSounds.Remove: returns {remove} (line 79)");
             }
 
             return remove;
@@ -225,7 +225,8 @@ internal static class CustomSounds
         bool rebuild = _config != null && _stale;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CustomSounds.Pump", Number2, $"CustomSounds.Pump: rebuild={rebuild}, names={_names.Count}");
+            ModLog.Every("CustomSounds.Pump", LogSeconds, $"CustomSounds.Pump: rebuild={rebuild}, " +
+                $"names={_names.Count}");
         }
 
         if (rebuild)
@@ -242,7 +243,7 @@ internal static class CustomSounds
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.Pump:rebuilt", Number2,
+                ModLog.Every("CustomSounds.Pump:rebuilt", LogSeconds,
                     $"CustomSounds.Pump: returns {rebuild} - names={_names.Count}, version={_version}");
             }
 
@@ -254,7 +255,7 @@ internal static class CustomSounds
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CustomSounds.Ensure", Number2,
+            ModLog.Every("CustomSounds.Ensure", LogSeconds,
                 $"CustomSounds.Ensure(): config bound={_config != null}, stale={_stale}");
         }
 
@@ -262,7 +263,7 @@ internal static class CustomSounds
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CustomSounds.Ensure:85", Number2,
+                ModLog.Every("CustomSounds.Ensure:85", LogSeconds,
                     $"CustomSounds.Ensure: returns (line 85) - config bound={_config != null}, stale={_stale}");
             }
 
@@ -333,7 +334,7 @@ internal static class CustomSounds
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CustomSounds.Bind", Number2, $"CustomSounds.Bind(name={name})");
+            ModLog.Every("CustomSounds.Bind", LogSeconds, $"CustomSounds.Bind(name={name})");
         }
 
         ConfigEntry<float> entry = _config.Bind(ModSettings.SectionCustom, name, 0f, new ConfigDescription(

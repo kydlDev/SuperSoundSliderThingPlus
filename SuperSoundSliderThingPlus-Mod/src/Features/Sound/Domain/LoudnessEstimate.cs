@@ -14,7 +14,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal sealed class LoudnessEstimate
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     internal const int MaxBlocks = 40;
     internal const int MinBlocks = 3;
@@ -40,14 +40,14 @@ internal sealed class LoudnessEstimate
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("LoudnessEstimate.Add", Number2, $"LoudnessEstimate.Add(blockRms={blockRms})");
+            RuleLog.Every("LoudnessEstimate.Add", LogSeconds, $"LoudnessEstimate.Add(blockRms={blockRms})");
         }
 
         if (!WantsMore || float.IsNaN(blockRms) || float.IsInfinity(blockRms) || blockRms < LoudnessRules.SilenceBelow)
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("LoudnessEstimate.Add:32", Number2,
+                RuleLog.Every("LoudnessEstimate.Add:32", LogSeconds,
                     $"LoudnessEstimate.Add: returns false (line 32) - inputs (blockRms={blockRms})");
             }
 
@@ -59,7 +59,7 @@ internal sealed class LoudnessEstimate
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("LoudnessEstimate.Add:35", Number2,
+                RuleLog.Every("LoudnessEstimate.Add:35", LogSeconds,
                     $"LoudnessEstimate.Add: returns true (line 35) - inputs (blockRms={blockRms})");
             }
 

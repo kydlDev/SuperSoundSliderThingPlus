@@ -16,14 +16,14 @@ namespace SuperSoundSliderThingPlus.Integrations.Harmony;
 [HarmonyPatch(typeof(AudioMan), "UpdateWindAmbience")]
 internal static class WindAmbiencePatch
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     [HarmonyPostfix]
     private static void Postfix(AudioSource ___m_windLoopSource)
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("WindAmbiencePatch.Postfix", Number2,
+            ModLog.Every("WindAmbiencePatch.Postfix", LogSeconds,
                 $"WindAmbiencePatch.Postfix(___m_windLoopSource={___m_windLoopSource})");
         }
 
@@ -31,7 +31,7 @@ internal static class WindAmbiencePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("WindAmbiencePatch.Postfix:21", Number2,
+                ModLog.Every("WindAmbiencePatch.Postfix:21", LogSeconds,
                     $"WindAmbiencePatch.Postfix: returns (line 21) - inputs " +
                     $"(___m_windLoopSource={___m_windLoopSource})");
             }

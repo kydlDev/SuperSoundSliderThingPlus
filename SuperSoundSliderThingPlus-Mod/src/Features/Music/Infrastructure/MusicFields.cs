@@ -15,7 +15,7 @@ namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 /// </summary>
 internal static class MusicFields
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     private static readonly AccessTools.FieldRef<MusicMan, string> LocationField =
         AccessTools.FieldRefAccess<MusicMan, string>("m_locationMusic");
@@ -107,7 +107,7 @@ internal static class MusicFields
         string track = events == null ? null : events.GetMusicOverride();
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MusicFields.EventTrack", Number2, $"MusicFields.EventTrack: returns {track}");
+            ModLog.Every("MusicFields.EventTrack", LogSeconds, $"MusicFields.EventTrack: returns {track}");
         }
 
         return track;
@@ -119,7 +119,7 @@ internal static class MusicFields
         EventField(music) = null;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MusicFields.ForgetEvent", Number2, $"MusicFields.ForgetEvent(music={music})");
+            ModLog.Every("MusicFields.ForgetEvent", LogSeconds, $"MusicFields.ForgetEvent(music={music})");
         }
     }
 

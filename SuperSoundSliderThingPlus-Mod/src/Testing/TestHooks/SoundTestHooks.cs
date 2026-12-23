@@ -24,9 +24,9 @@ namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 internal static class SoundTestHooks
 {
     private const float Epsilon0p0005 = 0.0005f;
-    private const int Number4 = 4;
-    private const float Number0p5 = 0.5f;
-    private const float Number42 = 4f;
+    private const int ShownDigits = 4;
+    private const float ProbeHeight = 0.5f;
+    private const float CubDistance = 4f;
 
     private const float AudibleAbove = 0.001f;
     private const float SilentBelow = 0.0001f;
@@ -151,9 +151,9 @@ internal static class SoundTestHooks
             return "Failed: cub " + (cubPrefab != null) + " sound " + (source != null) + " player " + (player != null);
         }
 
-        _cub = Object.Instantiate(cubPrefab, player.transform.position + player.transform.forward * Number42,
+        _cub = Object.Instantiate(cubPrefab, player.transform.position + player.transform.forward * CubDistance,
             Quaternion.identity);
-        _probe = Object.Instantiate(source, _cub.transform.position + Vector3.up * Number0p5, Quaternion.identity);
+        _probe = Object.Instantiate(source, _cub.transform.position + Vector3.up * ProbeHeight, Quaternion.identity);
         _probeSource = _probe.GetComponentInChildren<AudioSource>();
         StartIfIdle(_probe);
         return _probeSource != null
@@ -171,7 +171,7 @@ internal static class SoundTestHooks
         }
 
         _baseline = Alive() ? _probeSource.volume : float.NaN;
-        return Math.Round(_baseline, Number4);
+        return Math.Round(_baseline, ShownDigits);
     }
 
     /// <summary>Is the probe's volume now `expected` x the marked volume (within `tolerance`)?</summary>

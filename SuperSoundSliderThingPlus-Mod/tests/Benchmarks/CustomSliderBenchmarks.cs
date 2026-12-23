@@ -11,6 +11,7 @@ namespace SuperSoundSliderThingPlus.Benchmarks;
 ///     (budget 1 ms per frame, because dragging a slider changes it every frame). ReadTheList runs once per change of
 ///     the settings (budget 1 ms for the same reason).
 /// </summary>
+// Runs: every frame
 [MemoryDiagnoser]
 public class CustomSliderBenchmarks
 {

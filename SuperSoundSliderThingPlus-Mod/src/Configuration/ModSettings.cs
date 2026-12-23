@@ -23,8 +23,8 @@ namespace SuperSoundSliderThingPlus.Configuration;
 /// </summary>
 internal static class ModSettings
 {
-    private const float Number100 = 100f;
-    private const int Number2 = 2;
+    private const float MaxPercent = 100f;
+    private const int PairSize = 2;
 
     // [General] one switch per group of sliders (PROJECT_RULES 11); the groups are the sections below (user 2026-11-17)
     internal const string SectionMenuSounds = "Game menu sounds";
@@ -134,7 +134,7 @@ internal static class ModSettings
         // ConfigTools does)
         PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
         IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += Number2)
+        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairSize)
         {
             var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
             bool b;
@@ -273,14 +273,14 @@ internal static class ModSettings
     {
         IDictionary dict = OrphanedEntriesOf(c);
         float found = fallback;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += Number2)
+        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairSize)
         {
             var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
             float f = 0f;
             bool numeric = dict.Contains(def) &&
                            float.TryParse((dict[def] as string ?? "").Trim(), NumberStyles.Float,
                                CultureInfo.InvariantCulture, out f);
-            if (numeric && f >= 0f && f <= Number100)
+            if (numeric && f >= 0f && f <= MaxPercent)
             {
                 found = f;
                 break;

@@ -19,14 +19,14 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 /// </summary>
 internal static class LoudnessEqualizer
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     /// <summary>True while matching is switched on and the feature runs.</summary>
     internal static bool Active()
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("LoudnessEqualizer.Active", Number2,
+            ModLog.Every("LoudnessEqualizer.Active", LogSeconds,
                 $"LoudnessEqualizer.Active: feature={SoundFeature.Instance != null}, " +
                 $"running={SoundFeature.Instance != null && SoundFeature.Instance.Running}, " +
                 $"setting={ModSettings.EqualizeLoudness != null && ModSettings.EqualizeLoudness.Value}");
@@ -38,7 +38,7 @@ internal static class LoudnessEqualizer
                           ModSettings.EqualizeLoudness.Value;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("LoudnessEqualizer.Active:23", Number2,
+                ModLog.Every("LoudnessEqualizer.Active:23", LogSeconds,
                     $"LoudnessEqualizer.Active: returns {active} (line 23)");
             }
 
@@ -56,7 +56,7 @@ internal static class LoudnessEqualizer
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("LoudnessEqualizer.GainFor:29", Number2,
+                ModLog.Every("LoudnessEqualizer.GainFor:29", LogSeconds,
                     $"LoudnessEqualizer.GainFor: returns 1f (line 29) - inputs (clip={clip})");
             }
 
@@ -68,7 +68,7 @@ internal static class LoudnessEqualizer
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("LoudnessEqualizer.GainFor:31", Number2,
+                ModLog.Every("LoudnessEqualizer.GainFor:31", LogSeconds,
                     $"LoudnessEqualizer.GainFor: returns 1f (line 31) - inputs (clip={clip})");
             }
 
@@ -87,7 +87,7 @@ internal static class LoudnessEqualizer
             float gainFor = r.Value;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("LoudnessEqualizer.GainFor:38", Number2,
+                ModLog.Every("LoudnessEqualizer.GainFor:38", LogSeconds,
                     $"LoudnessEqualizer.GainFor: returns {gainFor} (line 38)");
             }
 
@@ -104,7 +104,8 @@ internal static class LoudnessEqualizer
         bool observeResult = Active() && ClipMeter.Observe(source, playedVolume);
         if (RuleLog.IsOn())
         {
-            ModLog.Every("LoudnessEqualizer.Observe", Number2, $"LoudnessEqualizer.Observe: returns {observeResult}");
+            ModLog.Every("LoudnessEqualizer.Observe", LogSeconds, $"LoudnessEqualizer.Observe: returns " +
+                $"{observeResult}");
         }
 
         return observeResult;

@@ -12,7 +12,7 @@ namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 /// </summary>
 internal static class ScaledVolume
 {
-    private const double Number2 = 2d;
+    private const double LogSeconds = 2d;
 
     /// <summary>
     ///     Expected outcome: the unscaled volume. That is the volume the source has now, unless the game's update was
@@ -23,7 +23,7 @@ internal static class ScaledVolume
         float unscaled = !gameUpdated && FloatCompare.Same(now, lastWritten) ? lastBase : now;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("ScaledVolume.BaseOf", Number2,
+            RuleLog.Every("ScaledVolume.BaseOf", LogSeconds,
                 $"ScaledVolume.BaseOf: returns {unscaled} - inputs (gameUpdated={gameUpdated}, now={now}, " +
                 $"lastBase={lastBase}, lastWritten={lastWritten})");
         }

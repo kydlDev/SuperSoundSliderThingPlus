@@ -10,6 +10,7 @@ namespace SuperSoundSliderThingPlus.Benchmarks;
 ///     the player's music file); the others are what a frame does now. The game asks to stop its location music every
 ///     frame, so HoldsLocation is measured with that request.
 /// </summary>
+// Runs: every frame
 [MemoryDiagnoser]
 public class MusicRulesBenchmarks
 {
