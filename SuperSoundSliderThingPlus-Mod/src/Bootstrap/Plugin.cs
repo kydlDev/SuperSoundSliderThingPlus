@@ -8,6 +8,7 @@ using BepInEx;
 using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Integrations.Harmony;
 using SuperSoundSliderThingPlus.Configuration;
 using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
@@ -63,19 +64,16 @@ public class Plugin : BaseUnityPlugin
         int adminShared =
             KyNetwork.ShareAdminOnly(ModSync.Sync,
                 Config); // network check + server-decided settings (KydlCore KyNetwork)
-        ConfigWatch.Start(Config);
         Loc.Register(UiText
             .En); // Ui. = SuperSoundSliderThingPlus.Ui (the Unity project's views and texts, linked into the mod)
 
         Bundle = KyBundles.Load(BundleName);
         // Harmony patches live in src/Integrations/Harmony (MIGRATION_DECISIONS A5); each one asks the FeatureRegistry
         // whether its feature runs
-        new Harmony(ModGuid).PatchAll(typeof(Plugin).Assembly);
+        KyPatches.ApplyAll(new Harmony(ModGuid), "parts of the mod do not work");
         _installer = new ModInstaller(Config);
         bool installed =
             _installer.Install(); // features + the mod's KY hub page (F6), started per their Enable switches
-        Config.SettingChanged +=
-            OnSettingChanged; // a player's config change switches features at once (PROJECT_RULES 17)
         ModLog.Verbose("Plugin: Awake finished (architecture " + Architecture.Tag +
                        ", Harmony patches applied, installer " + (installed ? "ok" : "had failures") + ")");
     }
@@ -85,35 +83,23 @@ public class Plugin : BaseUnityPlugin
         if (RuleLog.IsOn())
         {
             ModLog.Every("Plugin.Update", LogSeconds,
-                $"Plugin.Update: tick - cfgWatcher={ConfigWatch.Running}, installer={_installer != null}");
+                $"Plugin.Update: tick - installer={_installer != null}");
         }
 
-        ConfigWatch.Tick();
 
         CustomSounds.Pump();
     }
 
     private void OnDestroy()
     {
-        Config.SettingChanged -= OnSettingChanged;
         if (_installer != null)
         {
             _installer.Uninstall();
             _installer = null;
         }
 
-        ConfigWatch.Stop();
 
-        ModLog.Verbose($"Plugin: destroyed - installer={_installer != null}, cfgWatcher={ConfigWatch.Running}");
+        ModLog.Verbose($"Plugin: destroyed - installer={_installer != null}");
     }
 
-    private void OnSettingChanged(object sender, SettingChangedEventArgs e)
-    {
-        ModLog.Verbose("Plugin: config [" + e.ChangedSetting.Definition.Section + "] " +
-                       e.ChangedSetting.Definition.Key + " changed - refreshing the features");
-        if (_installer != null)
-        {
-            _installer.Refresh();
-        }
-    }
 }

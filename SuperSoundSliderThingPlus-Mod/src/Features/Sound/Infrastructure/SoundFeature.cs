@@ -6,7 +6,6 @@ using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Contracts;
-using SuperSoundSliderThingPlus.Bootstrap;
 using SuperSoundSliderThingPlus.Configuration;
 using SuperSoundSliderThingPlus.Features.Sound.Application;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
