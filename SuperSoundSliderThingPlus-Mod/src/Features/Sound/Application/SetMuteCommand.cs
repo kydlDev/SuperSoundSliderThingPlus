@@ -1,7 +1,6 @@
 // SetMuteCommand.cs - The player (hub slider) or a test hook asks for a new mute level of one slider. ...
 
 using KydlCore.Core;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Application;

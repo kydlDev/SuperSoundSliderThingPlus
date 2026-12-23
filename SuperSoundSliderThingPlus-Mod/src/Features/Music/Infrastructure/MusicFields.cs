@@ -3,7 +3,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using UnityEngine;
 
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;

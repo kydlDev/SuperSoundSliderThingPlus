@@ -4,7 +4,6 @@ using System;
 using System.Globalization;
 using HarmonyLib;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

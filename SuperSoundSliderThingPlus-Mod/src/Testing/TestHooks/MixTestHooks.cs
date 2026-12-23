@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using UnityEngine;
 using UnityEngine.Audio;
 using Object = UnityEngine.Object;

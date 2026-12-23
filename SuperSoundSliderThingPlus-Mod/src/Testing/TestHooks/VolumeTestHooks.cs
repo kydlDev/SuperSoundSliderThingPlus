@@ -3,7 +3,6 @@
 using System;
 using System.Globalization;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Integrations.Valheim;
 
 namespace SuperSoundSliderThingPlus.Testing.TestHooks;

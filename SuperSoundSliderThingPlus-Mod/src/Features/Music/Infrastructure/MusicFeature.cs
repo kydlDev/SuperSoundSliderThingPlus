@@ -3,7 +3,6 @@
 using KydlCore.Common;
 using KydlCore.Core;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Music.Infrastructure;
 

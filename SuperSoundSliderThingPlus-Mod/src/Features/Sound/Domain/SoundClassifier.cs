@@ -1,7 +1,6 @@
 // SoundClassifier.cs - Decides which slider a sound belongs to from two names the game gives us: the sound ...
 
 using System;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 

@@ -61,12 +61,13 @@ public class Plugin : BaseUnityPlugin
         // section / setting names and descriptions of the F6 page are translatable (the .cfg stays English)
         KyConfigText.Register(Config);
         int adminShared =
-            ModSync.ShareAdminOnly(Config); // network check + server-decided settings (KydlCore KyNetwork)
+            KyNetwork.ShareAdminOnly(ModSync.Sync,
+                Config); // network check + server-decided settings (KydlCore KyNetwork)
         ConfigWatch.Start(Config);
         Loc.Register(UiText
             .En); // Ui. = SuperSoundSliderThingPlus.Ui (the Unity project's views and texts, linked into the mod)
 
-        Bundle = LoadBundle();
+        Bundle = KyBundles.Load(BundleName);
         // Harmony patches live in src/Integrations/Harmony (MIGRATION_DECISIONS A5); each one asks the FeatureRegistry
         // whether its feature runs
         new Harmony(ModGuid).PatchAll(typeof(Plugin).Assembly);
@@ -114,62 +115,5 @@ public class Plugin : BaseUnityPlugin
         {
             _installer.Refresh();
         }
-    }
-
-    // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks
-    // once the stream
-    //    is disposed), 2) the file next to the DLL (the Gale test profile gets both). No bundle at all is normal for a
-    //    new mod.
-    private static AssetBundle LoadBundle()
-    {
-        Assembly asm = typeof(Plugin).Assembly;
-        foreach (string res in asm.GetManifestResourceNames())
-        {
-            if (res != BundleName && !res.EndsWith("." + BundleName, StringComparison.Ordinal))
-            {
-                continue;
-            }
-
-            using (Stream stream = asm.GetManifestResourceStream(res))
-            {
-                using (var ms = new MemoryStream())
-                {
-                    if (stream != null)
-                    {
-                        stream.CopyTo(ms);
-                    }
-
-                    var b = AssetBundle.LoadFromMemory(ms.ToArray());
-                    if (b != null)
-                    {
-                        ModLog.Verbose("Plugin: bundle '" + BundleName + "' loaded from the DLL (" +
-                                       b.GetAllAssetNames().Length + " asset(s))");
-                        return b;
-                    }
-
-                    ModLog.Warn("Plugin: the embedded bundle '" + res + "' could not be loaded");
-                }
-            }
-        }
-
-        string path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? "", BundleName);
-        if (!File.Exists(path))
-        {
-            ModLog.Verbose("Plugin: no bundle '" + BundleName + "' (not embedded, not at " + path +
-                           ") - fine until the mod has assets");
-            return null;
-        }
-
-        var fromFile = AssetBundle.LoadFromFile(path);
-        if (fromFile == null)
-        {
-            ModLog.Warn("Plugin: bundle file " + path + " could not be loaded");
-        }
-        else
-        {
-            ModLog.Verbose("Plugin: bundle loaded from " + path);
-        }
-
-        return fromFile;
     }
 }

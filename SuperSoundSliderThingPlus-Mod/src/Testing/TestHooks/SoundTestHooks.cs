@@ -4,7 +4,6 @@ using System;
 using System.Globalization;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Bootstrap;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 using SuperSoundSliderThingPlus.Integrations.Harmony;
@@ -59,7 +58,7 @@ internal static class SoundTestHooks
             return "Failed: unknown slider '" + slider + "'";
         }
 
-        return SoundCommands.SetMute(ModInstaller.Current.Deps.Commands, parsed, (float)value).ToString();
+        return SoundCommands.SetMute(ModInstaller.Current.Commands, parsed, (float)value).ToString();
     }
 
     /// <summary>The stored mute level (percent) of a slider; NaN for an unknown slider.</summary>

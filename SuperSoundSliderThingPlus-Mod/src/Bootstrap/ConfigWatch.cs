@@ -2,7 +2,6 @@
 
 using BepInEx.Configuration;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Bootstrap;
 

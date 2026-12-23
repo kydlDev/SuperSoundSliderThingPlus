@@ -2,7 +2,6 @@
 
 using System.Globalization;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using UnityEngine;
 
 namespace SuperSoundSliderThingPlus.Integrations.Valheim;

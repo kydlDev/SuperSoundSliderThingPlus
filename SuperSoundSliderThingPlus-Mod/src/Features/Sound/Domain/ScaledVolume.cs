@@ -1,6 +1,5 @@
 // ScaledVolume.cs - Which volume the mod has to scale when another mod skipped the game's own volume update ...
 
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 

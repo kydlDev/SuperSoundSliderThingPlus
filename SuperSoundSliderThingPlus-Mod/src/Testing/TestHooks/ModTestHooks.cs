@@ -2,7 +2,6 @@
 
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Bootstrap;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 

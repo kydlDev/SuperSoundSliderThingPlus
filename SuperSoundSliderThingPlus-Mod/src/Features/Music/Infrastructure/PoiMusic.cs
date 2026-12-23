@@ -5,7 +5,6 @@ using System.Globalization;
 using HarmonyLib;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 using UnityEngine;
 

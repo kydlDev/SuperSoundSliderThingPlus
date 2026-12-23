@@ -1,7 +1,6 @@
 // SweepTestHooks.cs - DrakesTestLab hooks for the all-sounds sweep (split from SoundTestHooks).
 
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Testing.TestHooks;
 

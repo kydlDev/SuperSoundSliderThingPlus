@@ -1,7 +1,6 @@
 // SoundIdentity.cs - Pure rules for what a sound is CALLED (1.0.3). Most sound objects are named after what ...
 
 using System;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 

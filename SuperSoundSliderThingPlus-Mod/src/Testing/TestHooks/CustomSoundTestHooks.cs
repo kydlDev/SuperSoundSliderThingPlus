@@ -5,7 +5,6 @@ using System.Globalization;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 

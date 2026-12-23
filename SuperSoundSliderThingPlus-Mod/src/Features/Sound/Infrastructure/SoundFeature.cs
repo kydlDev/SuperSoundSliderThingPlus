@@ -5,9 +5,9 @@ using System.Globalization;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
+using KydlCore.Features.Hub.Contracts;
 using SuperSoundSliderThingPlus.Bootstrap;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Sound.Application;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Execution;
@@ -46,12 +46,12 @@ internal sealed class SoundFeature : IFeature
     // the sliders that ARE a game volume (D-017, D-023): mute = (1 - volume) x 100, synced both ways
     private static readonly SoundSlider[] Synced = { SoundSlider.Master, SoundSlider.Music, SoundSlider.Effects };
 
-    private readonly DependencyRegistry _deps;
+    private readonly KyModInstaller _deps;
     private float _nextTick;
     private bool _pulling;
     private float _saveAt = -1f;
 
-    internal SoundFeature(DependencyRegistry deps)
+    internal SoundFeature(KyModInstaller deps)
     {
         if (RuleLog.IsOn())
         {

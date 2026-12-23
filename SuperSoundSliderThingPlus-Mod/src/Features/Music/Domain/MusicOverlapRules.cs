@@ -1,7 +1,6 @@
 // MusicOverlapRules.cs - Pure decision for POI music (1.0.3): may the POI that asks for a track start it now? ...
 
 using System;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Core;
 using UnityEngine;
 
 // kydl:read-only-observer - this file only reads where characters are; it never moves, commands or spawns one (guard

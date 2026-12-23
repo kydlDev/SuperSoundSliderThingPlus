@@ -2,7 +2,6 @@
 // ...
 
 using System;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Music.Domain;
 

@@ -3,7 +3,6 @@
 using System.Collections.Generic;
 using KydlCore.Common;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 using UnityEngine;
 using UnityEngine.Audio;

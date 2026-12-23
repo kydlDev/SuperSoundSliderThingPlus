@@ -3,7 +3,6 @@
 using KydlCore.Common;
 using KydlCore.Core;
 using SuperSoundSliderThingPlus.Configuration;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Integrations.Valheim;
 using UnityEngine;

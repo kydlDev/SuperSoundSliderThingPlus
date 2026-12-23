@@ -6,7 +6,6 @@ using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
@@ -24,8 +23,6 @@ namespace SuperSoundSliderThingPlus.Configuration;
 internal static class ModSettings
 {
     private const float MaxPercent = 100f;
-    private const int PairSize = 2;
-
     // [General] one switch per group of sliders (PROJECT_RULES 11); the groups are the sections below (user 2026-11-17)
     internal const string SectionMenuSounds = "Game menu sounds";
     internal const string SectionSpecial = "Special adjustments";
@@ -121,43 +118,6 @@ internal static class ModSettings
         return featureOnResult;
     }
 
-    /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
-    /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
-    private static bool Old(ConfigFile c, params string[] sectionAndKey)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old(c={c})");
-        }
-
-        // OrphanedEntries is not a public member of every BepInEx 5 build: AccessTools finds it (as KydlCore
-        // ConfigTools does)
-        PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
-        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairSize)
-        {
-            var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            bool b;
-            if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
-            {
-                bool oldResult = b;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ModSettings.Old: returns {oldResult} (line 76)");
-                }
-
-                return oldResult;
-            }
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old: returns true (line 80) - inputs (c={c})");
-        }
-
-        return true;
-    }
-
     /// Expected outcome: every player entry is bound (returns that check).
     internal static bool Bind(ConfigFile c)
     {
@@ -165,7 +125,8 @@ internal static class ModSettings
             savedLines =
                 ConfigTools.Capture(c); // before the first Bind: every Bind saves the file with what BepInEx parsed
 
-        EnableMod = c.Bind("General", "Enable Mod", Old(c, "General", "Enable mod", "General", "EnableAll"),
+        EnableMod = c.Bind("General", "Enable Mod", KyMovedSettings.Old(c, true, "General", "Enable mod", "General",
+            "EnableAll"),
             ConfigOrder.First(
                 "Switches the whole mod on / off while playing. Off: no effects from this mod; things already built " +
                 "stay in the world."));
@@ -258,50 +219,7 @@ internal static class ModSettings
     private static ConfigEntry<float> BindMute(ConfigFile c, string section, string key, string oldKey,
         string description)
     {
-        return c.Bind(section, key, OldFloat(c, 0f, "General", oldKey),
+        return c.Bind(section, key, KyMovedSettings.Old(c, 0f, 0f, MaxPercent, "General", oldKey),
             new ConfigDescription(description, new AcceptableValueRange<float>(0f, 100f)));
-    }
-
-    /// The number the player had in an entry that moved or got another name (still in the file as an orphan before
-    /// DropRemoved deletes it): the first of the given (section, key, section, key, ...) pairs that holds a number
-    /// inside 0..100; the fallback when there is none.
-    private static float OldFloat(ConfigFile c, float fallback, params string[] sectionAndKey)
-    {
-        IDictionary dict = OrphanedEntriesOf(c);
-        float found = fallback;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairSize)
-        {
-            var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            float f = 0f;
-            bool numeric = dict.Contains(def) &&
-                           float.TryParse((dict[def] as string ?? "").Trim(), NumberStyles.Float,
-                               CultureInfo.InvariantCulture, out f);
-            if (numeric && f >= 0f && f <= MaxPercent)
-            {
-                found = f;
-                break;
-            }
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.OldFloat(c={c}, fallback={fallback}): returns {found}");
-        }
-
-        return found;
-    }
-
-    /// OrphanedEntries is not a public member of every BepInEx 5 build: AccessTools finds it (as KydlCore ConfigTools
-    /// does); null when this build has none.
-    private static IDictionary OrphanedEntriesOf(ConfigFile c)
-    {
-        PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
-        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.OrphanedEntriesOf(c={c}): returns {dict}");
-        }
-
-        return dict;
     }
 }

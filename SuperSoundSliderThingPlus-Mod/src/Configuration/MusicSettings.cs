@@ -3,7 +3,6 @@
 using System;
 using BepInEx.Configuration;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
 
 namespace SuperSoundSliderThingPlus.Configuration;

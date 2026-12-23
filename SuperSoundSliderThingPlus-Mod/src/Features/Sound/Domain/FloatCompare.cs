@@ -1,7 +1,6 @@
 // FloatCompare.cs - Float comparison with a tolerance (never == on floats). No Unity / Valheim types
 
 using System;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 

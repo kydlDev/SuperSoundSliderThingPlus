@@ -2,7 +2,6 @@
 
 using System;
 using KydlCore.Core;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 

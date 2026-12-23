@@ -2,7 +2,6 @@
 
 using HarmonyLib;
 using KydlCore.Common;
-using SuperSoundSliderThingPlus.Core;
 using SuperSoundSliderThingPlus.Features.Sound.Infrastructure;
 
 namespace SuperSoundSliderThingPlus.Integrations.Harmony;

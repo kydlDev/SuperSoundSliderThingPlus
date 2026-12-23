@@ -1,7 +1,6 @@
 // LoudnessEstimate.cs - Running estimate of how loud one clip is (the mean power of the blocks heard while it ...
 
 using System;
-using SuperSoundSliderThingPlus.Core;
 
 namespace SuperSoundSliderThingPlus.Features.Sound.Domain;
 
