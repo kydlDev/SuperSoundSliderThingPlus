@@ -1,10 +1,6 @@
 // ModSettings.cs - All settings in one place (user rule, every mod):
 
-using System.Collections;
-using System.Globalization;
-using System.Reflection;
 using BepInEx.Configuration;
-using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 using SuperSoundSliderThingPlus.Features.Music.Domain;
@@ -24,6 +20,7 @@ namespace SuperSoundSliderThingPlus.Configuration;
 internal static class ModSettings
 {
     private const float MaxPercent = 100f;
+
     // [General] one switch per group of sliders (PROJECT_RULES 11); the groups are the sections below (user 2026-11-17)
     internal const string SectionMenuSounds = "Game menu sounds";
     internal const string SectionSpecial = "Special adjustments";
@@ -127,7 +124,7 @@ internal static class ModSettings
                 ConfigTools.Capture(c); // before the first Bind: every Bind saves the file with what BepInEx parsed
 
         EnableMod = c.Bind("General", "Enable Mod", KyMovedSettings.Old(c, true, "General", "Enable mod", "General",
-            "EnableAll"),
+                "EnableAll"),
             ConfigOrder.First(
                 "Switches the whole mod on / off while playing. Off: no effects from this mod; things already built " +
                 "stay in the world."));

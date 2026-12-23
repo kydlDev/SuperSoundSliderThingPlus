@@ -1,11 +1,8 @@
 // Plugin.cs - SuperSoundSliderThingPlus: TBD - ask the user and update this line. Entry point. Order ...
 
-using System;
 using System.Globalization;
 using System.IO;
-using System.Reflection;
 using BepInEx;
-using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Integrations.Harmony;
@@ -101,5 +98,4 @@ public class Plugin : BaseUnityPlugin
 
         ModLog.Verbose($"Plugin: destroyed - installer={_installer != null}");
     }
-
 }

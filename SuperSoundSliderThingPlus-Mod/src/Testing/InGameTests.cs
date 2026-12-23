@@ -2,9 +2,7 @@
 
 using System;
 using System.Globalization;
-using BepInEx.Bootstrap;
 using KydlCore.Common;
-using KydlCore.Core;
 using SuperSoundSliderThingPlus.Bootstrap;
 using SuperSoundSliderThingPlus.Configuration;
 using SuperSoundSliderThingPlus.Features.Sound.Domain;
@@ -27,14 +25,23 @@ internal static class InGameTests
     // KydlCore's own guid: its Plugin.ModGuid is internal since 1.3.0, so the literal guid is used (like
     // [BepInDependency])
     /// The player config is bound and the mod is switched on.
-    internal static string Startup_ConfigBound() => TestLabSupport.ConfigBound(ModSettings.EnableMod,
-        ModSettings.DebugLog);
+    internal static string Startup_ConfigBound()
+    {
+        return TestLabSupport.ConfigBound(ModSettings.EnableMod,
+            ModSettings.DebugLog);
+    }
 
     /// The installer ran and the feature registry holds the mod's features (each started per its Enable switch).
-    internal static string Startup_FeaturesInstalled() => TestLabSupport.FeaturesInstalled(ModInstaller.Current);
+    internal static string Startup_FeaturesInstalled()
+    {
+        return TestLabSupport.FeaturesInstalled(ModInstaller.Current);
+    }
 
     /// KydlCore (hard dependency, T-070) is loaded: it owns the KY hub (F6) with this mod's tabs.
-    internal static string Startup_CoreLoaded() => TestLabSupport.PluginLoaded("com.kydldev.KydlCore");
+    internal static string Startup_CoreLoaded()
+    {
+        return TestLabSupport.PluginLoaded("com.kydldev.KydlCore");
+    }
 
     /// Every category's live factor equals (1 - master) x (1 - category) from the config (D-011): the config,
     /// SoundLevels and the maths agree.
@@ -82,5 +89,8 @@ internal static class InGameTests
     }
 
     /// The local player exists once a world is loaded (example of a World_ test; replace with the mod's own checks).
-    internal static string World_PlayerPresent() => TestLabSupport.PlayerPresent();
+    internal static string World_PlayerPresent()
+    {
+        return TestLabSupport.PlayerPresent();
+    }
 }
