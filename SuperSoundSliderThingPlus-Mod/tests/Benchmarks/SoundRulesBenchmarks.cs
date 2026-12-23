@@ -6,8 +6,8 @@ namespace SuperSoundSliderThingPlus.Benchmarks;
 /// <summary>
 ///     Coverage suite for the sound rules on the hot path (skill microbenchmarking, use case 1). ZSFX.CustomUpdate runs
 ///     for every playing sound every frame, so <see cref="SoundMixRules.Factor" /> and
-///     <see cref="LoudnessRules.Gain" /> are measured per call. Inputs come from fields set up from [Params]. The rules that
-///     read a sound's name are in SoundNameBenchmarks.
+///     <see cref="LoudnessRules.Gain" /> are measured per call. Inputs come from fields set up from [Params]. The rules
+///     that read a sound's name are in SoundNameBenchmarks.
 /// </summary>
 // Runs: loaded object
 [MemoryDiagnoser]
