@@ -216,7 +216,7 @@ internal static class CustomSounds
         if (RuleLog.IsOn())
         {
             ModLog.Every("CustomSounds.Pump", LogSeconds, $"CustomSounds.Pump: rebuild={rebuild}, " +
-                $"names={_names.Count}");
+                                                          $"names={_names.Count}");
         }
 
         if (rebuild)

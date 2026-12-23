@@ -53,7 +53,7 @@ internal static class MusicNameRules
         if (RuleLog.IsOn())
         {
             RuleLog.Every("MusicNameRules.Labels", LogSeconds, $"MusicNameRules.Labels: returns {labels.Length} " +
-                $"name(s)");
+                                                               $"name(s)");
         }
 
         return labels;
@@ -105,7 +105,7 @@ internal static class MusicNameRules
         if (RuleLog.IsOn())
         {
             RuleLog.Every("MusicNameRules.InGame", LogSeconds, $"MusicNameRules.InGame(track={track}): returns " +
-                $"{found}");
+                                                               $"{found}");
         }
 
         return found;

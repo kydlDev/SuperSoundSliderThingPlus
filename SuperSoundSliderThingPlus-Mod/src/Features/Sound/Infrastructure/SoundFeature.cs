@@ -222,11 +222,12 @@ internal sealed class SoundFeature : IFeature
         if (RuleLog.IsOn())
         {
             ModLog.Every("sound.tick", LogSeconds, "SoundFeature: master mute " +
-                                                 SoundLevels.MuteOf(SoundSlider.Master)
-                                                     .ToString("0.#", CultureInfo.InvariantCulture) + ", game volume " +
-                                                 GameVolume.Master().ToString("F2", CultureInfo.InvariantCulture)
-                                                 + ", first-run defaults " +
-                                                 (ModSettings.DefaultsApplied.Value ? "done" : "pending"));
+                                                   SoundLevels.MuteOf(SoundSlider.Master)
+                                                       .ToString("0.#", CultureInfo.InvariantCulture) +
+                                                   ", game volume " +
+                                                   GameVolume.Master().ToString("F2", CultureInfo.InvariantCulture)
+                                                   + ", first-run defaults " +
+                                                   (ModSettings.DefaultsApplied.Value ? "done" : "pending"));
         }
     }
 
@@ -317,7 +318,7 @@ internal sealed class SoundFeature : IFeature
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("SoundFeature.KeyOf:142", LogSeconds, $"SoundFeature.KeyOf: returns {keyOf} (line " +
-                        $"142)");
+                                                                       $"142)");
                 }
 
                 return keyOf;

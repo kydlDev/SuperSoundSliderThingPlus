@@ -101,7 +101,7 @@ internal static class LoudnessEqualizer
         if (RuleLog.IsOn())
         {
             ModLog.Every("LoudnessEqualizer.Observe", LogSeconds, $"LoudnessEqualizer.Observe: returns " +
-                $"{observeResult}");
+                                                                  $"{observeResult}");
         }
 
         return observeResult;

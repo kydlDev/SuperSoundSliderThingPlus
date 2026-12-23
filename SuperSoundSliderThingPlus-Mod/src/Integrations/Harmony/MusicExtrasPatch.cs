@@ -47,7 +47,7 @@ internal static class MusicExtrasPatch
         if (RuleLog.IsOn())
         {
             ModLog.Every("MusicExtrasPatch.DecidedMusic", LogSeconds, $"MusicExtrasPatch.DecidedMusic: returns " +
-                $"{asked}");
+                                                                      $"{asked}");
         }
     }
 

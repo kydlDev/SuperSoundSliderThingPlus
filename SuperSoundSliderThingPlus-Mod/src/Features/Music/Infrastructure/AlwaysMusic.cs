@@ -102,7 +102,7 @@ internal static class AlwaysMusic
         if (RuleLog.IsOn())
         {
             ModLog.Every("AlwaysMusic.HoldsEvent", LogSeconds, $"AlwaysMusic.HoldsEvent(track={track}): returns " +
-                $"{holds}");
+                                                               $"{holds}");
         }
 
         return holds;
@@ -143,7 +143,7 @@ internal static class AlwaysMusic
         if (RuleLog.IsOn())
         {
             ModLog.Every("AlwaysMusic.Ask:return", LogSeconds, $"AlwaysMusic.Ask(music={music}): returns {ask} " +
-                $"({name})");
+                                                               $"({name})");
         }
 
         return ask;

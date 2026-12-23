@@ -86,8 +86,8 @@ internal static class PoiMusicPatch
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PoiMusicPatch.UpdateStarts", LogSeconds, $"PoiMusicPatch.UpdateStarts(__instance" +
-                $"={__instance})");
+            RuleLog.Every("PoiMusicPatch.UpdateStarts", LogSeconds, $"PoiMusicPatch.UpdateStarts(__instance=" +
+                                                                    $"{__instance})");
         }
 
         __state = PoiMusic.Caller;
