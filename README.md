@@ -27,6 +27,8 @@ Press **F6** and pick SuperSoundSliderThingPlus: every slider has its place ther
 
 Put your own music in `BepInEx/config/SuperSoundSliderThingPlus/Music` or enter the full path. Boss and event music do not play over music that plays all the time, unless you tick it.
 
+The FAQ on the mod page explains every setting and answers the how-to and troubleshooting questions.
+
 ## Good to know
 - Menu sounds follow only the Master slider, music follows Master and Music.
 - Custom sliders work for sound effects, not for music or weather.
