@@ -3,30 +3,26 @@
 ## 1.0.4
 
 ### New
-- **Music that plays all the time.** ``[Music] Always Play Music`` is a list with readable names (they are in ``English.json`` so they can be translated): the music of every biome (Meadows, Black Forest, Swamp, Mountain, Plains, Mistlands, Ashlands, Deep North), the sea (Sailing, Sailing (Ashlands)) and the places (Home, Trader Haldor, the crypts, frost caves, towers, Ashlands ruins and fortresses, the Deep North sites). The track keeps playing wherever you are. Boss and event music do not play over it unless you tick ``Boss Music Plays Over Always Music`` / ``Event Music Plays Over Always Music`` (both off by default). Empty = off.
-- **Fade between two points of interest.** `[Music] POI music fade seconds` (0 to 6, steps of 1): the old track gets quieter and goes away while the new one fades in up to the music volume. 0 = the game's own behaviour.
-- **Your own music file.** `[Music] External Music File`: a `.wav`, `.ogg` or `.mp3` (a full path, or a file name in `BepInEx\config\SuperSoundSliderThingPlus\Music`) plays on repeat instead of the game's music. An `.ogg` or `.mp3` stays compressed in memory, so a long song needs little memory and does not have to be unpacked in one go. `[Music] External Music Equalize` (default on) brings it to the loudness of the other game sounds. Empty = off.
-- New switch `[General] Enable Music Extras`.
-
-### Changed
-- The code that starts the mod, adds its F6 page and reads the settings of older versions comes from KydlCore 1.3.0 instead of an own copy. Nothing changes while you play.
-- Needs KydlCore 1.3.0 or newer.
-- The settings page (F6) shows every section name, setting name and description in your language too, including the sliders you add in `[Custom sounds]`: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
-- Every caught error is written to the log with its exact error.
-- With the debug log on, lines that come in every frame are written at most once every two seconds.
+- **Music that plays all the time.** `[Music] Always Play Music` is a list with the music of every biome, the sea and the places. The track plays wherever you are. Boss and event music do not play over it unless you tick `Boss Music Plays Over Always Music` or `Event Music Plays Over Always Music`. Empty = off.
+- **Fade between two points of interest.** `[Music] POI music fade seconds` (0 to 6): the old track fades out while the new one fades in. 0 = as in the game.
+- **Your own music file.** `[Music] External Music File`: a `.wav`, `.ogg` or `.mp3` plays on repeat instead of the game's music. Give a full path, or a file name in `BepInEx\config\SuperSoundSliderThingPlus\Music`. `[Music] External Music Equalize` (default on) brings it to the loudness of the other sounds. Empty = off.
+- `[General] Enable Music Extras` switches these three on and off.
+- **Play it in your language:** every text, the settings page included, can be translated. Copy `config/SuperSoundSliderThingPlus/translation/English.json` to `German.json`, `French.json` and so on and translate the right-hand side of each line. That includes the sliders you add in `[Custom sounds]`.
 
 ### Fixed
-- **Portal hum and far sounds with FiresEasyBakeMeshes.** That mod skips the game's own volume update for a finished portal hum and for sounds more than 60 m away. With a slider between 0 and 100 the sound then got quieter in every frame until it was silent. It now stays at the volume the slider says.
+- **Portal hum and far sounds with FiresEasyBakeMeshes.** With a slider between 0 and 100 these sounds got quieter in every frame until they were silent. They now stay at the volume the slider says.
+
+### Changed
+- Needs KydlCore 1.3.0 or newer. It now does the start-up, the F6 page and the settings for every KydlDev mod; nothing changes while you play.
+- README: shorter, and it explains the new music settings.
 
 ### Testing
-- Unit tests: 370 passed.
-- Integration tests: 71 passed.
-- Property-based tests (FsCheck, included in the unit tests above): 9 property checks with generated inputs.
-- Coverage of the testable code: 98.3%. Mutation testing (Stryker): 97.3% of the mutants are caught by the tests.
-- Performance benchmarks (BenchmarkDotNet): 32. In game with large amounts: 40 custom sliders, a song of ten minutes.
-- Static analysis (SonarQube): no Medium or High issues.
-- TestLab tests (in game with DrakesTestLab): the full suite of 36 tests per run, run 3 times in a row on the release build, all green (the release requirement). New: the music that plays all the time, the fade and your own music file.
-- Visual tests: 0 (the mod has no icons or 3D views of its own); the tabs in the KY hub (F6) were checked by eye.
+- Unit tests: 370 (9 of them check a rule with random values, FsCheck)
+- Integration tests: 71
+- Coverage of the testable code: 98.4%. Mutation testing (Stryker): 97.3% of the changes to the code are noticed by the tests, in every file at least 85%
+- Benchmarks: 32, all inside their time limits
+- TestLab tests: 36 in the suite; the runs in the game on this build are still to come
+- Visual tests: 1 (the F6 pages)
 
 ## 1.0.3
 
@@ -85,4 +81,3 @@
 - First release: master, music, sound effects, world weather, wolf pups, shield generator, chicken love and portal sliders in the KY hub (F6).
 - Master, Music and Sound effects follow the game's own audio settings both ways.
 - Loudness matching (on by default).
-

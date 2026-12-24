@@ -1,55 +1,38 @@
 # SuperSoundSliderThingPlus
 
-Client-side audio control for Valheim: a master volume, the music, and a mute slider for the sound groups that annoy you most.
+Mute sliders for the sounds that annoy you most, music that plays when you want it, and a slider for any single sound of the game.
 
 ## Features
-- **Eight sliders** in the KY hub (F6), all *mute levels*: 0% = full loudness, 100% = muted.
-- **Master**, **Music** and **Sound effects** are the game's own volumes seen from the other side. Move one here and the game's audio settings follow; move the game's slider and ours follows. The Sound effects slider changes more than the game's own one: it covers every sound effect that has no slider of its own, candles included.
-- **World weather** (rain, wind, thunder), **Wolf pups**, **Shield generator** (also its humming wall), **Chicken love** and **Portals** each have a slider of their own.
-- **Loudness matching** (on by default, switch it off in the config): every sound is measured once and scaled toward one target loudness, so loud sounds come down and quiet ones come up. Switch it off with `EqualizeLoudness = false` if you prefer the game's own balance.
-- **No overlapping point of interest music**: when two points of interest are close together (a memorial next to a village), only the nearest one plays its music (or the one that started first, or both as in the game: your choice). Boss music always wins.
-- **Your own sliders for single sounds**: turn on **Log Sounds** to list the sounds that play around you (console and a file, each with an English name where there is one, like `sound: sfx_wolf_haul - Wolf howl`), write a sound name in **Custom sounds**, and it gets a mute slider of its own. The new slider shows up at once in the F6 hub, in the F1 config menu and in the cfg file; take the name out and the slider is gone again.
-- **Generic sounds told apart**: sounds that the game calls only `SFX` (hens and other creatures) or `RandomAmbientBase` (every random ambient sound: wind, birds, insects) are listed with their owner and clip, like `sfx/hen/<clip>` or `randomambientbase/<clip>`, so each one can get its own slider.
-- The first time the game starts with the mod, the five group sliders start at 50% so you hear them working; after that your values stand.
-- Client-side only: nothing is sent to other players and nothing in the world changes.
+- **Eight mute sliders** (0 % = full loudness, 100 % = muted): Master, Music, Sound effects, Weather, Wolf pups, Shield generator, Chicken love and Portals. The first three move the game's own volumes.
+- **Your own sliders:** turn on **Log Sounds** to see the name of every sound around you, write a name in **Custom sounds**, and it gets a slider of its own.
+- **Loudness matching:** loud sounds come down and quiet ones come up. Switch it off if you prefer the game's own balance.
+- **No overlapping music** when two points of interest are close together, and a fade from one to the other if you like.
+- **Music that plays all the time:** choose the music of a biome, the sea or a place, and it plays wherever you are.
+- **Your own music file** (.ogg, .mp3 or .wav) instead of the game's music.
 
-## How to use
-- Requires **KydlCore** (installed automatically by the mod manager).
-- Press **F6**, open the **Game menu sounds** or **Special adjustments** tab and drag the sliders. Changes apply at once and are saved. The same sliders are in the F1 config menu.
-- Music, point of interest music, your own sounds and the sound list have their own tabs (Music, Custom sounds, Sound list).
+The five group sliders start at 50 % the first time, so you hear that they work.
 
-## Configuration
-`BepInEx/config/com.kydldev.SuperSoundSliderThingPlus.cfg` (or the in-game config manager):
+## Settings
+Press **F6** and pick SuperSoundSliderThingPlus: every slider has its place there and works at once. The same values are in `BepInEx/config/com.kydldev.SuperSoundSliderThingPlus.cfg`.
 
-| Section | Setting | Default | What it does |
-|---------|---------|---------|--------------|
-| General | Enable Mod | true | Switches the whole mod on / off while playing |
-| General | Enable Game Menu Sounds | true | The three sliders of Game menu sounds work (off = they do nothing, the game's volumes stay as they are) |
-| General | Enable Special Adjustments | true | The five sliders of Special adjustments work (off = those sounds are left alone) |
-| General | Enable POI Music Adjustments | true | The POI music rule below works (off = the game's own behaviour) |
-| General | Enable Custom Sounds | true | The sliders of Custom sounds work |
-| General | EqualizeLoudness | true | Match the loudness of all sounds |
-| Game menu sounds | Master mute | 0 | Master mute level (the game's master volume) |
-| Game menu sounds | Music mute | 0 | Music mute level (the game's music volume) |
-| Game menu sounds | Sound Effects mute | 0 | Sound effects without a slider of their own (the game's sound effects volume) |
-| Special adjustments | Portal mute / Shield Generator mute / Weather mute / Wolf Pup mute / Chicken Love mute | 0 (50 after the first start) | Mute level of that group |
-| Music | POI music overlap | Closest | Closest = only the nearest point of interest plays, KeepPlaying = the playing track is played to its end, Both = the game's own behaviour |
-| Custom sounds | Sound names | (empty) | Sound names (comma separated, a part of a name is enough, spaces count as underscores) that get their own mute slider; each name adds a slider in this section, live |
-| Sound list | Log Sounds | false | Writes every different sound that plays, with its English name where there is one, to the console and to `BepInEx/cache/SuperSoundSliderThingPlus/sounds-heard.txt` |
-| DebugLog | Enable | false | Detailed lines in the BepInEx log for bug reports |
+| Section | What you find there |
+|---|---|
+| General | Enable Mod, one switch per part, EqualizeLoudness |
+| Game menu sounds | Master, Music and Sound effects |
+| Special adjustments | Portals, shield generator, weather, wolf pups, chicken love |
+| Music | POI music overlap and fade, Always Play Music, External Music File |
+| Custom sounds | Sound names, separated by commas; a part of a name is enough |
+| Sound list | Log Sounds: writes the names to the console and to `BepInEx/cache/SuperSoundSliderThingPlus/sounds-heard.txt` |
+| DebugLog | Detailed log lines for bug reports |
 
-Edits to the file are picked up while the game runs.
+Put your own music in `BepInEx/config/SuperSoundSliderThingPlus/Music` or enter the full path. Boss and event music do not play over music that plays all the time, unless you tick it.
+
+## Good to know
+- Menu sounds follow only the Master slider, music follows Master and Music.
+- Custom sliders work for sound effects, not for music or weather.
 
 ## Multiplayer
-Client-side: it works on any server. Every player who wants the sliders installs it for themselves.
-
-## Known limits
-- The sliders of Custom sounds change sound effects only (music and weather have their own sliders).
-- English names are made from the sound names, with a hand-written name for a few well known sounds; a name you write in Sound names always matches the game's own sound name, not the English one.
-- Menu sounds are reached by the Master slider only, and the music by Master and Music; the group sliders only change sound effects.
-
-## Bug reports
-Turn on `[DebugLog] Enable`, reproduce the problem, and attach `BepInEx/LogOutput.log`.
+Only you need it, together with KydlCore, on any server. Nobody else hears a difference.
 
 ---
 
